@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엘가우초 파타야 · 저녁 식사 메뉴 &amp; 자동 계산기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* 다크 차콜/버건디 & 웜 골드 스테이크하우스 테마 */
+    :root {
+      --bg-charcoal: #141012;
+      --bg-burgundy: #260d12;
+      --bg-card: #241015;
+      --bg-card-alt: #1b0c10;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text-main: #fbf7f2;
+      --text-sub: #d8c7c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-charcoal);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-burgundy) 0%, var(--bg-charcoal) 28%, #100c0e 100%);
+      border-left: 1px solid rgba(212, 175, 55, 0.18);
+      border-right: 1px solid rgba(212, 175, 55, 0.18);
+      padding-bottom: 205px;
+    }
+
+    .sticky-header {
+      background: rgba(20, 16, 18, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+    }
+
+    .gold-text {
+      color: var(--gold);
+    }
+
+    .cream-text {
+      color: var(--gold-light);
+    }
+
+    .menu-card {
+      background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-card-alt) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-card:hover {
+      border-color: rgba(212, 175, 55, 0.58);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .menu-card:active {
+      transform: scale(0.988);
+    }
+
+    .menu-card.selected {
+      background: linear-gradient(145deg, #34131c 0%, #210d13 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.2);
+    }
+
+    .menu-row {
+      transition: background 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-row:hover {
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    .menu-row.selected {
+      background: rgba(212, 175, 55, 0.13);
+    }
+
+    .preset-card {
+      background: linear-gradient(145deg, #271016 0%, #190b0f 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .preset-card:hover {
+      border-color: rgba(243, 229, 171, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .preset-card.active {
+      background: linear-gradient(145deg, #3b1721 0%, #240e14 100%);
+      border: 1.5px solid #f3e5ab;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .photo-box {
+      background: #12080b;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tab-btn {
+      background: #1d0e12;
+      color: var(--text-sub);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+      color: #141012;
+      font-weight: 700;
+      border-color: #f3e5ab;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+    }
+
+    .view-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stepper-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #311219;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .stepper-btn:active {
+      transform: scale(0.9);
+      background: #471822;
+    }
+
+    .summary-dock {
+      background: rgba(20, 16, 18, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.78);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      100% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+    .tap-flash {
+      animation: pulseGold 0.35s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container" id="app">
+    <!-- 상단 고정 헤더 -->
+    <header class="sticky-header sticky top-0 z-30 px-4 sm:px-6 pt-3.5 pb-3 rounded-b-2xl">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold tracking-wider uppercase gold-text">
+            El Gaucho Argentinian Steakhouse · Thappraya Road, Pattaya
+          </p>
+          <h1 class="text-base sm:text-xl font-bold cream-text leading-snug mt-0.5">
+            엘가우초 파타야 · 저녁 메뉴 &amp; 자동 계산기
+          </h1>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="openOrderModalBtn"
+            class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#2a1016] text-[#f3e5ab] border border-[#d4af37]/45 hover:border-[#f3e5ab] transition cursor-pointer"
+          >
+            주문서 확인
+          </button>
+          <button
+            type="button"
+            id="copyOrderBtn"
+            class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#f3e5ab] to-[#d4af37] text-[#141012] hover:opacity-95 transition cursor-pointer"
+          >
+            영문 주문복사
+          </button>
+        </div>
+      </div>
+
+      <!-- 인원수 / 환율 / 초기화 바 -->
+      <div class="mt-2.5 px-3 py-2 rounded-xl bg-[#220d12] border border-[#d4af37]/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <div class="inline-flex items-center gap-1.5">
+            <span class="cream-text font-semibold">인원</span>
+            <button type="button" id="partyMinusBtn" class="stepper-btn !w-6 !h-6 !text-xs" aria-label="인원 줄이기">−</button>
+            <strong id="partySizeDisplay" class="text-white min-w-[34px] text-center">12명</strong>
+            <button type="button" id="partyPlusBtn" class="stepper-btn !w-6 !h-6 !text-xs" aria-label="인원 늘리기">+</button>
+          </div>
+
+          <div class="inline-flex items-center gap-1 text-[11px] text-[#d8c7c2]">
+            <span>환율 1 THB =</span>
+            <input
+              type="number"
+              id="exchangeRateInput"
+              value="42"
+              min="1"
+              max="200"
+              step="1"
+              aria-label="바트 원화 환율"
+              class="w-12 px-1.5 py-0.5 rounded-md bg-[#141012] text-[#f3e5ab] font-bold text-center border border-[#d4af37]/40 focus:outline-none focus:border-[#f3e5ab]"
+            />
+            <span>원</span>
+          </div>
+
+          <span class="text-[11px] text-[#cbb6b0] hidden sm:inline">· 세전 THB (결제 시 봉사료 10% + VAT 7% 별도)</span>
+        </div>
+
+        <button
+          type="button"
+          id="clearOrderBtn"
+          class="text-[11px] px-2.5 py-1 rounded-lg bg-[#141012] text-[#d4af37] border border-[#d4af37]/35 hover:border-[#f3e5ab] cursor-pointer"
+        >
+          초기화
+        </button>
+      </div>
+
+      <!-- 카테고리 필터 탭 -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="카테고리 필터">
+        <button type="button" data-filter="all" class="tab-btn active px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          전체 (27)
+        </button>
+        <button type="button" data-filter="selected" id="selectedTabBtn" class="tab-btn px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          담은 메뉴 (<span id="selectedTabCount">0</span>)
+        </button>
+        <button type="button" data-filter="main" class="tab-btn px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          주메뉴 · 소고기
+        </button>
+        <button type="button" data-filter="sub" class="tab-btn px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          서브메뉴
+        </button>
+        <button type="button" data-filter="premium" class="tab-btn px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          프리미엄 세트
+        </button>
+        <button type="button" data-filter="wine" class="tab-btn px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          와인
+        </button>
+        <button type="button" data-filter="champagne" class="tab-btn px-3 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer">
+          샴페인
+        </button>
+      </nav>
+
+      <!-- 안내 및 보기 전환 바 -->
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span class="cream-text font-medium">💡 메뉴를 톡 누르면 바로 담기고 자동 계산됩니다! (사진 클릭 = 확대)</span>
+        <div class="inline-flex rounded-xl overflow-hidden border border-[#d4af37]/35 bg-[#141012]">
+          <button type="button" id="viewCardBtn" class="view-btn active px-2.5 py-1 cursor-pointer transition">
+            카드 보기
+          </button>
+          <button type="button" id="viewTableBtn" class="view-btn px-2.5 py-1 cursor-pointer transition">
+            메뉴표 보기
+          </button>
+        </div>
+      </div>
+
+      <!-- 알림 토스트 -->
+      <div id="toastBanner" class="hidden mt-2 px-3 py-1.5 rounded-xl bg-[#d4af37]/20 border border-[#f3e5ab]/55 text-[#f3e5ab] text-xs font-medium">
+      </div>
+    </header>
+
+    <!-- 원클릭 추천 조합 섹션 -->
+    <section class="px-4 sm:px-6 pt-4" aria-label="원클릭 추천 메뉴 조합">
+      <div class="rounded-2xl bg-[#1d0c11] border border-[#d4af37]/30 p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-sm font-bold cream-text flex items-center gap-1.5">
+              <span>✨</span> 버튼 한 번으로 쉽게 담는 추천 조합 (12인 기준)
+            </h2>
+            <p class="text-[11px] text-[#d8c7c2] mt-0.5">
+              고르기 어려울 때 아래 버튼 하나만 누르세요! 담긴 뒤 원하는 메뉴를 톡톡 눌러 자유롭게 바꿀 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="presetGrid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main id="contentArea" class="px-4 sm:px-6 pt-5 space-y-7">
+      <!-- JavaScript 렌더링 -->
+    </main>
+
+    <!-- 하단 안내 푸터 -->
+    <footer class="px-4 sm:px-6 pt-6 pb-3 text-[11px] leading-relaxed text-[#cbb6b0] space-y-1">
+      <p>• 모든 가격은 <strong class="cream-text">세전 기준(THB)</strong>이며, 최종 결제 시 <strong class="gold-text">봉사료 10% 및 VAT 7%(약 ×1.177)</strong>가 자동 합산됩니다.</p>
+      <p>• 원화 금액은 상단 환율 기준 참고용 예상 금액이며, 현지 환율에 따라 달라질 수 있습니다.</p>
+      <p>• 메뉴 카드나 메뉴표 줄을 누르면 <strong class="cream-text">+1 자동 추가</strong>되며, <strong>− 버튼</strong>으로 간편하게 뺄 수 있습니다.</p>
+    </footer>
+
+    <!-- 하단 실시간 예산 계산기 -->
+    <section class="summary-dock fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[960px] z-30 px-4 sm:px-6 py-3 rounded-t-2xl" aria-label="실시간 주문 및 예산 계산기">
+      <div class="flex items-center justify-between text-xs text-[#d8c7c2] mb-1">
+        <span>선택 <strong id="sumQty" class="cream-text">0</strong>개 · 세전 합계</span>
+        <span id="sumSubtotal" class="font-semibold text-white">0 THB</span>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-[#cbb6b0] pb-1.5 border-b border-[#d4af37]/20">
+        <span>봉사료 10% + VAT 7% (17.7%)</span>
+        <span id="sumTax" class="gold-text font-medium">+0 THB</span>
+      </div>
+      <div class="pt-1.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xs font-bold cream-text">최종 합계</span>
+            <span id="sumGrandTotal" class="text-base sm:text-lg font-bold text-[#f3e5ab]">0 THB</span>
+            <span id="sumGrandTotalKrw" class="text-xs font-semibold text-[#d8c7c2]">(약 0원)</span>
+          </div>
+          <div id="sumPerPerson" class="text-xs font-semibold gold-text mt-0.5">
+            12명 기준 1인 약 0 THB (약 0원)
+          </div>
+        </div>
+        <button
+          type="button"
+          id="dockOrderBtn"
+          class="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#f3e5ab] to-[#d4af37] text-[#141012] text-xs font-bold cursor-pointer hover:opacity-95 transition"
+        >
+          내역 보기
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 사진 확대 라이트박스 모달 -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="w-full max-w-md rounded-2xl bg-[#220d12] border border-[#d4af37]/50 p-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div class="min-w-0">
+          <p id="lbBadge" class="text-[11px] font-semibold gold-text"></p>
+          <h2 id="lbTitle" class="text-base font-bold cream-text leading-snug"></h2>
+          <p id="lbEnName" class="text-xs text-[#d8c7c2]"></p>
+        </div>
+        <button type="button" id="closeLbBtn" class="w-8 h-8 rounded-full bg-[#141012] text-[#f3e5ab] border border-[#d4af37]/40 flex items-center justify-center text-sm font-bold cursor-pointer shrink-0" aria-label="닫기">
+          ✕
+        </button>
+      </div>
+      <div class="w-full h-60 rounded-xl overflow-hidden bg-[#12080b] border border-[#d4af37]/35">
+        <img id="lbImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <p id="lbDesc" class="mt-3 text-xs text-[#fbf7f2] leading-relaxed"></p>
+      <div class="mt-3 pt-2.5 border-t border-[#d4af37]/25 flex items-center justify-between gap-2 text-xs">
+        <div>
+          <span id="lbPrice" class="font-bold gold-text block"></span>
+          <span id="lbPriceKrw" class="text-[11px] text-[#d8c7c2]"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="lbMinusBtn" class="stepper-btn" aria-label="수량 빼기">−</button>
+          <span id="lbQty" class="min-w-[36px] text-center cream-text font-bold">0개</span>
+          <button type="button" id="lbPlusBtn" class="stepper-btn" aria-label="수량 더하기">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 주문 요약 드로어/모달 -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="w-full max-w-lg rounded-t-2xl sm:rounded-2xl bg-[#220d12] border border-[#d4af37]/50 p-4 sm:p-5 shadow-2xl max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#d4af37]/25">
+        <div>
+          <h2 id="orderModalTitle" class="text-base font-bold cream-text">선택 주문 내역 &amp; 계산서</h2>
+          <p class="text-[11px] text-[#d8c7c2]">엘가우초 파타야(Thappraya) 공유 · 주문용</p>
+        </div>
+        <button type="button" id="closeOrderModalBtn" class="w-8 h-8 rounded-full bg-[#141012] text-[#f3e5ab] border border-[#d4af37]/40 flex items-center justify-center text-sm font-bold cursor-pointer" aria-label="주문 모달 닫기">
+          ✕
+        </button>
+      </div>
+
+      <div id="orderListContainer" class="my-3 overflow-y-auto space-y-2 text-xs flex-1">
+        <!-- 선택된 항목 동적 렌더 -->
+      </div>
+
+      <div class="pt-3 border-t border-[#d4af37]/25 space-y-1.5 text-xs">
+        <div class="flex justify-between text-[#d8c7c2]">
+          <span>세전 합계 (Subtotal)</span>
+          <span id="modalSubtotal" class="text-white font-semibold">0 THB</span>
+        </div>
+        <div class="flex justify-between text-[#d8c7c2]">
+          <span>봉사료 10% + VAT 7% (17.7%)</span>
+          <span id="modalTax" class="gold-text font-semibold">+0 THB</span>
+        </div>
+        <div class="flex justify-between text-sm font-bold cream-text pt-1.5 border-t border-[#d4af37]/20">
+          <span>최종 합계</span>
+          <span id="modalGrandTotal">0 THB (약 0원)</span>
+        </div>
+        <p id="modalPerPerson" class="text-xs gold-text font-semibold text-right">12명 기준 1인 약 0 THB (약 0원)</p>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="modalCopyKoBtn" class="px-3.5 py-2.5 rounded-xl bg-[#2f1219] text-[#f3e5ab] border border-[#d4af37]/50 text-xs font-bold cursor-pointer hover:border-[#f3e5ab] transition">
+          카톡 공유용 한글 복사
+        </button>
+        <button type="button" id="modalCopyBtn" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#f3e5ab] to-[#d4af37] text-[#141012] text-xs font-bold cursor-pointer hover:opacity-95 transition">
+          직원용 영문 주문서 복사
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 자동 SVG Data-URI 백업 이미지 생성기
+     */
+    function createFallbackSvg(koTitle, enTitle) {
+      const safeKo = String(koTitle || 'EL GAUCHO').replace(/[<>&"]/g, '');
+      const safeEn = String(enTitle || 'PATTAYA').replace(/[<>&"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#381119"/>
+              <stop offset="100%" stop-color="#141012"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#bg)"/>
+          <circle cx="200" cy="185" r="108" fill="#220d12" stroke="#d4af37" stroke-width="3"/>
+          <text x="200" y="176" text-anchor="middle" fill="#f3e5ab" font-family="sans-serif" font-size="22" font-weight="bold">${safeKo.slice(0, 14)}</text>
+          <text x="200" y="210" text-anchor="middle" fill="#d4af37" font-family="sans-serif" font-size="13">${safeEn.slice(0, 22)}</text>
+          <text x="200" y="344" text-anchor="middle" fill="#d8c7c2" font-family="sans-serif" font-size="12">EL GAUCHO · THAPPHRAYA</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /**
+     * 1차 이미지 실패 -> 2차 백업 URL -> SVG Data-URI 순차 폴백
+     */
+    window.handleImageError = function (imgEl, fallbackUrl, koName, enName) {
+      if (!imgEl) return;
+      const step = imgEl.getAttribute('data-fb-step') || '0';
+      if (step === '0' && fallbackUrl) {
+        imgEl.setAttribute('data-fb-step', '1');
+        imgEl.src = fallbackUrl;
+        return;
+      }
+      if (step !== 'done') {
+        imgEl.setAttribute('data-fb-step', 'done');
+        imgEl.src = createFallbackSvg(koName, enName);
+      }
+    };
+
+    /**
+     * 전체 메뉴 데이터 (주메뉴 소고기 9종, 서브메뉴 7종, 프리미엄 세트 3종, 와인 4종, 샴페인 4종)
+     */
+    const SECTIONS = [
+      {
+        id: 'main',
+        title: 'Main Steaks · 주메뉴 (소고기 스테이크)',
+        subtitle: '굽기(Medium Rare / Medium)는 주문 시 확인 · 세전 THB 기준',
+        items: [
+          {
+            id: 'steak_angus_ribeye',
+            category: 'main',
+            badge: '소고기 · 꽃등심',
+            koName: '블랙 앵거스 립아이 250g',
+            enName: 'Black Angus Ribeye 250g',
+            desc: '마블링과 육즙이 균형 잡힌 스테이크로 고소한 풍미가 가장 무난합니다.',
+            priceText: '약 1,290 THB',
+            avgThb: 1290,
+            unit: '개',
+            img: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fallbackImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'steak_angus_filet',
+            category: 'main',
+            badge: '소고기 · 안심',
+            koName: '블랙 앵거스 안심 250g',
+            enName: 'Black Angus Filet 250g',
+            desc: '지방이 적고 결이 매우 고운 부드러운 안심 부위로 담백하게 즐기기 좋습니다.',
+            priceText: '약 1,090 THB',
+            avgThb: 1090,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'steak_prime_ribeye',
+            category: 'main',
+            badge: '소고기 · 프라임 등급',
+            koName: '미국산 프라임 립아이 250g',
+            enName: 'USDA Prime Ribeye 250g',
+            desc: '상위 프라임 등급 원육으로 마블링과 육즙이 한층 진한 립아이 스테이크입니다.',
+            priceText: '약 1,790 ~ 2,290 THB',
+            avgThb: 2040,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/361184/pexels-photo-361184.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'steak_ny_strip',
+            category: 'main',
+            badge: '소고기 · 채끝등심',
+            koName: '뉴욕 스트립 / 채끝등심',
+            enName: 'New York Strip / Sirloin',
+            desc: '쫀득한 식감과 고소한 소고기 풍미가 살아 있는 정통 스테이크 부위입니다.',
+            priceText: '약 1,290 ~ 1,690 THB',
+            avgThb: 1490,
+            unit: '개',
+            img: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fallbackImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'steak_prime_filet',
+            category: 'main',
+            badge: '소고기 · 프라임 안심',
+            koName: '미국산 프라임 안심',
+            enName: 'USDA Prime Filet / Tenderloin',
+            desc: '프라임 등급의 부드러운 식감과 진한 육향이 어우러진 최고급 안심 스테이크입니다.',
+            priceText: '약 1,690 ~ 2,190 THB',
+            avgThb: 1940,
+            unit: '개',
+            img: 'https://images.pexels.com/photos/361184/pexels-photo-361184.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fallbackImg: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'steak_tbone',
+            category: 'main',
+            badge: '소고기 · 티본/포터하우스',
+            koName: '티본 / 포터하우스 스테이크',
+            enName: 'T-Bone / Porterhouse Steak',
+            desc: '뼈를 사이에 두고 안심과 채끝등심을 한 번에 맛볼 수 있는 클래식 스테이크입니다.',
+            priceText: '약 2,490 ~ 3,890 THB',
+            avgThb: 3190,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'steak_tomahawk',
+            category: 'main',
+            badge: '소고기 · 대형 쉐어',
+            koName: '토마호크 스테이크',
+            enName: 'Tomahawk Steak',
+            desc: '긴 갈비뼈가 붙은 대형 립아이 스테이크로 진한 마블링과 압도적인 존재감이 특징입니다.',
+            priceText: '약 3,990 ~ 5,990 THB',
+            avgThb: 4990,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'steak_wagyu',
+            category: 'main',
+            badge: '소고기 · 와규',
+            koName: '와규 립아이 / 스트립로인',
+            enName: 'Wagyu Ribeye / Striploin',
+            desc: '촘촘한 마블링과 녹진한 육즙이 특징인 와규 스테이크로 여럿이 나눠 먹기 좋습니다.',
+            priceText: '약 2,290 ~ 3,890 THB',
+            avgThb: 3090,
+            unit: '개',
+            img: 'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fallbackImg: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'steak_skirt_flank',
+            category: 'main',
+            badge: '소고기 · 안창/치마살',
+            koName: '스커트 / 플랭크 스테이크',
+            enName: 'Skirt Steak / Flank Steak',
+            desc: '결이 살아 있고 육향이 진해 치미추리 소스나 술안주로 잘 어울리는 부위입니다.',
+            priceText: '약 990 ~ 1,390 THB',
+            avgThb: 1190,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800'
+          }
+        ]
+      },
+      {
+        id: 'sub',
+        title: 'Submenu · 서브메뉴 (Appetizers / Sides / Sauces)',
+        subtitle: '테이블 쉐어용 에피타이저·사이드·소스 · 세전 THB 기준',
+        items: [
+          {
+            id: 'sub_chorizo',
+            category: 'sub',
+            badge: 'Appetizer · 소시지',
+            koName: '홈메이드 초리조',
+            enName: 'Homemade Chorizo',
+            desc: '아르헨티나식 훈연 소시지로 육즙과 감칠맛이 좋아 식전 안주로 제격입니다.',
+            priceText: '약 550 THB',
+            avgThb: 550,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/929137/pexels-photo-929137.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'sub_provoleta',
+            category: 'sub',
+            badge: 'Appetizer · 구운 치즈',
+            koName: '프로볼레타 치즈 구이',
+            enName: 'Provoleta',
+            desc: '노릇하게 구운 프로볼로네 치즈에 오레가노와 토마토를 곁들인 고소한 요리입니다.',
+            priceText: '약 490 ~ 790 THB',
+            avgThb: 640,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'sub_carpaccio',
+            category: 'sub',
+            badge: 'Appetizer · 비프 카르파치오',
+            koName: '비프 카르파치오',
+            enName: 'Beef Carpaccio',
+            desc: '얇게 저민 생소고기에 올리브오일·파르메산 치즈·루꼴라를 곁들인 산뜻한 스타터입니다.',
+            priceText: '약 690 ~ 790 THB',
+            avgThb: 740,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'sub_spinach',
+            category: 'sub',
+            badge: 'Side · 크림 시금치',
+            koName: '크림 스피니치',
+            enName: 'Creamed Spinach',
+            desc: '생크림과 치즈로 부드럽게 졸인 시금치 사이드로 스테이크와 잘 어울립니다.',
+            priceText: '약 290 ~ 350 THB',
+            avgThb: 320,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'sub_mashed',
+            category: 'sub',
+            badge: 'Side · 매쉬드 포테이토',
+            koName: '매쉬드 포테이토',
+            enName: 'Mashed Potatoes',
+            desc: '버터 풍미가 진하고 부드러운 으깬 감자 사이드입니다.',
+            priceText: '약 250 ~ 350 THB',
+            avgThb: 300,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/144248/potatoes-vegetables-erdfrucht-144248.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'sub_asparagus',
+            category: 'sub',
+            badge: 'Side · 아스파라거스',
+            koName: '아스파라거스 구이',
+            enName: 'Grilled Asparagus',
+            desc: '불향을 입혀 아삭하게 구워낸 아스파라거스로 느끼함을 깔끔하게 잡아줍니다.',
+            priceText: '약 290 ~ 390 THB',
+            avgThb: 340,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1515516969-d4008cc6241a?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'sub_sauces',
+            category: 'sub',
+            badge: 'Sauce · 소스 단품',
+            koName: '후추 · 머쉬룸 · 치미추리 소스',
+            enName: 'Pepper / Mushroom / Chimichurri Sauce',
+            desc: '스테이크와 곁들이는 대표 소스입니다. 필요한 수량만큼 선택해 주문하세요.',
+            priceText: '개당 약 150 THB',
+            avgThb: 150,
+            unit: '개',
+            img: 'https://images.unsplash.com/photo-1472476474098-bd74fd34f727?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=800'
+          }
+        ]
+      },
+      {
+        id: 'premium',
+        title: 'Premium Sets · 프리미엄 세트',
+        subtitle: '여럿이 나누기 좋은 쉐어링 플래터 & 프리미엄 디너 세트 · 세전 THB 기준',
+        items: [
+          {
+            id: 'set_mix_grill',
+            category: 'premium',
+            badge: '쉐어링 플래터',
+            koName: '아르헨티나 믹스 그릴 플래터',
+            enName: 'Argentine Mix Grill Platter',
+            desc: '스테이크와 그릴 육류·소시지 구성을 함께 담아 여럿이 나눠 먹기 좋은 플래터입니다.',
+            priceText: '약 4,990 THB',
+            avgThb: 4990,
+            unit: '세트',
+            img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'set_grand_gaucho',
+            category: 'premium',
+            badge: '대형 쉐어링 플래터',
+            koName: '그랜드 가우초 쉐어링 플래터',
+            enName: 'Grand Gaucho Sharing Platter',
+            desc: '다채로운 스테이크 부위와 그릴 메뉴를 풍성하게 구성한 다인원 공유 플래터입니다.',
+            priceText: '약 6,990 THB',
+            avgThb: 6990,
+            unit: '세트',
+            img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'set_prime_wagyu',
+            category: 'premium',
+            badge: '프라임 & 와규 세트',
+            koName: '프라임 & 와규 스테이크 세트',
+            enName: 'Prime & Wagyu Steak Feast Set',
+            desc: '프라임 등급과 와규 스테이크를 중심으로 곁들임과 함께 즐기는 프리미엄 디너 세트입니다.',
+            priceText: '약 8,500 THB',
+            avgThb: 8500,
+            unit: '세트',
+            img: 'https://images.pexels.com/photos/361184/pexels-photo-361184.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fallbackImg: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80'
+          }
+        ]
+      },
+      {
+        id: 'wine',
+        title: 'Wine · 추천 와인 리스트',
+        subtitle: '스테이크 페어링 레드 & 스파클링 와인 · 병당 세전 THB 기준',
+        items: [
+          {
+            id: 'wine_catena',
+            category: 'wine',
+            badge: '아르헨티나 · 말벡',
+            koName: '카테나 말벡',
+            enName: 'Catena Malbec',
+            desc: '블랙베리·자두 향과 부드러운 타닌이 돋보이는 대표 말벡으로 스테이크와 궁합이 좋습니다.',
+            priceText: '약 2,800 ~ 3,500 THB',
+            avgThb: 3150,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'wine_luigi',
+            category: 'wine',
+            badge: '아르헨티나 · 말벡',
+            koName: '루이지 보스카 말벡',
+            enName: 'Luigi Bosca Malbec',
+            desc: '깔끔한 산미와 균형감이 좋아 에피타이저부터 메인 스테이크까지 두루 어울립니다.',
+            priceText: '약 2,400 ~ 3,000 THB',
+            avgThb: 2700,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1586370434639-0fe43b2d12e6?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'wine_montes',
+            category: 'wine',
+            badge: '칠레 · 카베르네 소비뇽',
+            koName: '몬테스 알파 카베르네 소비뇽',
+            enName: 'Montes Alpha Cabernet Sauvignon',
+            desc: '묵직한 바디감과 스파이시한 여운이 있어 프라임 스테이크와 잘 맞습니다.',
+            priceText: '약 2,300 ~ 2,900 THB',
+            avgThb: 2600,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'wine_chandon',
+            category: 'wine',
+            badge: '아르헨티나 · 브뤼 스파클링',
+            koName: '샹동 브뤼 스파클링',
+            enName: 'Chandon Brut',
+            desc: '식사 시작 건배나 가벼운 안주와 함께 즐기기 좋은 산뜻한 스파클링 와인입니다.',
+            priceText: '약 1,900 ~ 2,500 THB',
+            avgThb: 2200,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+          }
+        ]
+      },
+      {
+        id: 'champagne',
+        title: 'Champagne · 샴페인 리스트',
+        subtitle: '건배 & 스페셜 모임용 프랑스 샴페인 · 병당 세전 THB 기준',
+        items: [
+          {
+            id: 'champ_moet',
+            category: 'champagne',
+            badge: '샴페인 · 브뤼',
+            koName: '모엣 샹동 임페리얼 브뤼',
+            enName: 'Moët & Chandon Impérial Brut',
+            desc: '사과·배·브리오슈의 균형 잡힌 풍미로 여럿이 함께 건배하기 좋은 클래식 샴페인입니다.',
+            priceText: '약 4,200 ~ 5,200 THB',
+            avgThb: 4700,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'champ_veuve',
+            category: 'champagne',
+            badge: '샴페인 · 옐로우 라벨',
+            koName: '뵈브 클리코 옐로우 라벨',
+            enName: 'Veuve Clicquot Yellow Label Brut',
+            desc: '시트러스와 구운 사과, 크리미한 질감이 돋보이며 식전주와 치즈·육류에 잘 어울립니다.',
+            priceText: '약 4,800 ~ 5,900 THB',
+            avgThb: 5350,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+          },
+          {
+            id: 'champ_ruinart',
+            category: 'champagne',
+            badge: '샴페인 · 블랑 드 블랑',
+            koName: '뤼나르 블랑 드 블랑',
+            enName: 'Ruinart Blanc de Blancs',
+            desc: '샤르도네 100%의 화이트 플라워·시트러스 향과 실키한 텍스처가 특징인 샴페인입니다.',
+            priceText: '약 6,800 ~ 8,200 THB',
+            avgThb: 7500,
+            unit: '병',
+            img: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800',
+            fallbackImg: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'champ_dp',
+            category: 'champagne',
+            badge: '샴페인 · 빈티지',
+            koName: '돔 페리뇽 빈티지',
+            enName: 'Dom Pérignon Vintage',
+            desc: '섬세한 기포와 아몬드·미네랄 여운이 길게 이어지는 프레스티지 빈티지 샴페인입니다.',
+            priceText: '약 13,500 ~ 16,500 THB',
+            avgThb: 15000,
+            unit: '병',
+            img: 'https://images.unsplash.com/photo-1594372365401-3b5ff33eaa00?auto=format&fit=crop&w=800&q=80',
+            fallbackImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * 원클릭 12인 추천 메뉴 조합 3종
+     */
+    const PRESETS = [
+      {
+        id: 'value',
+        badge: '실속 추천',
+        title: '가성비 알찬 모임',
+        summary: '믹스그릴 2 + 앵거스 4 + 사이드 + 와인 4병',
+        items: {
+          set_mix_grill: 2,
+          steak_angus_ribeye: 2,
+          steak_angus_filet: 2,
+          sub_chorizo: 2,
+          sub_provoleta: 2,
+          sub_spinach: 2,
+          sub_mashed: 2,
+          sub_asparagus: 2,
+          sub_sauces: 4,
+          wine_luigi: 2,
+          wine_chandon: 2
+        }
+      },
+      {
+        id: 'balance',
+        badge: '가장 인기',
+        title: '대표 밸런스 디너',
+        summary: '그랜드플래터 2 + 프라임 4 + 와인 4 + 모엣 1',
+        items: {
+          set_grand_gaucho: 2,
+          steak_prime_ribeye: 2,
+          steak_prime_filet: 2,
+          sub_chorizo: 2,
+          sub_carpaccio: 2,
+          sub_provoleta: 2,
+          sub_spinach: 2,
+          sub_mashed: 2,
+          sub_asparagus: 2,
+          sub_sauces: 4,
+          wine_catena: 2,
+          wine_montes: 2,
+          champ_moet: 1
+        }
+      },
+      {
+        id: 'premium',
+        badge: '프리미엄',
+        title: '토마호크·와규 풀코스',
+        summary: '와규세트 2 + 토마호크 2 + 와규 2 + 샴페인 3',
+        items: {
+          set_prime_wagyu: 2,
+          steak_tomahawk: 2,
+          steak_wagyu: 2,
+          sub_chorizo: 2,
+          sub_carpaccio: 2,
+          sub_provoleta: 2,
+          sub_spinach: 3,
+          sub_mashed: 2,
+          sub_asparagus: 3,
+          sub_sauces: 6,
+          wine_catena: 3,
+          champ_moet: 2,
+          champ_veuve: 1
+        }
+      }
+    ];
+
+    // 상태 변수
+    let activeCategory = 'all';
+    let currentView = 'card'; // 'card' | 'table'
+    let partySize = 12;
+    let exchangeRate = 42;
+    let activePresetId = null;
+    let currentLightboxItemId = null;
+    let toastTimer = null;
+
+    const orderQuantities = {};
+    SECTIONS.forEach(sec => {
+      sec.items.forEach(item => {
+        orderQuantities[item.id] = 0;
+      });
+    });
+
+    function formatThb(amount) {
+      return `${Math.round(amount).toLocaleString('ko-KR')} THB`;
+    }
+
+    function formatKrw(thbAmount) {
+      const krw = Math.round((thbAmount * exchangeRate) / 100) * 100;
+      if (krw >= 10000) {
+        const man = Math.floor(krw / 10000);
+        const rest = krw % 10000;
+        if (rest === 0) return `약 ${man.toLocaleString('ko-KR')}만원`;
+        const cheon = Math.round(rest / 1000);
+        if (cheon === 10) return `약 ${(man + 1).toLocaleString('ko-KR')}만원`;
+        if (cheon > 0) return `약 ${man.toLocaleString('ko-KR')}만 ${cheon}천원`;
+        return `약 ${man.toLocaleString('ko-KR')}만원`;
+      }
+      return `약 ${krw.toLocaleString('ko-KR')}원`;
+    }
+
+    function getItemById(id) {
+      for (const sec of SECTIONS) {
+        const found = sec.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function calcPresetGrandTotal(preset) {
+      let sub = 0;
+      Object.entries(preset.items).forEach(([id, qty]) => {
+        const item = getItemById(id);
+        if (item) sub += item.avgThb * qty;
+      });
+      return sub * 1.1 * 1.07;
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById('presetGrid');
+      grid.innerHTML = PRESETS.map(preset => {
+        const grand = calcPresetGrandTotal(preset);
+        const per = grand / partySize;
+        const isActive = activePresetId === preset.id;
+        return `
+          <button
+            type="button"
+            onclick="applyPreset('${preset.id}')"
+            class="preset-card ${isActive ? 'active' : ''} text-left rounded-xl p-3 flex flex-col justify-between gap-1.5"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#d4af37]/20 text-[#f3e5ab] border border-[#d4af37]/35">
+                  ${preset.badge}
+                </span>
+                ${isActive ? '<span class="text-[10px] font-bold gold-text">✓ 적용됨</span>' : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-white mt-1.5">${preset.title}</div>
+              <p class="text-[11px] text-[#d8c7c2] leading-snug mt-0.5">${preset.summary}</p>
+            </div>
+            <div class="pt-1.5 border-t border-[#d4af37]/20 flex items-baseline justify-between gap-1">
+              <span class="text-[11px] text-[#cbb6b0]">${partySize}인 기준 1인</span>
+              <span class="text-xs font-bold gold-text">${formatKrw(per)}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.applyPreset = function (presetId) {
+      const preset = PRESETS.find(p => p.id === presetId);
+      if (!preset) return;
+
+      SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          orderQuantities[item.id] = preset.items[item.id] || 0;
+        });
+      });
+
+      activePresetId = presetId;
+      renderPresets();
+      renderMenu();
+      showToast(`✨ '${preset.title}' 조합이 담겼습니다! 메뉴를 눌러 자유롭게 추가·수정하세요.`);
+    };
+
+    function buildImgHtml(item, extraClass = '') {
+      const safeKo = item.koName.replace(/'/g, "\\'");
+      const safeEn = item.enName.replace(/'/g, "\\'");
+      const safeFallback = item.fallbackImg.replace(/'/g, "\\'");
+      return `
+        <img
+          src="${item.img}"
+          alt="${item.koName} (${item.enName})"
+          loading="lazy"
+          data-fb-step="0"
+          class="${extraClass}"
+          onerror="window.handleImageError(this, '${safeFallback}', '${safeKo}', '${safeEn}')"
+        />
+      `;
+    }
+
+    function renderMenu() {
+      const target = document.getElementById('contentArea');
+
+      let visibleSections = [];
+      if (activeCategory === 'all') {
+        visibleSections = SECTIONS;
+      } else if (activeCategory === 'selected') {
+        visibleSections = SECTIONS
+          .map(sec => ({
+            ...sec,
+            items: sec.items.filter(item => (orderQuantities[item.id] || 0) > 0)
+          }))
+          .filter(sec => sec.items.length > 0);
+      } else {
+        visibleSections = SECTIONS.filter(sec => sec.id === activeCategory);
+      }
+
+      if (visibleSections.length === 0) {
+        target.innerHTML = `
+          <div class="rounded-2xl bg-[#1f0d12] border border-[#d4af37]/30 py-12 px-5 text-center space-y-3">
+            <p class="text-sm font-bold cream-text">아직 담은 메뉴가 없습니다</p>
+            <p class="text-xs text-[#d8c7c2]">상단의 <strong>추천 조합 버튼</strong>을 누르거나, <strong>전체 메뉴</strong>에서 원하는 메뉴를 톡 눌러 담아보세요!</p>
+            <button type="button" onclick="switchCategory('all')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f3e5ab] to-[#d4af37] text-[#141012] text-xs font-bold cursor-pointer">
+              전체 메뉴 보러가기
+            </button>
+          </div>
+        `;
+        updateSummary();
+        return;
+      }
+
+      if (currentView === 'card') {
+        target.innerHTML = visibleSections.map(sec => {
+          const cardsHtml = sec.items.map(item => {
+            const qty = orderQuantities[item.id] || 0;
+            const lineThb = qty * item.avgThb;
+            return `
+              <article
+                class="menu-card ${qty > 0 ? 'selected' : ''} rounded-2xl p-3.5 flex items-start gap-3.5"
+                data-item-card="${item.id}"
+                onclick="handleMenuCardClick(event, '${item.id}')"
+              >
+                <button
+                  type="button"
+                  class="photo-box w-24 h-24 sm:w-28 sm:h-28 rounded-xl"
+                  onclick="event.stopPropagation(); openLightbox('${item.id}')"
+                  aria-label="${item.koName} 사진 확대"
+                >
+                  ${buildImgHtml(item)}
+                  <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-[10px] text-[#f3e5ab] border border-[#d4af37]/40">확대</span>
+                </button>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#f3e5ab] border border-[#d4af37]/30">
+                      ${item.badge}
+                    </span>
+                    <div class="text-right">
+                      <span class="text-xs sm:text-sm font-bold gold-text block">${item.priceText}</span>
+                      <span class="text-[10px] text-[#cbb6b0]">${formatKrw(item.avgThb)}</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-1">
+                    <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${item.koName}</h3>
+                    <p class="text-[11px] sm:text-xs text-[#f3e5ab]/80 leading-tight">${item.enName}</p>
+                  </div>
+
+                  <p class="mt-1 text-xs leading-relaxed text-[#d8c7c2]">
+                    ${item.desc}
+                  </p>
+
+                  <div class="mt-2.5 pt-2 border-t border-[#d4af37]/15 flex items-center justify-between gap-2">
+                    <span class="text-xs text-[#d8c7c2]" data-item-status="${item.id}">
+                      ${qty > 0
+                        ? `<strong class="cream-text">${qty}${item.unit} 선택</strong> · <span class="gold-text font-semibold">${formatThb(lineThb)}</span>`
+                        : '<span class="text-[11px] text-[#cbb6b0]">누르면 바로 +1 담김</span>'
+                      }
+                    </span>
+                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                      <button type="button" class="stepper-btn" onclick="changeQty('${item.id}', -1)" aria-label="${item.koName} 수량 빼기">−</button>
+                      <span class="min-w-[22px] text-center text-xs font-bold text-white" data-item-qty="${item.id}">${qty}</span>
+                      <button type="button" class="stepper-btn" onclick="changeQty('${item.id}', 1)" aria-label="${item.koName} 수량 더하기">+</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <section>
+              <div class="mb-3">
+                <h2 class="text-base sm:text-lg font-bold cream-text flex items-center gap-2">
+                  <span class="w-1.5 h-4 rounded-full bg-[#d4af37] inline-block"></span>
+                  ${sec.title}
+                </h2>
+                <p class="text-xs text-[#d8c7c2] mt-0.5">${sec.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        }).join('');
+      } else {
+        target.innerHTML = visibleSections.map(sec => {
+          const rowsHtml = sec.items.map(item => {
+            const qty = orderQuantities[item.id] || 0;
+            return `
+              <tr
+                class="menu-row ${qty > 0 ? 'selected' : ''} border-b border-[#d4af37]/15 last:border-none align-middle"
+                data-item-row="${item.id}"
+                onclick="handleMenuCardClick(event, '${item.id}')"
+              >
+                <td class="py-2.5 pr-3 w-[68px]" onclick="event.stopPropagation()">
+                  <button
+                    type="button"
+                    class="photo-box w-14 h-14 sm:w-16 sm:h-16 rounded-lg block"
+                    onclick="openLightbox('${item.id}')"
+                    aria-label="${item.koName} 사진 확대"
+                  >
+                    ${buildImgHtml(item)}
+                  </button>
+                </td>
+                <td class="py-2.5 pr-2">
+                  <div class="text-xs sm:text-sm font-bold text-white">${item.koName}</div>
+                  <div class="text-[11px] text-[#f3e5ab]/80">${item.enName}</div>
+                  <p class="text-[11px] text-[#d8c7c2] mt-0.5 leading-snug">${item.desc}</p>
+                </td>
+                <td class="py-2.5 px-2 whitespace-nowrap text-right">
+                  <span class="text-xs sm:text-sm font-bold gold-text block">${item.priceText}</span>
+                  <span class="text-[10px] text-[#cbb6b0]">${formatKrw(item.avgThb)}</span>
+                </td>
+                <td class="py-2.5 pl-2 whitespace-nowrap text-right" onclick="event.stopPropagation()">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" class="stepper-btn !w-7 !h-7 !text-xs" onclick="changeQty('${item.id}', -1)" aria-label="${item.koName} 감소">−</button>
+                    <span class="min-w-[30px] text-center text-xs font-bold cream-text" data-item-row-qty="${item.id}">${qty}${item.unit}</span>
+                    <button type="button" class="stepper-btn !w-7 !h-7 !text-xs" onclick="changeQty('${item.id}', 1)" aria-label="${item.koName} 증가">+</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          return `
+            <section class="menu-card !cursor-default rounded-2xl p-3.5 sm:p-4">
+              <div class="mb-2.5">
+                <h2 class="text-base font-bold cream-text">${sec.title}</h2>
+                <p class="text-xs text-[#d8c7c2]">${sec.subtitle}</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="border-b border-[#d4af37]/30 text-[11px] gold-text">
+                      <th class="pb-2 font-semibold">사진</th>
+                      <th class="pb-2 font-semibold">메뉴 &amp; 설명 (줄 클릭 시 +1)</th>
+                      <th class="pb-2 font-semibold text-right">금액(세전)</th>
+                      <th class="pb-2 font-semibold text-right">주문</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </section>
+          `;
+        }).join('');
+      }
+
+      updateSummary();
+    }
+
+    window.handleMenuCardClick = function (event, id) {
+      changeQty(id, 1, true);
+    };
+
+    window.changeQty = function (id, delta, flash = false) {
+      const current = orderQuantities[id] || 0;
+      const next = Math.max(0, Math.min(30, current + delta));
+      orderQuantities[id] = next;
+      activePresetId = null;
+      renderPresets();
+
+      // '담은 메뉴' 탭에서 0이 되면 전체 다시 그리기, 그 외에는 이미지 깜박임 없이 해당 카드만 즉시 갱신
+      if (activeCategory === 'selected' && next === 0) {
+        renderMenu();
+      } else {
+        syncItemDom(id, flash);
+        updateSummary();
+      }
+
+      // 라이트박스가 열려 있으면 수량도 동기화
+      if (currentLightboxItemId === id) {
+        const item = getItemById(id);
+        if (item) {
+          document.getElementById('lbQty').textContent = `${next}${item.unit}`;
+        }
+      }
+    };
+
+    function syncItemDom(id, flash) {
+      const item = getItemById(id);
+      if (!item) return;
+      const qty = orderQuantities[id] || 0;
+      const lineThb = qty * item.avgThb;
+
+      const cardEl = document.querySelector(`[data-item-card="${id}"]`);
+      if (cardEl) {
+        cardEl.classList.toggle('selected', qty > 0);
+        if (flash) {
+          cardEl.classList.remove('tap-flash');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('tap-flash');
+        }
+      }
+      const qtyEl = document.querySelector(`[data-item-qty="${id}"]`);
+      if (qtyEl) qtyEl.textContent = qty;
+
+      const statusEl = document.querySelector(`[data-item-status="${id}"]`);
+      if (statusEl) {
+        statusEl.innerHTML = qty > 0
+          ? `<strong class="cream-text">${qty}${item.unit} 선택</strong> · <span class="gold-text font-semibold">${formatThb(lineThb)}</span>`
+          : '<span class="text-[11px] text-[#cbb6b0]">누르면 바로 +1 담김</span>';
+      }
+
+      const rowEl = document.querySelector(`[data-item-row="${id}"]`);
+      if (rowEl) {
+        rowEl.classList.toggle('selected', qty > 0);
+      }
+      const rowQtyEl = document.querySelector(`[data-item-row-qty="${id}"]`);
+      if (rowQtyEl) {
+        rowQtyEl.textContent = `${qty}${item.unit}`;
+      }
+    }
+
+    function calculateTotals() {
+      let subtotal = 0;
+      let totalCount = 0;
+      const selectedItems = [];
+
+      SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          const q = orderQuantities[item.id] || 0;
+          if (q > 0) {
+            subtotal += q * item.avgThb;
+            totalCount += q;
+            selectedItems.push({ ...item, qty: q, lineSubtotal: q * item.avgThb });
+          }
+        });
+      });
+
+      // Service Charge 10% + VAT 7% (1.10 * 1.07 = 1.177)
+      const serviceAndVat = subtotal * (1.1 * 1.07 - 1);
+      const grandTotal = subtotal + serviceAndVat;
+      const perPerson = grandTotal / partySize;
+
+      return { subtotal, serviceAndVat, grandTotal, perPerson, totalCount, selectedItems };
+    }
+
+    function updateSummary() {
+      const { subtotal, serviceAndVat, grandTotal, perPerson, totalCount, selectedItems } = calculateTotals();
+
+      document.getElementById('selectedTabCount').textContent = totalCount;
+      document.getElementById('sumQty').textContent = totalCount;
+      document.getElementById('sumSubtotal').textContent = formatThb(subtotal);
+      document.getElementById('sumTax').textContent = `+${formatThb(serviceAndVat)}`;
+      document.getElementById('sumGrandTotal').textContent = formatThb(grandTotal);
+      document.getElementById('sumGrandTotalKrw').textContent = `(${formatKrw(grandTotal)})`;
+      document.getElementById('sumPerPerson').textContent =
+        `${partySize}명 기준 1인 약 ${formatThb(perPerson)} (${formatKrw(perPerson)})`;
+
+      document.getElementById('modalSubtotal').textContent = `${formatThb(subtotal)} (${formatKrw(subtotal)})`;
+      document.getElementById('modalTax').textContent = `+${formatThb(serviceAndVat)}`;
+      document.getElementById('modalGrandTotal').textContent = `${formatThb(grandTotal)} (${formatKrw(grandTotal)})`;
+      document.getElementById('modalPerPerson').textContent =
+        `${partySize}명 기준 1인 약 ${formatThb(perPerson)} (${formatKrw(perPerson)})`;
+
+      const listEl = document.getElementById('orderListContainer');
+      if (selectedItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-[#d8c7c2]">
+            아직 선택한 메뉴가 없습니다.<br/>
+            메뉴를 톡 누르거나 상단 <strong class="cream-text">추천 조합 버튼</strong>을 눌러보세요.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = selectedItems.map(entry => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#180a0e] border border-[#d4af37]/20">
+            <div class="min-w-0">
+              <div class="font-bold text-white truncate">${entry.koName}</div>
+              <div class="text-[11px] text-[#f3e5ab]/75 truncate">${entry.enName}</div>
+              <div class="text-[11px] text-[#d8c7c2] mt-0.5">
+                ${formatThb(entry.avgThb)} × ${entry.qty}${entry.unit} = <strong class="gold-text">${formatThb(entry.lineSubtotal)}</strong>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="stepper-btn !w-6 !h-6 !text-xs" onclick="changeQty('${entry.id}', -1)" aria-label="${entry.koName} 감소">−</button>
+              <span class="min-w-[20px] text-center font-bold cream-text">${entry.qty}</span>
+              <button type="button" class="stepper-btn !w-6 !h-6 !text-xs" onclick="changeQty('${entry.id}', 1)" aria-label="${entry.koName} 증가">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.switchCategory = function (filter) {
+      activeCategory = filter;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filter);
+      });
+      renderMenu();
+    };
+
+    // 라이트박스 열기/닫기
+    window.openLightbox = function (id) {
+      const item = getItemById(id);
+      if (!item) return;
+
+      currentLightboxItemId = id;
+      const modal = document.getElementById('lightboxModal');
+      const lbImg = document.getElementById('lbImg');
+
+      document.getElementById('lbBadge').textContent = item.badge;
+      document.getElementById('lbTitle').textContent = item.koName;
+      document.getElementById('lbEnName').textContent = item.enName;
+      document.getElementById('lbDesc').textContent = item.desc;
+      document.getElementById('lbPrice').textContent = `${item.priceText} (세전)`;
+      document.getElementById('lbPriceKrw').textContent = `${formatKrw(item.avgThb)} (1 THB = ${exchangeRate}원 기준)`;
+      document.getElementById('lbQty').textContent = `${orderQuantities[item.id] || 0}${item.unit}`;
+
+      lbImg.setAttribute('data-fb-step', '0');
+      lbImg.alt = `${item.koName} (${item.enName})`;
+      lbImg.onerror = function () {
+        window.handleImageError(lbImg, item.fallbackImg, item.koName, item.enName);
+      };
+      lbImg.src = item.img;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function closeLightbox() {
+      currentLightboxItemId = null;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openOrderModal() {
+      updateSummary();
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('복사에 실패했습니다. 화면을 직접 복사해 주세요.');
+      }
+    }
+
+    // 영문 주문서 복사
+    function copyEnglishOrder() {
+      const { selectedItems } = calculateTotals();
+      const lines = [
+        `[El Gaucho Pattaya - Thappraya | Order for ${partySize} Adults]`,
+        ''
+      ];
+
+      if (selectedItems.length === 0) {
+        lines.push('(No items selected yet - please check menu items with the table)');
+      } else {
+        selectedItems.forEach(entry => {
+          lines.push(`- ${entry.enName} x ${entry.qty} (${entry.koName})`);
+        });
+      }
+
+      lines.push('');
+      lines.push('* Note: Please confirm steak doneness (Medium Rare / Medium). Prices exclude 10% service charge & 7% VAT.');
+
+      copyTextToClipboard(lines.join('\n'), '직원용 영문 주문서가 복사되었습니다.');
+    }
+
+    // 카카오톡 공유용 한글 요약 복사
+    function copyKoreanSummary() {
+      const { subtotal, serviceAndVat, grandTotal, perPerson, selectedItems } = calculateTotals();
+      const lines = [
+        `[엘가우초 파타야 · ${partySize}인 저녁 예상 주문서]`,
+        ''
+      ];
+
+      if (selectedItems.length === 0) {
+        lines.push('아직 선택한 메뉴가 없습니다.');
+      } else {
+        selectedItems.forEach(entry => {
+          lines.push(`• ${entry.koName} × ${entry.qty}${entry.unit} (${formatThb(entry.lineSubtotal)})`);
+        });
+        lines.push('');
+        lines.push(`- 세전 합계: ${formatThb(subtotal)}`);
+        lines.push(`- 봉사료 10% + VAT 7%: +${formatThb(serviceAndVat)}`);
+        lines.push(`- 최종 예상 합계: ${formatThb(grandTotal)} (${formatKrw(grandTotal)})`);
+        lines.push(`- ${partySize}명 1인당: 약 ${formatThb(perPerson)} (${formatKrw(perPerson)})`);
+      }
+
+      copyTextToClipboard(lines.join('\n'), '카톡 공유용 한글 주문 요약이 복사되었습니다.');
+    }
+
+    // 이벤트 연결
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchCategory(btn.dataset.filter);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('viewCardBtn').addEventListener('click', () => {
+      currentView = 'card';
+      document.getElementById('viewCardBtn').classList.add('active');
+      document.getElementById('viewTableBtn').classList.remove('active');
+      renderMenu();
+    });
+
+    document.getElementById('viewTableBtn').addEventListener('click', () => {
+      currentView = 'table';
+      document.getElementById('viewTableBtn').classList.add('active');
+      document.getElementById('viewCardBtn').classList.remove('active');
+      renderMenu();
+    });
+
+    document.getElementById('partyMinusBtn').addEventListener('click', () => {
+      partySize = Math.max(1, partySize - 1);
+      document.getElementById('partySizeDisplay').textContent = `${partySize}명`;
+      renderPresets();
+      updateSummary();
+    });
+
+    document.getElementById('partyPlusBtn').addEventListener('click', () => {
+      partySize = Math.min(50, partySize + 1);
+      document.getElementById('partySizeDisplay').textContent = `${partySize}명`;
+      renderPresets();
+      updateSummary();
+    });
+
+    document.getElementById('exchangeRateInput').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val > 0) {
+        exchangeRate = val;
+        renderPresets();
+        renderMenu();
+      }
+    });
+
+    document.getElementById('clearOrderBtn').addEventListener('click', () => {
+      SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          orderQuantities[item.id] = 0;
+        });
+      });
+      activePresetId = null;
+      renderPresets();
+      renderMenu();
+      showToast('선택한 메뉴를 모두 초기화했습니다.');
+    });
+
+    document.getElementById('lbMinusBtn').addEventListener('click', () => {
+      if (currentLightboxItemId) changeQty(currentLightboxItemId, -1);
+    });
+
+    document.getElementById('lbPlusBtn').addEventListener('click', () => {
+      if (currentLightboxItemId) changeQty(currentLightboxItemId, 1);
+    });
+
+    document.getElementById('copyOrderBtn').addEventListener('click', copyEnglishOrder);
+    document.getElementById('modalCopyBtn').addEventListener('click', copyEnglishOrder);
+    document.getElementById('modalCopyKoBtn').addEventListener('click', copyKoreanSummary);
+    document.getElementById('openOrderModalBtn').addEventListener('click', openOrderModal);
+    document.getElementById('dockOrderBtn').addEventListener('click', openOrderModal);
+    document.getElementById('closeOrderModalBtn').addEventListener('click', closeOrderModal);
+    document.getElementById('closeLbBtn').addEventListener('click', closeLightbox);
+
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    });
+    document.getElementById('orderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderModal') closeOrderModal();
+    });
+
+    // 초기 렌더
+    renderPresets();
+    renderMenu();
+  </script>
+</body>
+</html>
