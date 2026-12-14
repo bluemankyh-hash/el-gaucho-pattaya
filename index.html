@@ -62,13 +62,13 @@
 
     .app-shell {
       width: 100%;
-      max-width: 1040px;
+      max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-page) 30%, var(--bg-page) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-page) 22%, var(--bg-page) 100%);
       border-left: 1px solid var(--accent-border);
       border-right: 1px solid var(--accent-border);
-      padding-bottom: 210px;
+      padding-bottom: 92px;
       transition: background 0.25s ease;
     }
 
@@ -260,42 +260,19 @@
 </head>
 <body>
   <div class="app-shell" id="appRoot">
-    <!-- 상단 고정 헤더 & 식당 전환 스위처 -->
-    <header class="sticky-header sticky top-0 z-30 px-3.5 sm:px-6 pt-3.5 pb-3 rounded-b-2xl">
-      <div class="flex flex-wrap items-start justify-between gap-2">
-        <div class="min-w-0">
-          <p class="text-[11px] font-semibold tracking-wider uppercase accent-text">
-            Pattaya Dinner Guide · Dual Restaurant Menu &amp; Calculator
-          </p>
-          <h1 class="text-base sm:text-xl font-bold accent-light-text leading-snug mt-0.5">
-            파타야 저녁 메뉴 &amp; 자동 계산기 (엘가우초 · 비프이터)
-          </h1>
-        </div>
-
-        <button
-          type="button"
-          id="topOrderBtn"
-          class="text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-95 transition cursor-pointer shrink-0"
-          style="background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%); color: var(--bg-top);"
-        >
-          주문서 / 복사
-        </button>
-      </div>
-
-      <!-- 2개 식당 전환 대형 탭 -->
-      <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2" role="tablist" aria-label="식당 선택">
+    <!-- 초슬림 상단 고정 헤더 (휴대폰 최적화: 식당 탭 1줄 + 카테고리 1줄 = 약 78px) -->
+    <header class="sticky-header sticky top-0 z-30 px-2.5 pt-2 pb-2">
+      <!-- 1줄: 2개 식당 좌우 나란히 전환 탭 -->
+      <div class="grid grid-cols-2 gap-1.5" role="tablist" aria-label="식당 선택">
         <button
           type="button"
           id="tabElGaucho"
           role="tab"
           aria-selected="true"
-          class="resto-tab active-elgaucho rounded-xl px-3.5 py-2.5 text-left cursor-pointer"
+          class="resto-tab active-elgaucho rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5"
         >
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold">1. 엘가우초 파타야 (El Gaucho)</span>
-            <span id="badgeCartElGaucho" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/20">0개 담김</span>
-          </div>
-          <p class="text-[11px] opacity-85 mt-0.5 truncate">Thappraya Rd · +10% 봉사료 &amp; 7% VAT 별도</p>
+          <span class="text-xs font-bold truncate">1. 엘가우초</span>
+          <span id="badgeCartElGaucho" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-black/20 shrink-0">0</span>
         </button>
 
         <button
@@ -303,27 +280,79 @@
           id="tabBeefeater"
           role="tab"
           aria-selected="false"
-          class="resto-tab rounded-xl px-3.5 py-2.5 text-left cursor-pointer"
+          class="resto-tab rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5"
         >
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold">2. 비프이터 스테이크 (Beefeater)</span>
-            <span id="badgeCartBeefeater" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/25">0개 담김</span>
-          </div>
-          <p class="text-[11px] opacity-85 mt-0.5 truncate">Soi Diana / Pattaya Sai Song Rd · 가성비 스테이크 &amp; 펍</p>
+          <span class="text-xs font-bold truncate">2. 비프이터</span>
+          <span id="badgeCartBeefeater" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-black/25 shrink-0">0</span>
         </button>
       </div>
 
-      <!-- 인원수 / 환율 / 초기화 바 -->
-      <div class="mt-2.5 px-3 py-2 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2" style="background: var(--bg-card-alt); border-color: var(--accent-border);">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <div class="inline-flex items-center gap-1.5">
-            <span class="accent-light-text font-semibold">인원</span>
-            <button type="button" id="partyMinusBtn" class="qty-btn !w-6 !h-6 !text-xs" aria-label="인원 줄이기">−</button>
-            <strong id="partySizeDisplay" class="text-white min-w-[34px] text-center">12명</strong>
-            <button type="button" id="partyPlusBtn" class="qty-btn !w-6 !h-6 !text-xs" aria-label="인원 늘리기">+</button>
-          </div>
+      <!-- 2줄: 가로 스크롤 카테고리 필터 -->
+      <nav id="categoryBar" class="mt-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="카테고리 필터">
+        <!-- JS 동적 업데이트 -->
+      </nav>
+    </header>
 
-          <div class="inline-flex items-center gap-1 text-[11px] sub-text">
+    <!-- 플로팅 알림 토스트 (화면 밀림 방지) -->
+    <div
+      id="toastBanner"
+      class="hidden fixed top-[84px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[496px] z-40 px-3 py-2 rounded-xl text-xs font-semibold accent-light-text border shadow-xl text-center"
+      style="background: color-mix(in srgb, var(--bg-card) 96%, transparent); border-color: var(--accent);"
+    ></div>
+
+    <!-- 스크롤 시 함께 올라가는 초슬림 1줄 도구 바 (고정 X → 메뉴 공간 극대화) -->
+    <section class="px-2.5 pt-2 pb-1">
+      <div class="px-2.5 py-1.5 rounded-xl border flex items-center justify-between gap-1.5 text-[11px]" style="background: var(--bg-card-alt); border-color: var(--accent-border);">
+        <div class="inline-flex items-center gap-1 shrink-0">
+          <span class="accent-light-text font-semibold">인원</span>
+          <button type="button" id="partyMinusBtn" class="qty-btn !w-6 !h-6 !text-xs" aria-label="인원 줄이기">−</button>
+          <strong id="partySizeDisplay" class="text-white min-w-[30px] text-center text-xs">12명</strong>
+          <button type="button" id="partyPlusBtn" class="qty-btn !w-6 !h-6 !text-xs" aria-label="인원 늘리기">+</button>
+        </div>
+
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button
+            type="button"
+            id="togglePresetBtn"
+            class="px-2 py-1 rounded-lg border font-semibold accent-light-text whitespace-nowrap cursor-pointer"
+            style="background: var(--accent-soft); border-color: var(--accent);"
+          >
+            ✨ 추천
+          </button>
+          <button
+            type="button"
+            id="toggleInfoBtn"
+            class="px-2 py-1 rounded-lg border sub-text whitespace-nowrap cursor-pointer"
+            style="background: var(--bg-page); border-color: var(--accent-border);"
+          >
+            ℹ️ 설정
+          </button>
+          <button
+            type="button"
+            id="resetActiveCartBtn"
+            class="px-2 py-1 rounded-lg border accent-text whitespace-nowrap cursor-pointer"
+            style="background: var(--bg-page); border-color: var(--accent-border);"
+          >
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- 접이식 ①: 원클릭 추천 조합 드로어 (기본 접힘 → 메뉴 바로 보임) -->
+      <div id="presetDrawer" class="hidden mt-2 rounded-xl border p-2.5" style="background: var(--bg-card-alt); border-color: var(--accent-border);">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 id="presetSectionTitle" class="text-xs font-bold accent-light-text">✨ 원클릭 추천 조합</h2>
+          <button type="button" onclick="toggleDrawer('preset', false)" class="text-[11px] sub-text px-1.5 py-0.5 cursor-pointer">닫기 ✕</button>
+        </div>
+        <div class="grid grid-cols-1 gap-2" id="presetGrid">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 접이식 ②: 환율·보기전환·매장정보·공식링크 드로어 (기본 접힘) -->
+      <div id="infoDrawer" class="hidden mt-2 rounded-xl border p-2.5 space-y-2 text-[11px]" style="background: var(--bg-card-alt); border-color: var(--accent-border);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-1 sub-text">
             <span>환율 1 THB =</span>
             <input
               type="number"
@@ -333,111 +362,57 @@
               max="200"
               step="1"
               aria-label="바트 원화 환율"
-              class="w-12 px-1.5 py-0.5 rounded-md font-bold text-center border accent-light-text focus:outline-none"
+              class="w-12 px-1 py-0.5 rounded-md font-bold text-center border accent-light-text focus:outline-none"
               style="background: var(--bg-page); border-color: var(--accent-border);"
             />
             <span>원</span>
           </div>
+          <div class="inline-flex rounded-lg overflow-hidden border" style="background: var(--bg-page); border-color: var(--accent-border);">
+            <button type="button" id="cardViewBtn" class="view-btn active px-2 py-1 cursor-pointer">카드</button>
+            <button type="button" id="tableViewBtn" class="view-btn px-2 py-1 cursor-pointer">메뉴표</button>
+          </div>
         </div>
 
-        <button
-          type="button"
-          id="resetActiveCartBtn"
-          class="text-[11px] px-2.5 py-1 rounded-lg border accent-text cursor-pointer"
-          style="background: var(--bg-page); border-color: var(--accent-border);"
-        >
-          현재 식당 초기화
-        </button>
-      </div>
-
-      <!-- 현재 선택된 식당 정보 배너 -->
-      <div id="activeRestoBanner" class="mt-2 px-3 py-1.5 rounded-xl border text-[11px] flex flex-wrap items-center justify-between gap-1.5" style="background: var(--bg-card-alt); border-color: var(--accent-border);">
-        <!-- JS 동적 업데이트 -->
-      </div>
-
-      <!-- 실제 매장 사진 · 공식 사이트 · 블로그 후기 바로보기 링크 바 -->
-      <div id="quickLinksBar" class="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="실제 매장 사진 및 후기 바로보기">
-        <!-- JS 동적 업데이트 -->
-      </div>
-
-      <!-- 카테고리 필터 필 -->
-      <nav id="categoryBar" class="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="카테고리 필터">
-        <!-- JS 동적 업데이트 -->
-      </nav>
-
-      <!-- 안내 & 보기 전환 (카드 / 테이블) -->
-      <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <span class="accent-light-text font-medium">💡 메뉴를 톡 누르면 바로 담기고 자동 계산됩니다! (사진 클릭 = 확대)</span>
-        <div class="inline-flex rounded-xl overflow-hidden border" style="background: var(--bg-page); border-color: var(--accent-border);">
-          <button type="button" id="cardViewBtn" class="view-btn active px-2.5 py-1 cursor-pointer">카드 보기</button>
-          <button type="button" id="tableViewBtn" class="view-btn px-2.5 py-1 cursor-pointer">메뉴표 보기</button>
+        <div id="activeRestoBanner" class="px-2.5 py-1.5 rounded-lg border leading-relaxed" style="background: var(--bg-page); border-color: var(--accent-border);">
+          <!-- JS 동적 업데이트 -->
         </div>
-      </div>
 
-      <!-- 알림 토스트 -->
-      <div id="toastBanner" class="hidden mt-2 px-3 py-1.5 rounded-xl text-xs font-semibold accent-light-text border" style="background: var(--accent-soft); border-color: var(--accent);">
-      </div>
-    </header>
-
-    <!-- 원클릭 추천 조합 섹션 -->
-    <section class="px-3.5 sm:px-6 pt-4" aria-label="원클릭 추천 메뉴 조합">
-      <div class="rounded-2xl border p-3.5" style="background: var(--bg-card-alt); border-color: var(--accent-border);">
-        <div class="mb-2.5">
-          <h2 id="presetSectionTitle" class="text-sm font-bold accent-light-text flex items-center gap-1.5">
-            <span>✨</span> 버튼 한 번으로 쉽게 담는 추천 조합
-          </h2>
-          <p class="text-[11px] sub-text mt-0.5">
-            고르기 어려울 때 아래 버튼 하나만 누르세요! 담긴 뒤 원하는 메뉴를 톡톡 눌러 자유롭게 추가·삭제할 수 있습니다.
-          </p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="presetGrid">
-          <!-- JS 렌더링 -->
+        <div id="quickLinksBar" class="flex flex-wrap items-center gap-1.5" aria-label="실제 매장 사진 및 후기 바로보기">
+          <!-- JS 동적 업데이트 -->
         </div>
       </div>
     </section>
 
-    <!-- 메인 메뉴 렌더링 영역 -->
-    <main id="menuContent" class="px-3.5 sm:px-6 pt-5 space-y-7">
+    <!-- 메인 메뉴 렌더링 영역 (첫 화면부터 즉시 노출!) -->
+    <main id="menuContent" class="px-2.5 pt-2 space-y-5">
       <!-- JS 동적 렌더링 -->
     </main>
 
     <!-- 하단 안내 푸터 -->
-    <footer class="px-3.5 sm:px-6 pt-6 pb-3 text-[11px] leading-relaxed sub-text space-y-1">
-      <p>• <strong class="accent-light-text">엘가우초</strong>는 세전 표기(봉사료 10% + VAT 7% 자동 가산), <strong class="accent-light-text">비프이터</strong>는 VAT 포함 표기가(Net) 기준으로 계산됩니다.</p>
-      <p>• 원화 금액은 상단 환율 기준 참고용 예상 금액이며, 현지 환율에 따라 달라질 수 있습니다.</p>
+    <footer class="px-3 pt-5 pb-3 text-[11px] leading-relaxed sub-text space-y-1">
+      <p>• 메뉴를 톡 누르면 바로 +1 담기고 자동 계산됩니다. (사진 클릭 = 크게 보기)</p>
+      <p>• <strong class="accent-light-text">엘가우초</strong>: 봉사료 10% + VAT 7% 자동 가산 / <strong class="accent-light-text">비프이터</strong>: VAT 포함 표기가 기준</p>
     </footer>
 
-    <!-- 하단 고정 실시간 예산 & 주문 바 -->
-    <section class="bottom-dock fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[1040px] z-30 px-3.5 sm:px-6 py-3 rounded-t-2xl" aria-label="실시간 주문 합계">
-      <div class="flex flex-wrap items-center justify-between gap-1 text-xs sub-text">
-        <span>
-          <strong id="dockRestoTitle" class="accent-light-text">엘가우초 파타야</strong> · 선택 <strong id="dockCount" class="accent-light-text">0</strong>개 · 소계(Subtotal)
-        </span>
-        <span id="dockSubtotal" class="font-semibold text-white">0 THB</span>
-      </div>
-
-      <div class="flex items-center justify-between text-[11px] sub-text py-1 border-b" style="border-color: var(--accent-border);">
-        <span id="dockTaxLabel">봉사료 10% + VAT 7% (약 17.7%)</span>
-        <span id="dockTaxValue" class="accent-text font-medium">+0 THB</span>
-      </div>
-
-      <div class="pt-1.5 flex items-center justify-between gap-3">
+    <!-- 초슬림 하단 고정 실시간 계산 바 (약 64px) -->
+    <section class="bottom-dock fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] z-30 px-3 py-2.5 rounded-t-2xl" aria-label="실시간 주문 합계">
+      <div class="flex items-center justify-between gap-2.5">
         <div class="min-w-0">
           <div class="flex items-baseline gap-1.5 flex-wrap">
-            <span class="text-xs font-bold accent-light-text">예상 합계</span>
-            <span id="dockGrandTotal" class="text-base sm:text-lg font-bold accent-light-text">0 THB</span>
-            <span id="dockGrandTotalKrw" class="text-xs font-semibold sub-text">(약 0원)</span>
+            <span id="dockGrandTotal" class="text-base font-bold accent-light-text leading-none">0 THB</span>
+            <span id="dockGrandTotalKrw" class="text-xs font-semibold text-white">(약 0원)</span>
+            <span id="dockTaxBadge" class="text-[10px] sub-text">세금포함</span>
           </div>
-          <span id="dockPerHead" class="block text-xs font-semibold accent-text mt-0.5">12명 기준 1인 약 0 THB (약 0원)</span>
+          <span id="dockPerHead" class="block text-[11px] font-semibold accent-text mt-1 truncate">12명 기준 1인 약 0 THB (약 0원)</span>
         </div>
 
         <button
           type="button"
           id="dockOrderBtn"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0"
+          class="px-3.5 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 shadow-md"
           style="background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%); color: var(--bg-top);"
         >
-          내역 보기
+          주문서 (<span id="dockCount">0</span>)
         </button>
       </div>
     </section>
@@ -1836,10 +1811,25 @@
 
       cartByRestaurant[data.key] = { ...preset.items };
       activePresetByRestaurant[data.key] = presetId;
+      toggleDrawer('preset', false);
       renderHeaderAndTabs();
       renderPresets();
       renderMenu();
-      showToast(`✨ ${data.nameKo} '${preset.title}' 조합이 담겼습니다! 메뉴를 눌러 자유롭게 수정하세요.`);
+      showToast(`✨ ${data.nameKo} '${preset.title}' 담김! 메뉴를 눌러 수정하세요.`);
+    };
+
+    window.toggleDrawer = function (which, forceState) {
+      const presetEl = document.getElementById('presetDrawer');
+      const infoEl = document.getElementById('infoDrawer');
+      if (which === 'preset') {
+        const nextOpen = typeof forceState === 'boolean' ? forceState : presetEl.classList.contains('hidden');
+        presetEl.classList.toggle('hidden', !nextOpen);
+        if (nextOpen) infoEl.classList.add('hidden');
+      } else {
+        const nextOpen = typeof forceState === 'boolean' ? forceState : infoEl.classList.contains('hidden');
+        infoEl.classList.toggle('hidden', !nextOpen);
+        if (nextOpen) presetEl.classList.add('hidden');
+      }
     };
 
     function renderHeaderAndTabs() {
@@ -1851,13 +1841,13 @@
       // 상단 식당 탭 상태 및 배지
       const tabEG = document.getElementById('tabElGaucho');
       const tabBF = document.getElementById('tabBeefeater');
-      tabEG.className = `resto-tab rounded-xl px-3.5 py-2.5 text-left cursor-pointer ${activeRestaurant === 'elgaucho' ? 'active-elgaucho' : ''}`;
-      tabBF.className = `resto-tab rounded-xl px-3.5 py-2.5 text-left cursor-pointer ${activeRestaurant === 'beefeater' ? 'active-beefeater' : ''}`;
+      tabEG.className = `resto-tab rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5 ${activeRestaurant === 'elgaucho' ? 'active-elgaucho' : ''}`;
+      tabBF.className = `resto-tab rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5 ${activeRestaurant === 'beefeater' ? 'active-beefeater' : ''}`;
       tabEG.setAttribute('aria-selected', String(activeRestaurant === 'elgaucho'));
       tabBF.setAttribute('aria-selected', String(activeRestaurant === 'beefeater'));
 
-      document.getElementById('badgeCartElGaucho').textContent = `${getTotalCountFor('elgaucho')}개 담김`;
-      document.getElementById('badgeCartBeefeater').textContent = `${getTotalCountFor('beefeater')}개 담김`;
+      document.getElementById('badgeCartElGaucho').textContent = `${getTotalCountFor('elgaucho')}`;
+      document.getElementById('badgeCartBeefeater').textContent = `${getTotalCountFor('beefeater')}`;
 
       // 현재 식당 정보 배너
       document.getElementById('activeRestoBanner').innerHTML = `
@@ -1962,50 +1952,46 @@
             const lineThb = qty * item.price;
             return `
               <article
-                class="menu-card ${qty > 0 ? 'selected' : ''} rounded-2xl p-3.5 flex items-start gap-3.5"
+                class="menu-card ${qty > 0 ? 'selected' : ''} rounded-xl p-2.5 flex items-start gap-2.5"
                 data-item-card="${item.id}"
                 onclick="handleMenuTap('${item.id}')"
               >
                 <button
                   type="button"
-                  class="photo-frame w-24 h-24 sm:w-28 sm:h-28 rounded-xl"
+                  class="photo-frame w-20 h-20 rounded-lg"
                   onclick="event.stopPropagation(); openLightbox('${item.id}')"
                   aria-label="${item.koName} 사진 확대"
                 >
                   ${buildImgTag(item, data.key)}
-                  ${item.officialPhoto ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded-md bg-emerald-900/90 text-[9px] font-bold text-[#f0dfa8] border border-[#c9a654]/60">공식 실사</span>' : ''}
-                  <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-[10px] accent-light-text border" style="border-color: var(--accent-border);">확대</span>
+                  ${item.officialPhoto ? '<span class="absolute top-0.5 left-0.5 px-1 py-0.5 rounded bg-emerald-900/90 text-[8px] font-bold text-[#f0dfa8] border border-[#c9a654]/60">실사</span>' : ''}
+                  <span class="absolute bottom-0.5 right-0.5 px-1 py-0.5 rounded bg-black/70 text-[9px] accent-light-text">확대</span>
                 </button>
 
                 <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full accent-light-text border" style="background: var(--accent-soft); border-color: var(--accent-border);">
-                      ${item.category}
-                    </span>
-                    <div class="text-right">
-                      <span class="text-xs sm:text-sm font-bold accent-text block">${item.priceText}</span>
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 class="text-[13px] font-bold text-white leading-snug">${item.koName}</h3>
+                      <p class="text-[11px] accent-light-text opacity-80 leading-tight truncate">${item.enName}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="text-xs font-bold accent-text block leading-tight">${item.priceText}</span>
                       <span class="text-[10px] sub-text">${formatKrw(item.price)}</span>
                     </div>
                   </div>
 
-                  <div class="mt-1">
-                    <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${item.koName}</h3>
-                    <p class="text-[11px] sm:text-xs accent-light-text opacity-85 leading-tight">${item.enName}</p>
-                  </div>
+                  <p class="mt-1 text-[11px] leading-snug sub-text line-clamp-2">${item.desc}</p>
 
-                  <p class="mt-1 text-xs leading-relaxed sub-text">${item.desc}</p>
-
-                  <div class="mt-2.5 pt-2 border-t flex items-center justify-between gap-2" style="border-color: var(--accent-border);">
-                    <span class="text-xs sub-text" data-item-status="${item.id}">
+                  <div class="mt-2 pt-1.5 border-t flex items-center justify-between gap-2" style="border-color: var(--accent-border);">
+                    <span class="text-[11px] sub-text truncate" data-item-status="${item.id}">
                       ${qty > 0
-                        ? `<strong class="accent-light-text">${qty}${item.unit} 선택</strong> · <span class="accent-text font-semibold">${formatThb(lineThb)}</span>`
-                        : '<span class="text-[11px] sub-text">누르면 바로 +1 담김</span>'
+                        ? `<strong class="accent-light-text">${qty}${item.unit}</strong> · <span class="accent-text font-semibold">${formatThb(lineThb)}</span>`
+                        : '<span>톡 누르면 +1 담김</span>'
                       }
                     </span>
-                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
-                      <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="${item.koName} 감소">−</button>
-                      <span class="min-w-[22px] text-center text-xs font-bold text-white" data-item-qty="${item.id}">${qty}</span>
-                      <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="${item.koName} 증가">+</button>
+                    <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                      <button type="button" class="qty-btn !w-7 !h-7 !text-sm" onclick="changeQty('${item.id}', -1)" aria-label="${item.koName} 감소">−</button>
+                      <span class="min-w-[18px] text-center text-xs font-bold text-white" data-item-qty="${item.id}">${qty}</span>
+                      <button type="button" class="qty-btn !w-7 !h-7 !text-sm" onclick="changeQty('${item.id}', 1)" aria-label="${item.koName} 증가">+</button>
                     </div>
                   </div>
                 </div>
@@ -2015,13 +2001,13 @@
 
           return `
             <section>
-              <div class="mb-3">
-                <h2 class="text-base sm:text-lg font-bold accent-light-text flex items-center gap-2">
-                  <span class="w-1.5 h-4 rounded-full inline-block" style="background: var(--accent);"></span>
+              <div class="mb-2">
+                <h2 class="text-sm font-bold accent-light-text flex items-center gap-1.5">
+                  <span class="w-1 h-3.5 rounded-full inline-block" style="background: var(--accent);"></span>
                   ${sec.catName}
                 </h2>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 gap-2">
                 ${cardsHtml}
               </div>
             </section>
@@ -2115,8 +2101,8 @@
       renderPresets();
 
       // 상단 식당별 배지 및 담은 메뉴 카운트 즉시 동기화
-      document.getElementById('badgeCartElGaucho').textContent = `${getTotalCountFor('elgaucho')}개 담김`;
-      document.getElementById('badgeCartBeefeater').textContent = `${getTotalCountFor('beefeater')}개 담김`;
+      document.getElementById('badgeCartElGaucho').textContent = `${getTotalCountFor('elgaucho')}`;
+      document.getElementById('badgeCartBeefeater').textContent = `${getTotalCountFor('beefeater')}`;
       const selTabEl = document.getElementById('selectedTabCount');
       if (selTabEl) selTabEl.textContent = getTotalCountFor(activeRestaurant);
 
@@ -2159,8 +2145,8 @@
       const statusEl = document.querySelector(`[data-item-status="${itemId}"]`);
       if (statusEl) {
         statusEl.innerHTML = qty > 0
-          ? `<strong class="accent-light-text">${qty}${item.unit} 선택</strong> · <span class="accent-text font-semibold">${formatThb(lineThb)}</span>`
-          : '<span class="text-[11px] sub-text">누르면 바로 +1 담김</span>';
+          ? `<strong class="accent-light-text">${qty}${item.unit}</strong> · <span class="accent-text font-semibold">${formatThb(lineThb)}</span>`
+          : '<span>톡 누르면 +1 담김</span>';
       }
 
       const rowEl = document.querySelector(`[data-item-row="${itemId}"]`);
@@ -2196,18 +2182,14 @@
       const data = getActiveData();
       const { subtotal, taxAndService, grandTotal, perHead, totalCount, picked } = computeActiveTotals();
 
-      document.getElementById('dockRestoTitle').textContent = data.nameKo;
       document.getElementById('dockCount').textContent = totalCount;
-      document.getElementById('dockSubtotal').textContent = formatThb(subtotal);
 
       if (data.hasServiceAndVat) {
-        document.getElementById('dockTaxLabel').textContent = '봉사료 10% + VAT 7% (약 17.7%)';
-        document.getElementById('dockTaxValue').textContent = `+${formatThb(taxAndService)}`;
+        document.getElementById('dockTaxBadge').textContent = '세금·봉사료 포함';
         document.getElementById('modalTaxLabel').textContent = '봉사료 10% + VAT 7% (약 17.7%)';
         document.getElementById('modalTaxValue').textContent = `+${formatThb(taxAndService)}`;
       } else {
-        document.getElementById('dockTaxLabel').textContent = '표기가 기준 (Net / VAT 포함)';
-        document.getElementById('dockTaxValue').textContent = '포함 (0 THB)';
+        document.getElementById('dockTaxBadge').textContent = 'VAT 포함';
         document.getElementById('modalTaxLabel').textContent = '표기가 기준 (Net / VAT 포함)';
         document.getElementById('modalTaxValue').textContent = '포함 (0 THB)';
       }
@@ -2215,8 +2197,8 @@
       document.getElementById('dockGrandTotal').textContent = formatThb(grandTotal);
       document.getElementById('dockGrandTotalKrw').textContent = `(${formatKrw(grandTotal)})`;
       document.getElementById('dockPerHead').textContent = partySize > 0
-        ? `${partySize}명 기준 1인 약 ${formatThb(perHead)} (${formatKrw(perHead)})`
-        : '인원 0명 · 상단 인원 + 버튼으로 인원을 선택하세요';
+        ? `${partySize}명 1인 약 ${formatThb(perHead)} (${formatKrw(perHead)})`
+        : '인원 0명 · 위 + 버튼으로 인원을 선택하세요';
 
       // 모달 동기화
       document.getElementById('orderModalSub').textContent = partySize > 0
@@ -2459,7 +2441,8 @@
       if (currentLightboxItemId) changeQty(currentLightboxItemId, 1);
     });
 
-    document.getElementById('topOrderBtn').addEventListener('click', openOrderModal);
+    document.getElementById('togglePresetBtn').addEventListener('click', () => toggleDrawer('preset'));
+    document.getElementById('toggleInfoBtn').addEventListener('click', () => toggleDrawer('info'));
     document.getElementById('dockOrderBtn').addEventListener('click', openOrderModal);
     document.getElementById('closeOrderModalBtn').addEventListener('click', closeOrderModal);
     document.getElementById('copyEnglishBtn').addEventListener('click', copyEnglishOrder);
