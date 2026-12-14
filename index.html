@@ -1034,7 +1034,9 @@
 
     /**
      * =========================================================================
-     * RESTAURANT 2: BEEFEATER STEAK HOUSE AND PUB (100% 독립 데이터 및 전용 사진)
+     * RESTAURANT 2: BEEFEATER STEAK HOUSE AND PUB
+     * - 공식 홈페이지(beefeaterpattaya.com) 직접 확인 기준:
+     *   Food Menu (2026-11-04판) / Wine Menu (2026-12-10판) / 공식 갤러리 실제 음식 사진 적용
      * =========================================================================
      */
     const BEEFEATER_DATA = {
@@ -1043,33 +1045,35 @@
       nameEn: 'Beefeater Steak House and Pub',
       searchEn: 'Beefeater Pattaya',
       searchKo: '파타야 비프이터',
-      location: 'Soi Diana / 216, 30-31 Pattaya Sai Song Rd',
-      bannerNote: '유러피언 스테이크 & 펍 · 스테이크 주문 시 사이드·소스 기본 포함 · 표기가(Net/VAT 포함 기준)',
+      location: '216/30-31 Soi Diana & 2nd Rd (038-720-926)',
+      bannerNote: '공식 메뉴판 기준(2026.11~12) · 그릴 스테이크 사이드·소스 기본 포함 · 별도 VAT/봉사료 표기 없음(THB)',
       hasServiceAndVat: false,
       quickLinks: [
-        { label: '공식 메뉴판 (beefeaterpattaya.com) ↗', url: 'https://beefeaterpattaya.com/food-menu/' },
-        { label: '구글 실제 매장사진 ↗', url: 'https://www.google.com/search?tbm=isch&q=Beefeater+Steak+House+Pattaya+food' },
+        { label: '공식 음식 메뉴판 ↗', url: 'https://www.beefeaterpattaya.com/food-menu/' },
+        { label: '공식 와인 메뉴판 ↗', url: 'https://www.beefeaterpattaya.com/wine-menu/' },
+        { label: '공식 매장·음식 갤러리 ↗', url: 'https://www.beefeaterpattaya.com/gallery/' },
         { label: '네이버 블로그 후기 ↗', url: 'https://search.naver.com/search.naver?where=blog&query=%ED%8C%8C%ED%83%80%EC%95%BC+%EB%B9%84%ED%94%84%EC%9D%B4%ED%84%B0' }
       ],
       categories: [
         '전체',
         '담은 메뉴',
-        '그릴 스테이크',
-        '시그니처 & 립',
-        '애피타이저·해산물·태국요리',
-        '와인 & 스파클링'
+        '그릴 스테이크 (사이드·소스 포함)',
+        '시그니처 메인 & 폭립·버거',
+        '에피타이저 · 해산물 · 태국요리',
+        '와인 · 샴페인 · 맥주',
+        '디저트'
       ],
       presets: [
         {
           id: 'bf_value',
           badge: '실속 추천',
           title: '가성비 스테이크 & 펍',
-          summary: '안심·채끝 8 + 폭립·돼지안심 4 + 태국요리 + 하우스와인',
+          summary: '안심200g 4 + 채끝300g 4 + 비프케밥 2 + 폭립 2 + 하우스와인',
           items: {
             bf_fillet_200: 4,
             bf_angus_striploin: 4,
+            bf_kebab: 2,
             bf_ribs_large: 2,
-            bf_pork_fillet: 2,
             bf_tomyum: 2,
             bf_yam_nua: 2,
             bf_house_1l: 3,
@@ -1080,25 +1084,25 @@
           id: 'bf_balance',
           badge: '가장 인기',
           title: '시그니처 인기 조합',
-          summary: '립아이·플랭크·서프앤터프 12 + 관자·스카겐 + 와인 7병',
+          summary: '플랭크 4 + 서프앤터프 4 + 립아이 4 + 관자·스카겐 + 말벡·프로세코',
           items: {
-            bf_angus_ribeye: 4,
             bf_planked_steak: 4,
             bf_surf_turf: 4,
+            bf_angus_ribeye: 4,
             bf_scallops: 3,
             bf_toast_skagen: 3,
             bf_tomyum: 2,
             bf_yam_nua: 2,
-            bf_mendoza_malbec: 3,
-            bf_chile_cab: 2,
-            bf_nua_brut: 2
+            bf_alamos_malbec: 3,
+            bf_casillero_cab: 2,
+            bf_prosecco: 2
           }
         },
         {
           id: 'bf_premium',
           badge: '프리미엄',
-          title: '와규 & 프리미엄 와인',
-          summary: '와규안심 6 + 투르네도 4 + 연어·관자 + 매그넘·프랑스와인',
+          title: '와규 & 샴페인·매그넘',
+          summary: '와규안심 6 + 투르네도 4 + 연어·관자 + 샴페인·매그넘·프랑스와인',
           items: {
             bf_wagyu_200: 6,
             bf_tournedos: 4,
@@ -1106,20 +1110,32 @@
             bf_scallops: 4,
             bf_lobster_soup: 4,
             bf_ribs_large: 2,
+            bf_champagne_ernest: 2,
             bf_antinori_magnum: 2,
-            bf_mouton_margaux: 2,
             bf_cdp: 1
           }
         }
       ],
       items: [
-        // 1. 그릴 스테이크 (사이드·소스 기본 포함)
+        // 1. 그릴 스테이크 (호주산 수입육 · 버섯/양파/토마토 볶음 + 감자/샐러드 1종 + 소스 1종 기본 포함)
+        {
+          id: 'bf_fillet_150',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#60 안심 스테이크 150g',
+          enName: '60. Fillet Steak – 150g',
+          desc: '호주산 안심 150g · 볶음야채 + 감자/샐러드(8종 택1) + 소스(10종 택1) 기본 포함',
+          priceText: '745 THB',
+          price: 745,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
         {
           id: 'bf_fillet_200',
-          category: '그릴 스테이크',
-          koName: '안심 스테이크 200g (사이드·소스 포함)',
-          enName: 'Fillet Steak 200g',
-          desc: '호주산 안심 · 150g 745 / 200g 925 / 300g 1,345 / 400g 1,695 THB (사이드·소스 기본 포함)',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#61 안심 스테이크 200g',
+          enName: '61. Fillet Steak – 200g',
+          desc: '가장 많이 찾는 호주산 안심 200g · 볶음야채 + 감자/샐러드 + 소스 기본 포함',
           priceText: '925 THB',
           price: 925,
           unit: '개',
@@ -1127,11 +1143,35 @@
           backupImg: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
+          id: 'bf_fillet_300',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#62 안심 스테이크 300g (150g×2)',
+          enName: '62. Fillet Steak – 300g (2 x 150g)',
+          desc: '푸짐하게 즐기는 호주산 안심 300g(150g 2덩이) · 사이드·소스 기본 포함',
+          priceText: '1,345 THB',
+          price: 1345,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_fillet_400',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#63 안심 스테이크 400g (200g×2)',
+          enName: '63. Fillet Steak – 400g (2 x 200g)',
+          desc: '여럿이 나누기 좋은 대형 호주산 안심 400g(200g 2덩이) · 사이드·소스 포함',
+          priceText: '1,695 THB',
+          price: 1695,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/1251208/pexels-photo-1251208.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
           id: 'bf_angus_ribeye',
-          category: '그릴 스테이크',
-          koName: '블랙 앵거스 립아이 250g',
-          enName: 'Black Angus Ribeye Steak 250g',
-          desc: '200일 곡물 비육 호주산 립아이 (볶음야채·감자/샐러드·소스 포함)',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#64 블랙 앵거스 립아이 250g',
+          enName: '64. Black Angus Ribeye Steak – 250g',
+          desc: '200일 곡물 비육 호주산 립아이 250g · 볶음야채 + 감자/샐러드 + 소스 기본 포함',
           priceText: '1,095 THB',
           price: 1095,
           unit: '개',
@@ -1140,10 +1180,10 @@
         },
         {
           id: 'bf_angus_striploin',
-          category: '그릴 스테이크',
-          koName: '블랙 앵거스 채끝등심 300g',
-          enName: 'Black Angus Striploin 300g',
-          desc: '푸짐한 300g 정통 스트립로인 (사이드·소스 기본 포함)',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#67 블랙 앵거스 채끝등심 300g',
+          enName: '67. Black Angus Striploin – 300g',
+          desc: '200일 곡물 비육 호주산 스트립로인 300g · 볶음야채 + 감자/샐러드 + 소스 포함',
           priceText: '995 THB',
           price: 995,
           unit: '개',
@@ -1152,10 +1192,10 @@
         },
         {
           id: 'bf_wagyu_200',
-          category: '그릴 스테이크',
-          koName: '와규 안심 BMS 7+ (200g)',
-          enName: 'Wagyu Tenderloin 200g',
-          desc: '최고급 마블링의 와규 안심 · 150g 1,445 THB (사이드·소스 포함)',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#68 와규 안심 BMS 7+ (200g)',
+          enName: '68. Wagyu Tenderloin – 200g (BMS 7+)',
+          desc: '360일 비육 호주·일본계 와규 안심 (150g 1,445 / 200g 1,795 THB · 사이드·소스 포함)',
           priceText: '1,795 THB',
           price: 1795,
           unit: '개',
@@ -1164,36 +1204,89 @@
         },
         {
           id: 'bf_pork_fillet',
-          category: '그릴 스테이크',
-          koName: '돼지 안심 그릴 200g',
-          enName: 'Pork Fillet 200g',
-          desc: '소고기를 피하는 일행을 위한 부드러운 돼지 안심 그릴 (사이드·소스 포함)',
+          category: '그릴 스테이크 (사이드·소스 포함)',
+          koName: '#65 돼지 안심 그릴 200g',
+          enName: '65. Pork Fillet – 200g',
+          desc: '소고기 대신 가볍게 즐기는 부드러운 돼지 안심 200g (#66 닭가슴살 200g도 동일 485 THB)',
           priceText: '485 THB',
           price: 485,
           unit: '개',
           img: 'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
-        {
-          id: 'bf_chicken_breast',
-          category: '그릴 스테이크',
-          koName: '치킨 브레스트 그릴 200g',
-          enName: 'Chicken Breast 200g',
-          desc: '담백하게 구워낸 닭가슴살 그릴 스테이크 (사이드·소스 포함)',
-          priceText: '485 THB',
-          price: 485,
-          unit: '개',
-          img: 'https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800',
-          backupImg: 'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=800'
-        },
 
-        // 2. 시그니처 & 립 (7 items)
+        // 2. 시그니처 메인 & 폭립·버거 (비프이터 공식 실제 음식 사진 포함)
+        {
+          id: 'bf_planked_steak',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#56 플랭크 스테이크 (나무판)',
+          enName: '56. Planked Steak',
+          desc: '오크 나무판 위에 안심 스테이크·매쉬드 포테이토·베어네즈 소스를 올린 비프이터 대표 명물',
+          priceText: '925 THB',
+          price: 925,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-10.jpg',
+          backupImg: 'https://images.pexels.com/photos/1639561/pexels-photo-1639561.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_kebab',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#58 비프 케밥 (대형 안심 꼬치)',
+          enName: '58. Beef Kebab',
+          desc: '소고기 안심·파프리카·양파 대형 꼬치 + 소스 3종(베어네즈·차지키·BBQ) + 옥수수 + 웨지감자',
+          priceText: '795 THB',
+          price: 795,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-11.jpg',
+          backupImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_surf_turf',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#59 서프 앤 터프 (안심+새우 꼬치)',
+          enName: '59. Surf & Turf',
+          desc: '안심 스테이크 센터컷 + 마늘 볶음 새우 꼬치 + 웨지감자 + 레드와인 버터',
+          priceText: '995 THB',
+          price: 995,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/steak-pattaya-thailand.jpg',
+          backupImg: 'https://images.pexels.com/photos/299347/pexels-photo-299347.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_ribs_large',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#33 바비큐 베이비 백 폭립 (Large)',
+          enName: '33. Baby Back Ribs – Large',
+          desc: '수제 BBQ 소스 폭립 + 코울슬로 + 옥수수 + 구운감자/감자튀김 (Regular 495 THB)',
+          priceText: '595 THB',
+          price: 595,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-5.jpg',
+          backupImg: 'https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_hot_ribs',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#34 레드 핫 허니 폭립 (Large)',
+          enName: '34. Red Hot Honey Ribs – Large',
+          desc: '칠리·할라피뇨·타바스코·꿀 매콤달콤 소스 폭립 + 코울슬로 + 옥수수 + 감자 (Regular 495 THB)',
+          priceText: '595 THB',
+          price: 595,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-5.jpg',
+          backupImg: 'https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
         {
           id: 'bf_tournedos',
-          category: '시그니처 & 립',
-          koName: '투르네도 안심 스테이크',
-          enName: 'Tournedos',
-          desc: '두툼한 안심에 진한 소스를 곁들인 클래식 유러피언 시그니처',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#57 투르네도 안심 스테이크',
+          enName: '57. Tournedos',
+          desc: '베이컨으로 감싼 안심 센터컷 + 구운 포토벨로 버섯 + 허브 볶음감자 + 레드와인 소스',
           priceText: '965 THB',
           price: 965,
           unit: '개',
@@ -1202,10 +1295,10 @@
         },
         {
           id: 'bf_pepper_steak',
-          category: '시그니처 & 립',
-          koName: '페퍼 스테이크',
-          enName: 'Pepper Steak',
-          desc: '통후추 크러스트와 크리미한 페퍼콘 소스가 어우러진 인기 메뉴',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#55 페퍼 스테이크',
+          enName: '55. Pepper Steak',
+          desc: '크리미한 브랜디 향 페퍼 소스 안심 스테이크 + 버섯/양파/토마토 볶음 + 감자 그라탱',
           priceText: '925 THB',
           price: 925,
           unit: '개',
@@ -1213,47 +1306,23 @@
           backupImg: 'https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'bf_planked_steak',
-          category: '시그니처 & 립',
-          koName: '플랭크 스테이크 (나무판)',
-          enName: 'Planked Steak',
-          desc: '오크 나무판 위에 듀셰스 감자와 구운 채소를 둘러낸 비프이터 명물',
-          priceText: '925 THB',
-          price: 925,
+          id: 'bf_medallions',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#53 비프 메달리온',
+          enName: '53. Beef Medallions',
+          desc: '안심 메달리온 스테이크 + 구운 포토벨로 버섯 + 웨지감자 + 베어네즈 소스',
+          priceText: '795 THB',
+          price: 795,
           unit: '개',
           img: 'https://images.pexels.com/photos/1639561/pexels-photo-1639561.jpeg?auto=compress&cs=tinysrgb&w=800',
-          backupImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
-        },
-        {
-          id: 'bf_surf_turf',
-          category: '시그니처 & 립',
-          koName: '서프 앤 터프',
-          enName: 'Surf & Turf',
-          desc: '부드러운 안심 스테이크 + 마늘 새우 꼬치 조합',
-          priceText: '995 THB',
-          price: 995,
-          unit: '개',
-          img: 'https://images.pexels.com/photos/299347/pexels-photo-299347.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'bf_ribs_large',
-          category: '시그니처 & 립',
-          koName: '바비큐 폭립 (Large)',
-          enName: 'Baby Back Ribs Large',
-          desc: '달콤 짭조름한 바비큐 소스 폭립 (Regular 495 THB)',
-          priceText: '595 THB',
-          price: 595,
-          unit: '개',
-          img: 'https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800',
-          backupImg: 'https://images.pexels.com/photos/929137/pexels-photo-929137.jpeg?auto=compress&cs=tinysrgb&w=800'
-        },
-        {
           id: 'bf_stroganoff',
-          category: '시그니처 & 립',
-          koName: '비프 스트로가노프',
-          enName: 'Beef Stroganoff',
-          desc: '진한 크림·버섯 소스에 볶아낸 소고기 스튜 요리',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#43 비프 스트로가노프',
+          enName: '43. Beef Stroganoff',
+          desc: '채 썬 안심과 버섯을 머스타드 크림 소스에 졸인 요리 (매쉬드 포테이토 또는 밥 선택)',
           priceText: '565 THB',
           price: 565,
           unit: '개',
@@ -1262,24 +1331,36 @@
         },
         {
           id: 'bf_rydberg',
-          category: '시그니처 & 립',
-          koName: '비프 리드베리',
-          enName: 'Beef Rydberg',
-          desc: '큐브 소고기·볶음 감자·양파·달걀노른자를 곁들인 스웨덴식 술안주',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#44 비프 리드베리',
+          enName: '44. Beef Rydberg',
+          desc: '큐브 안심·볶음 감자·캐러멜 양파·달걀노른자·머스타드 크림을 곁들인 스웨덴식 술안주',
           priceText: '695 THB',
           price: 695,
           unit: '개',
           img: 'https://images.pexels.com/photos/1251198/pexels-photo-1251198.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
+        {
+          id: 'bf_truffle_burger',
+          category: '시그니처 메인 & 폭립·버거',
+          koName: '#45 트러플 와규 버거 180g',
+          enName: '45. Truffle Burger (180g Wagyu)',
+          desc: '매일 다진 호주산 와규 180g 패티·마늘버섯·치즈·트러플 아이올리·감자튀김 (#41 비프이터버거 475)',
+          priceText: '495 THB',
+          price: 495,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1251198/pexels-photo-1251198.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
 
-        // 3. 애피타이저·해산물·태국요리 (6 items)
+        // 3. 에피타이저 · 해산물 · 태국요리
         {
           id: 'bf_scallops',
-          category: '애피타이저·해산물·태국요리',
-          koName: '홋카이도 관자 구이',
-          enName: 'Hokkaido Scallops',
-          desc: '버터에 노릇하게 구운 통통한 관자 애피타이저',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#4 홋카이도 관자 구이',
+          enName: '4. Hokkaido Scallops',
+          desc: '팬에 구운 홋카이도 관자 + 헤이즐넛 브라운 버터 + 아스파라거스',
           priceText: '450 THB',
           price: 450,
           unit: '개',
@@ -1287,23 +1368,24 @@
           backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'bf_lobster_soup',
-          category: '애피타이저·해산물·태국요리',
-          koName: '랍스터 비스크 수프',
-          enName: 'Lobster Soup',
-          desc: '진하고 크리미한 랍스터 수프',
-          priceText: '325 THB',
-          price: 325,
+          id: 'bf_smoked_salmon',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#5 훈제 연어 에피타이저',
+          enName: '5. Smoked Salmon',
+          desc: '냉훈 연어 + 홀스래디쉬 소스 + 라임 + 빵',
+          priceText: '295 THB',
+          price: 295,
           unit: '개',
-          img: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800',
-          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-1.jpg',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
           id: 'bf_toast_skagen',
-          category: '애피타이저·해산물·태국요리',
-          koName: '토스트 스카겐',
-          enName: 'Toast Skagen',
-          desc: '스웨덴식 새우 마요네즈 토스트',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#6 토스트 스카겐',
+          enName: '6. Toast Skagen',
+          desc: '딜 마요네즈에 버무린 새우를 바삭한 토스트 위에 올린 스웨덴식 스타터',
           priceText: '285 THB',
           price: 285,
           unit: '개',
@@ -1311,11 +1393,73 @@
           backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
+          id: 'bf_lobster_soup',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#7 랍스터 크림 수프',
+          enName: '7. Lobster Soup',
+          desc: '마늘 볶음 새우를 곁들인 진한 랍스터 크림 수프',
+          priceText: '325 THB',
+          price: 325,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_tartar',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#11 클래식 비프 타르타르',
+          enName: '11. Classic Beef Tartar',
+          desc: '달걀노른자·케이퍼·적양파·비트·피클·디종 머스타드를 곁들인 육회 스타일 스타터',
+          priceText: '425 THB',
+          price: 425,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_carpaccio',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#12 비프 안심 카르파치오',
+          enName: '12. Beef Tenderloin Carpaccio',
+          desc: '얇게 썬 생안심에 케이퍼·루꼴라·파르메산 치즈를 곁들인 애피타이저',
+          priceText: '425 THB',
+          price: 425,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_spring_rolls',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#3 멕시칸 스프링롤',
+          enName: '3. Mexican Spring Rolls',
+          desc: '타코 비프를 채워 바삭하게 튀긴 롤 + 살사·사워크림',
+          priceText: '195 THB',
+          price: 195,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/03/Mexican-Buffet-13.jpg',
+          backupImg: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_dory_walewska',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#72 도리 알라 발레브스카 (생선·새우)',
+          enName: '72. Dory A La Walewska',
+          desc: '부드러운 도리 생선살과 새우에 화이트와인 크림소스·매쉬드 포테이토를 곁들인 요리',
+          priceText: '445 THB',
+          price: 445,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-4.jpg',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
           id: 'bf_salmon',
-          category: '애피타이저·해산물·태국요리',
-          koName: '그릴 연어 스테이크',
-          enName: 'Grilled Salmon Fillet',
-          desc: '겉바속촉으로 구워낸 노르웨이산 연어',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#73 그릴 연어 스테이크',
+          enName: '73. Grilled Salmon',
+          desc: '연어 스테이크 + 비트 피클 + 삶은 감자 + 화이트와인 소스 (#74 플랭크 연어도 685 THB)',
           priceText: '685 THB',
           price: 685,
           unit: '개',
@@ -1324,10 +1468,10 @@
         },
         {
           id: 'bf_tomyum',
-          category: '애피타이저·해산물·태국요리',
-          koName: '똠얌꿍',
-          enName: 'Tom Yum Goong',
-          desc: '매콤새콤한 태국 정통 새우 수프 (해장·안주용)',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#T2 똠얌꿍 (새우)',
+          enName: 'T2. Tom Yam Soup (Shrimps)',
+          desc: '매콤새콤한 태국 정통 새우 수프 (치킨 295 / 새우 395 THB · 자스민 라이스 30 THB)',
           priceText: '395 THB',
           price: 395,
           unit: '개',
@@ -1336,24 +1480,36 @@
         },
         {
           id: 'bf_yam_nua',
-          category: '애피타이저·해산물·태국요리',
-          koName: '얌느아양 (태국식 매운 소고기 샐러드)',
-          enName: 'Spicy Beef Salad (Yum Nua Yang)',
-          desc: '구운 소고기와 라임·칠리 드레싱이 어우러진 매콤한 샐러드',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#T4 얌느아양 (태국식 매운 소고기 샐러드)',
+          enName: 'T4. Spicy Beef Salad (ยำเนื้อย่าง)',
+          desc: '구운 소고기와 라임·칠리 드레싱이 어우러진 매콤한 샐러드 (#T7 팟카파오 295~395 THB)',
           priceText: '545 THB',
           price: 545,
           unit: '개',
           img: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
+        {
+          id: 'bf_raw_shrimp',
+          category: '에피타이저 · 해산물 · 태국요리',
+          koName: '#T9 꿍채남쁠라 (태국식 생새우회)',
+          enName: 'T9. Raw Shrimps Marinated (กุ้งแช่น้ำปลา)',
+          desc: '피쉬소스와 마늘·칠리를 곁들인 태국 인기 술안주 생새우회',
+          priceText: '395 THB',
+          price: 395,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
 
-        // 4. 와인 & 스파클링 (8 items)
+        // 4. 와인 · 샴페인 · 맥주 (2026-12-10 공식 와인 메뉴판 기준)
         {
           id: 'bf_house_1l',
-          category: '와인 & 스파클링',
-          koName: '하우스 와인 1L 카라페',
-          enName: 'House Red / White Carafe 1L',
-          desc: '단체 술자리 가성비 최고 (500ml 650 / 글라스 195 THB)',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '하우스 와인 1L 카라페 (칠레 레드/화이트)',
+          enName: 'House Wine Carafe 100cl (Chile Cab / Sauv Blanc)',
+          desc: '단체 가성비 최고 (글라스 195 / 50cl 650 / 100cl 1,150 THB)',
           priceText: '1,150 THB',
           price: 1150,
           unit: '카라페',
@@ -1362,10 +1518,10 @@
         },
         {
           id: 'bf_nua_brut',
-          category: '와인 & 스파클링',
-          koName: '누아 브뤼 스푸만테 (이탈리아)',
-          enName: 'Nua Brut Spumante',
-          desc: '가볍게 건배하기 좋은 스파클링 와인 (글라스 215 THB)',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '누아 브뤼 스푸만테 (이탈리아 스파클링)',
+          enName: 'Nua Brut Spumante Sparkling Wine (Italy)',
+          desc: '식전 건배용 이탈리아 스파클링 (글라스 215 / 병 1,250 THB)',
           priceText: '1,250 THB',
           price: 1250,
           unit: '병',
@@ -1373,11 +1529,47 @@
           backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'bf_mendoza_malbec',
-          category: '와인 & 스파클링',
-          koName: '아르헨티나 말벡',
-          enName: 'Mendoza Malbec',
-          desc: '가성비 뛰어난 스테이크용 레드 와인 (글라스 265 THB)',
+          id: 'bf_prosecco',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '알레그리니 프로세코 (이탈리아 2024)',
+          enName: 'Allegrini – Palazzo Grimani Prosecco (Italy)',
+          desc: '산뜻하고 부드러운 기포의 이탈리아 프로세코 디 트레비소',
+          priceText: '1,500 THB',
+          price: 1500,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_champagne_ernest',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '어니스트 라프노 샴페인 브뤼 (프랑스)',
+          enName: 'Ernest Rapeneau – Champagne Brut (France)',
+          desc: '합리적인 가격으로 즐기는 정통 프랑스 샴페인 브뤼',
+          priceText: '2,950 THB',
+          price: 2950,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_chablis',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '크리스토프 파트리스 샤블리 (프랑스 화이트)',
+          enName: 'Christophe Patrice Chablis – Chardonnay (2025)',
+          desc: '관자·연어·해산물 요리와 잘 어울리는 깔끔한 프랑스 샤블리 화이트',
+          priceText: '1,990 THB',
+          price: 1990,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_alamos_malbec',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '알라모스 말벡 (아르헨티나 멘도사)',
+          enName: 'Alamos – Malbec (Mendoza, Argentina)',
+          desc: '프리미엄 하우스 레드 · 스테이크와 궁합 최고 (글라스 265 / 병 1,300 THB)',
           priceText: '1,300 THB',
           price: 1300,
           unit: '병',
@@ -1385,11 +1577,11 @@
           backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'bf_chile_cab',
-          category: '와인 & 스파클링',
-          koName: '칠레 카베르네 소비뇽',
-          enName: 'Chilean Cabernet Sauvignon',
-          desc: '무난하고 탄탄한 바디감의 레드 와인',
+          id: 'bf_casillero_cab',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '카시예로 델 디아블로 (칠레 카베르네 2023)',
+          enName: 'Casillero del Diablo – Cabernet Sauvignon (Chile)',
+          desc: '한국인에게 친숙하고 무난한 칠레 대표 카베르네 소비뇽',
           priceText: '1,600 THB',
           price: 1600,
           unit: '병',
@@ -1397,11 +1589,23 @@
           backupImg: 'https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
+          id: 'bf_catena_dv',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '카테나 자파타 D.V. 말벡 (아르헨티나 2023)',
+          enName: 'Catena Zapata – Catena D.V. (Mendoza, Argentina)',
+          desc: '엘가우초보다 훨씬 합리적인 가격의 카테나 말벡 (Catena Alta 3,990 THB)',
+          priceText: '1,990 THB',
+          price: 1990,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/2702805/pexels-photo-2702805.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1407846/pexels-photo-1407846.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
           id: 'bf_mouton_margaux',
-          category: '와인 & 스파클링',
-          koName: '무통 카데 리저브 마고 (프랑스)',
-          enName: 'Mouton Cadet Réserve Margaux',
-          desc: '보르도 마고 지역의 클래식 레드 와인',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '무통 카데 리저브 마고 (프랑스 보르도 2021)',
+          enName: 'Mouton Cadet Réserve Margaux (Bordeaux)',
+          desc: '필립 로칠드 보르도 마고 클래식 레드 와인',
           priceText: '2,900 THB',
           price: 2900,
           unit: '병',
@@ -1409,23 +1613,11 @@
           backupImg: 'https://images.pexels.com/photos/1407846/pexels-photo-1407846.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'bf_cdp',
-          category: '와인 & 스파클링',
-          koName: '샤토뇌프 뒤 파프 (프랑스 론)',
-          enName: 'Domaine des Sénéchaux Châteauneuf-du-Pape',
-          desc: '깊고 복합적인 향신료와 검은 과실 향의 프리미엄 레드',
-          priceText: '3,950 THB',
-          price: 3950,
-          unit: '병',
-          img: 'https://images.pexels.com/photos/3019019/pexels-photo-3019019.jpeg?auto=compress&cs=tinysrgb&w=800',
-          backupImg: 'https://images.pexels.com/photos/2702805/pexels-photo-2702805.jpeg?auto=compress&cs=tinysrgb&w=800'
-        },
-        {
           id: 'bf_antinori_magnum',
-          category: '와인 & 스파클링',
-          koName: '안티노리 일 브루치아토 매그넘 1.5L',
-          enName: 'Antinori Il Bruciato Magnum 1.5L',
-          desc: '12명 단체 테이블에 비주얼과 양 모두 추천하는 대형 보틀',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '안티노리 일 브루치아토 매그넘 1.5L (이탈리아)',
+          enName: 'Antinori – Il Bruciato Magnum 1.5L (Bolgheri, 2023)',
+          desc: '12명 단체 테이블에 비주얼과 양 모두 추천하는 1.5L 대형 보틀',
           priceText: '3,750 THB',
           price: 3750,
           unit: '병(1.5L)',
@@ -1433,16 +1625,82 @@
           backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
+          id: 'bf_cdp',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '샤토뇌프 뒤 파프 (프랑스 론 2022)',
+          enName: 'Domaine des Sénéchaux – Châteauneuf-du-Pape',
+          desc: '깊고 복합적인 향신료와 검은 과실 향의 프랑스 론 프리미엄 레드',
+          priceText: '3,950 THB',
+          price: 3950,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/3019019/pexels-photo-3019019.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2702805/pexels-photo-2702805.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
           id: 'bf_brunello',
-          category: '와인 & 스파클링',
-          koName: '카르피네토 브루넬로 디 몬탈치노',
-          enName: 'Carpineto Brunello di Montalcino',
-          desc: '이탈리아 토스카나의 묵직하고 우아한 프리미엄 레드 와인',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '카르피네토 브루넬로 디 몬탈치노 (이탈리아 2021)',
+          enName: 'Carpineto – Brunello di Montalcino (Tuscany)',
+          desc: '이탈리아 토스카나의 묵직하고 우아한 최고급 레드 (오르넬라이아 세레 누오베도 4,500 THB)',
           priceText: '4,500 THB',
           price: 4500,
           unit: '병',
           img: 'https://images.pexels.com/photos/391213/pexels-photo-391213.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/3019019/pexels-photo-3019019.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_draught_pint',
+          category: '와인 · 샴페인 · 맥주',
+          koName: '생맥주 파인트 / 태국 병맥주',
+          enName: 'Draught Beer Pint (170) / Chang·Singha·Leo (110)',
+          desc: '시원한 생맥주 파인트 170 THB (33cl 100 / 창·싱하·레오 110 / 하이네켄 120 THB)',
+          priceText: '170 THB',
+          price: 170,
+          unit: '잔',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-7.jpg',
+          backupImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 5. 디저트 (3종 모두 비프이터 공식 실제 사진)
+        {
+          id: 'bf_creme_brulee',
+          category: '디저트',
+          koName: '#81 크림 브륄레',
+          enName: '81. Crème Brûlée',
+          desc: '바삭한 캐러멜 크러스트와 부드러운 커스터드 디저트 (아이리쉬 커피 190 THB)',
+          priceText: '175 THB',
+          price: 175,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-8.jpg',
+          backupImg: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_apple_pie',
+          category: '디저트',
+          koName: '#87 수제 애플 크럼블 파이',
+          enName: '87. Apple Pie',
+          desc: '따뜻한 수제 애플 크럼블 파이에 커스터드 소스와 바닐라 아이스크림 제공',
+          priceText: '225 THB',
+          price: 225,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-3.jpg',
+          backupImg: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'bf_cheesecake',
+          category: '디저트',
+          koName: '#89 블루베리 치즈케이크',
+          enName: '89. Blueberry Cheesecake',
+          desc: '생크림과 베리 소스를 곁들인 촉촉한 치즈케이크',
+          priceText: '225 THB',
+          price: 225,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://www.beefeaterpattaya.com/wp-content/uploads/2021/04/Beefeater-Steak-House-and-Pub-9.jpg',
+          backupImg: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=800'
         }
       ]
     };
@@ -1715,6 +1973,7 @@
                   aria-label="${item.koName} 사진 확대"
                 >
                   ${buildImgTag(item, data.key)}
+                  ${item.officialPhoto ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded-md bg-emerald-900/90 text-[9px] font-bold text-[#f0dfa8] border border-[#c9a654]/60">공식 실사</span>' : ''}
                   <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-[10px] accent-light-text border" style="border-color: var(--accent-border);">확대</span>
                 </button>
 
