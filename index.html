@@ -1802,7 +1802,7 @@
 
       grid.innerHTML = data.presets.map(preset => {
         const grand = calcPresetGrandTotal(data, preset);
-        const per = grand / partySize;
+        const per = partySize > 0 ? (grand / partySize) : 0;
         const isActive = currentPresetId === preset.id;
         return `
           <button
@@ -1821,8 +1821,8 @@
               <p class="text-[11px] sub-text leading-snug mt-0.5">${preset.summary}</p>
             </div>
             <div class="pt-1.5 border-t flex items-baseline justify-between gap-1" style="border-color: var(--accent-border);">
-              <span class="text-[11px] sub-text">${partySize}인 기준 1인</span>
-              <span class="text-xs font-bold accent-text">${formatKrw(per)}</span>
+              <span class="text-[11px] sub-text">${partySize > 0 ? `${partySize}인 기준 1인` : '세트 예상 총액'}</span>
+              <span class="text-xs font-bold accent-text">${partySize > 0 ? formatKrw(per) : formatKrw(grand)}</span>
             </div>
           </button>
         `;
@@ -2187,7 +2187,7 @@
 
       const taxAndService = data.hasServiceAndVat ? subtotal * (1.1 * 1.07 - 1) : 0;
       const grandTotal = subtotal + taxAndService;
-      const perHead = grandTotal / partySize;
+      const perHead = partySize > 0 ? (grandTotal / partySize) : 0;
 
       return { subtotal, taxAndService, grandTotal, perHead, totalCount, picked };
     }
@@ -2214,15 +2214,19 @@
 
       document.getElementById('dockGrandTotal').textContent = formatThb(grandTotal);
       document.getElementById('dockGrandTotalKrw').textContent = `(${formatKrw(grandTotal)})`;
-      document.getElementById('dockPerHead').textContent =
-        `${partySize}명 기준 1인 약 ${formatThb(perHead)} (${formatKrw(perHead)})`;
+      document.getElementById('dockPerHead').textContent = partySize > 0
+        ? `${partySize}명 기준 1인 약 ${formatThb(perHead)} (${formatKrw(perHead)})`
+        : '인원 0명 · 상단 인원 + 버튼으로 인원을 선택하세요';
 
       // 모달 동기화
-      document.getElementById('orderModalSub').textContent = `${data.nameKo} (${data.nameEn}) · 성인 ${partySize}명`;
+      document.getElementById('orderModalSub').textContent = partySize > 0
+        ? `${data.nameKo} (${data.nameEn}) · 성인 ${partySize}명`
+        : `${data.nameKo} (${data.nameEn}) · 인원 미선택 (0명)`;
       document.getElementById('modalSubtotal').textContent = `${formatThb(subtotal)} (${formatKrw(subtotal)})`;
       document.getElementById('modalGrandTotal').textContent = `${formatThb(grandTotal)} (${formatKrw(grandTotal)})`;
-      document.getElementById('modalPerHead').textContent =
-        `${partySize}명 기준 1인 약 ${formatThb(perHead)} (${formatKrw(perHead)})`;
+      document.getElementById('modalPerHead').textContent = partySize > 0
+        ? `${partySize}명 기준 1인 약 ${formatThb(perHead)} (${formatKrw(perHead)})`
+        : '인원을 선택하면 1인당 금액이 자동 계산됩니다';
 
       const listEl = document.getElementById('orderModalList');
       if (picked.length === 0) {
@@ -2337,7 +2341,7 @@
       const data = getActiveData();
       const { picked } = computeActiveTotals();
       const lines = [
-        `[${data.nameEn} (${data.location}) | Dinner Order for ${partySize} Adults]`,
+        `[${data.nameEn} (${data.location}) | ${partySize > 0 ? `Dinner Order for ${partySize} Adults` : 'Dinner Order'}]`,
         ''
       ];
 
@@ -2359,7 +2363,7 @@
       const data = getActiveData();
       const { subtotal, taxAndService, grandTotal, perHead, picked } = computeActiveTotals();
       const lines = [
-        `[${data.nameKo} · ${partySize}인 저녁 예상 주문서]`,
+        `[${data.nameKo} · ${partySize > 0 ? `${partySize}인 ` : ''}저녁 예상 주문서]`,
         ''
       ];
 
@@ -2377,7 +2381,9 @@
           lines.push('- 표기가 기준 (VAT 포함)');
         }
         lines.push(`- 최종 예상 합계: ${formatThb(grandTotal)} (${formatKrw(grandTotal)})`);
-        lines.push(`- ${partySize}명 1인당: 약 ${formatThb(perHead)} (${formatKrw(perHead)})`);
+        if (partySize > 0) {
+          lines.push(`- ${partySize}명 1인당: 약 ${formatThb(perHead)} (${formatKrw(perHead)})`);
+        }
       }
 
       copyTextToClipboard(lines.join('\n'), `${data.nameKo} 카톡 공유용 한글 요약이 복사되었습니다.`);
@@ -2412,7 +2418,7 @@
     });
 
     document.getElementById('partyMinusBtn').addEventListener('click', () => {
-      partySize = Math.max(1, partySize - 1);
+      partySize = Math.max(0, partySize - 1);
       document.getElementById('partySizeDisplay').textContent = `${partySize}명`;
       renderPresets();
       updateSummaryAndModal();
@@ -2437,10 +2443,12 @@
     document.getElementById('resetActiveCartBtn').addEventListener('click', () => {
       cartByRestaurant[activeRestaurant] = {};
       activePresetByRestaurant[activeRestaurant] = null;
+      partySize = 0;
+      document.getElementById('partySizeDisplay').textContent = '0명';
       renderHeaderAndTabs();
       renderPresets();
       renderMenu();
-      showToast(`${getActiveData().nameKo} 선택 메뉴를 초기화했습니다.`);
+      showToast(`${getActiveData().nameKo} 선택 메뉴와 인원(0명)을 초기화했습니다.`);
     });
 
     document.getElementById('lbMinusBtn').addEventListener('click', () => {
