@@ -1503,7 +1503,7 @@
           priceText: '685 THB',
           price: 685,
           unit: '개',
-          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
@@ -1939,7 +1939,7 @@
           priceText: '490 THB',
           price: 490,
           unit: '접시',
-          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
 
@@ -2259,7 +2259,7 @@
           priceText: '420 THB',
           price: 420,
           unit: '마리',
-          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
@@ -2754,7 +2754,7 @@
           priceText: '490 THB',
           price: 490,
           unit: '마리',
-          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
@@ -3028,9 +3028,8 @@
           priceText: '1,200 THB',
           price: 1200,
           unit: '접시',
-          officialPhoto: true,
-          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/9114/RackMultipart20230420-116-k6545j.jpg',
-          backupImg: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80'
+          img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
           id: 'kg_crab_steam',
@@ -3142,7 +3141,7 @@
           priceText: '300 THB',
           price: 300,
           unit: '접시',
-          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
@@ -3430,6 +3429,10 @@
 
       cartByRestaurant[data.key] = { ...preset.items };
       activePresetByRestaurant[data.key] = presetId;
+      if (partySize === 0) {
+        partySize = 12;
+        document.getElementById('partySizeDisplay').textContent = '12명';
+      }
       toggleDrawer('preset', false);
       renderHeaderAndTabs();
       renderPresets();
