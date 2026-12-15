@@ -694,11 +694,11 @@
           id: 'eg_balance',
           badge: '가장 인기',
           title: '2인 프라임 세트 × 6 (12인)',
-          summary: '공식 2인 프라임 쉐어 세트 6개 (스타터12+립아이6+안심6+사이드12+디저트6) + 와인 4',
+          summary: '공식 2인 프라임 세트 6 + 루카 말벡 2병 + 로랑 페리에 2병 (6인당 레드1·샴페인1)',
           items: {
             eg_set_prime2: 6,
-            eg_dv_catena: 3,
-            eg_laurent_perrier: 1
+            eg_luca_malbec: 2,
+            eg_laurent_perrier: 2
           }
         },
         {
@@ -1077,6 +1077,35 @@
 
         // 4. 와인 · 샴페인 (2026-10 공식 International Wine Selection PDF 정가)
         {
+          id: 'eg_laurent_perrier',
+          category: '와인 · 샴페인',
+          koName: '로랑 페리에 라 뀌베 브뤼 샴페인 (750ml)',
+          enName: 'Laurent-Perrier Champagne La Cuvée Brut',
+          desc: '엘가우초 공식 하우스 샴페인 · 6인당 1병(12인 2병) 추천 (공식 정가 4,900 THB · 375ml 하프 2,490 THB)',
+          priceText: '4,900 THB',
+          price: 4900,
+          unit: '병',
+          officialPhoto: true,
+          photoFit: 'contain',
+          photoBg: '#ffffff',
+          img: 'https://foxy.elgaucho.asia/Yc1_8o6-xii2BWDDpMgcekb9_6DVtNwf7CzCwcL871Y/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vMTQtbGF1cmVudC1wZXJyaWVyLWxhLWN1dmVlLWJydXRfX3ByZXZpZXcucG5n.webp',
+          backupImg: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_luca_malbec',
+          category: '와인 · 샴페인',
+          koName: '루카 말벡 바이 로라 카테나 (아르헨티나)',
+          enName: 'Luca Malbec by Laura Catena (Mendoza, Uco Valley)',
+          desc: '멘도사 우코 밸리 프리미엄 말벡 · 6인당 1병(12인 2병) 추천 (공식 정가 3,500 THB)',
+          priceText: '3,500 THB',
+          price: 3500,
+          unit: '병',
+          photoFit: 'contain',
+          photoBg: '#1c1411',
+          img: 'https://http2.mlstatic.com/D_NQ_NP_862761-MLA43792872149_102020-O.webp',
+          backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
+        },
+        {
           id: 'eg_prosecco',
           category: '와인 · 샴페인',
           koName: '보르고 산레오 프로세코 브뤼 (이탈리아)',
@@ -1117,7 +1146,7 @@
           category: '와인 · 샴페인',
           koName: 'D.V. 카테나 틴토 히스토리코 (아르헨티나)',
           enName: 'D.V. Catena Tinto Historico (Malbec Blend)',
-          desc: '카테나 자파타 명품 말벡 블렌드 (공식 정가 2,500 THB · 루카 말벡 3,500 THB)',
+          desc: '카테나 자파타 명품 말벡 블렌드 (공식 정가 2,500 THB)',
           priceText: '2,500 THB',
           price: 2500,
           unit: '병',
@@ -1147,18 +1176,6 @@
           unit: '병',
           img: 'https://images.pexels.com/photos/2702805/pexels-photo-2702805.jpeg?auto=compress&cs=tinysrgb&w=800',
           backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'eg_laurent_perrier',
-          category: '와인 · 샴페인',
-          koName: '로랑 페리에 라 퀴베 브뤼 샴페인 (750ml)',
-          enName: 'Laurent-Perrier Champagne La Cuvée Brut',
-          desc: '엘가우초 공식 하우스 샴페인 (375ml 하프보틀 2,490 / 750ml 4,900 THB)',
-          priceText: '4,900 THB',
-          price: 4900,
-          unit: '병',
-          img: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'eg_ruinart',
@@ -3527,6 +3544,9 @@
       const safeKo = item.koName.replace(/'/g, "\\'");
       const safeEn = item.enName.replace(/'/g, "\\'");
       const safeBackup = item.backupImg.replace(/'/g, "\\'");
+      const fitStyle = item.photoFit === 'contain'
+        ? `style="object-fit: contain; background: ${item.photoBg || '#ffffff'}; padding: 4px;"`
+        : '';
       return `
         <img
           src="${item.img}"
@@ -3534,6 +3554,7 @@
           loading="lazy"
           referrerpolicy="no-referrer"
           data-fb="0"
+          ${fitStyle}
           onerror="window.handleImgError(this, '${safeBackup}', '${safeKo}', '${safeEn}', '${restoKey}')"
         />
       `;
@@ -4109,6 +4130,8 @@
 
       lbImg.setAttribute('data-fb', '0');
       lbImg.alt = `${item.koName} (${item.enName})`;
+      lbImg.style.objectFit = item.photoFit === 'contain' ? 'contain' : '';
+      lbImg.style.background = item.photoFit === 'contain' ? (item.photoBg || '#ffffff') : '';
       lbImg.onerror = function () {
         window.handleImgError(lbImg, item.backupImg, item.koName, item.enName, data.key);
       };
