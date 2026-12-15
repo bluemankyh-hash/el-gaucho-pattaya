@@ -492,8 +492,9 @@
           ✕
         </button>
       </div>
-      <div class="w-full h-60 rounded-xl overflow-hidden border" style="background: #0d090a; border-color: var(--accent-border);">
+      <div class="relative w-full h-60 rounded-xl overflow-hidden border" style="background: #0d090a; border-color: var(--accent-border);">
         <img id="lbImg" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+        <span id="lbPhotoTag" class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold"></span>
       </div>
       <p id="lbDesc" class="mt-3 text-xs leading-relaxed"></p>
       <div class="mt-3 pt-2.5 border-t flex items-center justify-between gap-2 text-xs" style="border-color: var(--accent-border);">
@@ -624,6 +625,14 @@
     window.handleImgError = function (imgEl, backupUrl, koName, enName, restoKey) {
       if (!imgEl) return;
       const step = imgEl.getAttribute('data-fb') || '0';
+      const parent = imgEl.parentElement;
+      const tagEl = parent ? parent.querySelector('[data-photo-tag], #lbPhotoTag') : null;
+      if (tagEl) {
+        tagEl.textContent = tagEl.id === 'lbPhotoTag' ? '참고사진 (실제 사진은 아래 버튼 확인)' : '참고사진';
+        tagEl.className = tagEl.id === 'lbPhotoTag'
+          ? 'absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-[10px] font-semibold text-white/90 border border-white/25'
+          : 'absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/75 text-[9px] font-semibold text-white/90 border border-white/25';
+      }
       if (step === '0' && backupUrl) {
         imgEl.setAttribute('data-fb', '1');
         imgEl.src = backupUrl;
@@ -637,7 +646,9 @@
 
     /**
      * =========================================================================
-     * RESTAURANT 1: EL GAUCHO PATTAYA (100% 독립 데이터 및 전용 사진)
+     * RESTAURANT 1: EL GAUCHO PATTAYA (Thappraya Road)
+     * - 공식 홈페이지(elgaucho.asia) 직접 확인 기준:
+     *   Food Menu (2026-12판) / Set Menu (2026-11판) / Wine List (2026-10판) + 공식 실사(foxy.elgaucho.asia)
      * =========================================================================
      */
     const EL_GAUCHO_DATA = {
@@ -646,430 +657,532 @@
       nameEn: 'El Gaucho Argentinian Steakhouse',
       searchEn: 'El Gaucho Pattaya',
       searchKo: '파타야 엘가우초',
-      location: 'Thappraya Road, Pattaya',
-      bannerNote: '아르헨티나 정통 프리미엄 스테이크하우스 · 세전 THB 기준 (+10% 봉사료 & 7% VAT 별도)',
+      location: '306/62 Thappraya Rd, Pattaya (11:00–22:30 · +66 65-979-8862)',
+      bannerNote: '공식 메뉴판 정가(2026.10~12) · 세전 THB (+봉사료 10% & VAT 7% 별도) · 와인 콜키지 600 / 샴페인 1,000 THB',
       hasServiceAndVat: true,
       quickLinks: [
-        { label: '공식 사이트 (elgaucho.asia) ↗', url: 'https://elgaucho.asia/th/en' },
-        { label: '구글 실제 매장사진 ↗', url: 'https://www.google.com/search?tbm=isch&q=El+Gaucho+Pattaya+Thappraya+steak' },
+        { label: '공식 음식 메뉴판 PDF ↗', url: 'https://eg-cms-prod.b-cdn.net/api/media/file/A3_-THAPPRAYA-SAMUI-FOOD-MENU_DEC-2026-1796204440723.pdf' },
+        { label: '공식 와인 메뉴판 PDF ↗', url: 'https://eg-cms-prod.b-cdn.net/api/media/file/A3_TH-OTHERS-change-items_WINE_OCT2026-1793854217826.pdf' },
+        { label: '구글 지도 (Thappraya) ↗', url: 'https://maps.app.goo.gl/UKAQ7RoM9jFZwgKQ7' },
         { label: '네이버 블로그 후기 ↗', url: 'https://search.naver.com/search.naver?where=blog&query=%ED%8C%8C%ED%83%80%EC%95%BC+%EC%97%98%EA%B0%80%EC%9A%B0%EC%B4%88' }
       ],
       categories: [
         '전체',
         '담은 메뉴',
         '소고기 스테이크',
-        '프리미엄 세트',
-        '서브메뉴(에피·사이드·소스)',
-        '와인 리스트',
-        '샴페인 리스트'
+        '테이스팅 & 세트',
+        '스타터 · 사이드 · 소스',
+        '와인 · 샴페인'
       ],
       presets: [
         {
           id: 'eg_value',
           badge: '실속 추천',
-          title: '가성비 알찬 모임',
-          summary: '믹스그릴 2 + 앵거스 4 + 사이드 + 와인 4병',
+          title: '데일리 오퍼 · 알찬 12인',
+          summary: '앵거스 립아이 6 + 앵거스 안심 6 (사이드·소스 포함) + 초리조 3 + 말벡 4병',
           items: {
-            eg_mix_grill: 2,
-            eg_ribeye_250: 2,
-            eg_filet_250: 2,
-            eg_chorizo: 2,
-            eg_provoleta: 2,
+            eg_angus_ribeye: 6,
+            eg_angus_filet: 6,
+            eg_chorizo: 3,
+            eg_empanada: 3,
             eg_spinach: 2,
-            eg_mashed: 2,
-            eg_asparagus: 2,
-            eg_sauces: 4,
-            eg_luigi: 2,
-            eg_chandon: 2
+            eg_laposta_malbec: 3,
+            eg_prosecco: 2
           }
         },
         {
           id: 'eg_balance',
           badge: '가장 인기',
-          title: '대표 밸런스 디너',
-          summary: '믹스플래터 2 + 프라임 4 + 와인 4 + 모엣 1',
+          title: '2인 프라임 세트 × 6 (12인)',
+          summary: '공식 2인 프라임 쉐어 세트 6개 (스타터12+립아이6+안심6+사이드12+디저트6) + 와인 4',
           items: {
-            eg_mix_platter: 2,
-            eg_prime_ribeye: 2,
-            eg_prime_filet: 2,
-            eg_chorizo: 2,
-            eg_carpaccio: 2,
-            eg_provoleta: 2,
-            eg_spinach: 2,
-            eg_mashed: 2,
-            eg_asparagus: 2,
-            eg_sauces: 4,
-            eg_catena: 2,
-            eg_montes: 2,
-            eg_moet: 1
+            eg_set_prime2: 6,
+            eg_dv_catena: 3,
+            eg_laurent_perrier: 1
           }
         },
         {
           id: 'eg_premium',
           badge: '프리미엄',
-          title: '토마호크·와규 풀코스',
-          summary: '와규세트 2 + 토마호크세트 2 + 와인 3 + 샴페인 3',
+          title: '토마호크 · 미야자키 A5 풀코스',
+          summary: '토마호크1.5kg 2 + 2인 와규세트 2 + 필레콰트로 2 + 카르파치오 3 + 샴페인·와인',
           items: {
-            eg_wagyu_set: 2,
-            eg_tomahawk_set: 2,
-            eg_chorizo: 2,
-            eg_carpaccio: 2,
-            eg_provoleta: 2,
+            eg_tomahawk_1500: 2,
+            eg_set_wagyu2: 2,
+            eg_filet_quattro: 2,
+            eg_carpaccio: 3,
             eg_spinach: 3,
-            eg_mashed: 2,
-            eg_asparagus: 3,
+            eg_mashed: 3,
             eg_sauces: 6,
-            eg_catena: 3,
-            eg_moet: 2,
-            eg_veuve: 1
+            eg_ruinart: 2,
+            eg_enemigo_malbec: 3
           }
         }
       ],
       items: [
-        // 1. 소고기 스테이크 (9 items)
+        // 1. 소고기 스테이크 (2026-12 공식 정가 + foxy.elgaucho.asia 공식 실사)
         {
-          id: 'eg_ribeye_250',
+          id: 'eg_angus_filet',
           category: '소고기 스테이크',
-          koName: '블랙 앵거스 립아이',
-          enName: 'Black Angus Ribeye 250g',
-          desc: '마블링과 살코기가 조화로운 꽃등심 (추천 굽기: Medium Rare / Medium)',
-          priceText: '약 1,290 THB',
-          price: 1290,
+          koName: '호주산 앵거스 안심 200g (사이드·소스 포함)',
+          enName: 'Australian Angus Filet 200G (Daily Offer)',
+          desc: '데일리 오퍼 세트 정가 1,090 THB (감자튀김/매쉬드/샐러드 1종 + 소스 1종 포함 · 300g 1,590 / 400g 2,180)',
+          priceText: '1,090 THB',
+          price: 1090,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/XCBs4sFNY09ZM-QNybOsQtIF4tA3l625-FVg8mqb6Nw/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXRfdXNkYS1wcmltZV8yX19wcmV2aWV3LmpwZw.webp',
           backupImg: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_filet_250',
+          id: 'eg_angus_ribeye',
           category: '소고기 스테이크',
-          koName: '블랙 앵거스 안심',
-          enName: 'Black Angus Filet 250g',
-          desc: '지방이 적고 결이 매우 고운 최고급 안심',
-          priceText: '약 1,090 THB',
+          koName: '호주산 앵거스 립아이 250g (사이드·소스 포함)',
+          enName: 'Australian Angus Rib Eye 250G (Daily Offer)',
+          desc: '데일리 오퍼 세트 정가 1,290 THB (사이드 1종 + 소스 1종 포함 · 500g 2,580 THB)',
+          priceText: '1,290 THB',
+          price: 1290,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/x46fquvpi4W8vhy3Gp037HWAgM7FAMQJeogjxXUYsbw/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vcmliLWV5ZV91c2RhLXByaW1lXzNfX3ByZXZpZXcuanBn.webp',
+          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_angus_strip',
+          category: '소고기 스테이크',
+          koName: '호주산 앵거스 채끝등심 250g (사이드·소스 포함)',
+          enName: 'Australian Angus NY Striploin 250G (Daily Offer)',
+          desc: '데일리 오퍼 세트 정가 1,090 THB (사이드 1종 + 소스 1종 포함 · 500g 2,180 THB)',
+          priceText: '1,090 THB',
           price: 1090,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/5ngpXR_PoT_lTtH2nNnr1NRHkWSqGxX_ym-jT0gnnB0/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vbnktc3RyaXBsb2luX3VzZGEtcHJpbWVfM19fcHJldmlldy5qcGc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_prime_ribeye',
+          id: 'eg_wagyu_tbone',
           category: '소고기 스테이크',
-          koName: '미국산 프라임 립아이',
-          enName: 'USDA Prime Ribeye 250g',
-          desc: '상위 프라임 등급의 진한 육즙과 풍미',
-          priceText: '약 1,990 THB',
-          price: 1990,
+          koName: '호주산 와규 티본 400g (사이드·소스 포함)',
+          enName: 'Australian Wagyu T-Bone 400G (Daily Offer)',
+          desc: 'MB 6/7 호주산 와규 티본 데일리 오퍼 정가 1,690 THB (단품 정가 2,790 THB)',
+          priceText: '1,690 THB',
+          price: 1690,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'eg_ny_strip',
-          category: '소고기 스테이크',
-          koName: '뉴욕 스트립 / 채끝등심',
-          enName: 'New York Strip / Sirloin',
-          desc: '쫄깃한 식감과 고소한 정통 스테이크',
-          priceText: '약 1,490 THB',
-          price: 1490,
-          unit: '개',
-          img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/tXTLNe5wkhW5HDYVOwTWKxktOJadALPSzHFBLco4tus/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vdC1ib25lX3VzZGEtcHJpbWVfX3ByZXZpZXcuanBn.webp',
+          backupImg: 'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'eg_prime_filet',
           category: '소고기 스테이크',
-          koName: '미국산 프라임 안심',
-          enName: 'USDA Prime Filet / Tenderloin',
-          desc: '결이 곱고 진한 육향의 프라임 등급 안심',
-          priceText: '약 1,890 THB',
-          price: 1890,
+          koName: '미국산 프라임 안심 200g',
+          enName: 'USDA Prime Filet 200G',
+          desc: '220일 옥수수 비육 유기농 USDA 프라임 안심 (300g 3,290 / 400g 4,380 THB)',
+          priceText: '2,190 THB',
+          price: 2190,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/XCBs4sFNY09ZM-QNybOsQtIF4tA3l625-FVg8mqb6Nw/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXRfdXNkYS1wcmltZV8yX19wcmV2aWV3LmpwZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_tbone',
+          id: 'eg_prime_ribeye',
           category: '소고기 스테이크',
-          koName: '티본 / 포터하우스',
-          enName: 'T-Bone / Porterhouse Steak',
-          desc: '뼈를 사이에 두고 안심과 채끝등심을 한 번에 즐기는 클래식 컷',
-          priceText: '약 3,190 THB',
-          price: 3190,
+          koName: '미국산 프라임 립아이 250g',
+          enName: 'USDA Prime Rib Eye 250G',
+          desc: '220일 옥수수 비육 USDA 프라임 꽃등심 (500g 4,580 THB)',
+          priceText: '2,290 THB',
+          price: 2290,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'eg_tomahawk',
-          category: '소고기 스테이크',
-          koName: '토마호크 스테이크',
-          enName: 'Tomahawk Steak',
-          desc: '긴 갈비뼈가 붙은 대형 쉐어용 립아이',
-          priceText: '약 4,990 THB',
-          price: 4990,
-          unit: '개',
-          img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'eg_wagyu',
-          category: '소고기 스테이크',
-          koName: '와규 립아이 / 스트립로인',
-          enName: 'Wagyu Ribeye / Striploin',
-          desc: '촘촘한 마블링과 녹진한 육즙의 프리미엄 와규',
-          priceText: '약 2,990 THB',
-          price: 2990,
-          unit: '개',
-          img: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/x46fquvpi4W8vhy3Gp037HWAgM7FAMQJeogjxXUYsbw/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vcmliLWV5ZV91c2RhLXByaW1lXzNfX3ByZXZpZXcuanBn.webp',
           backupImg: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_skirt',
+          id: 'eg_prime_strip',
           category: '소고기 스테이크',
-          koName: '스커트 / 플랭크 스테이크',
-          enName: 'Skirt / Flank Steak',
-          desc: '결이 살아 있고 치미추리와 잘 어울리는 술안주 부위',
-          priceText: '약 1,190 THB',
-          price: 1190,
+          koName: '미국산 프라임 뉴욕 스트립 250g',
+          enName: 'USDA Prime New York Striploin 250G',
+          desc: '쫄깃하고 고소한 USDA 프라임 채끝등심 (500g 3,580 THB)',
+          priceText: '1,790 THB',
+          price: 1790,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1565299715199-866c917206bb?auto=format&fit=crop&w=800&q=80',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/5ngpXR_PoT_lTtH2nNnr1NRHkWSqGxX_ym-jT0gnnB0/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vbnktc3RyaXBsb2luX3VzZGEtcHJpbWVfM19fcHJldmlldy5qcGc.webp',
           backupImg: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80'
         },
-
-        // 2. 프리미엄 세트 (4 items)
         {
-          id: 'eg_mix_grill',
-          category: '프리미엄 세트',
-          koName: '믹스 그릴 (2~3인용)',
-          enName: 'Mix Grill (2-3 Pax)',
-          desc: '립아이·안심·초리조 등 인기 그릴 부위 모둠',
-          priceText: '약 4,990 THB',
-          price: 4990,
-          unit: '세트',
-          img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+          id: 'eg_wagyu_ribeye',
+          category: '소고기 스테이크',
+          koName: '호주산 와규 립아이 MB 8/9 (250g)',
+          enName: 'Australian Wagyu Rib Eye MB 8/9 (250G)',
+          desc: '400~500일 곡물 비육 호주산 와규 립아이 (500g 4,980 / 푸아그라 로시니 3,480 THB)',
+          priceText: '2,490 THB',
+          price: 2490,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/7mWE5eIcM3hbjSLXsVdnpGDVI6406uJA8rF0HfY_-hI/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vcmliLWV5ZV9hdXMtd2FneXUtbXMtOF85XzFfX3ByZXZpZXcuanBn.webp',
+          backupImg: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_mix_platter',
-          category: '프리미엄 세트',
-          koName: '믹스 플래터 (4인용)',
-          enName: 'Mix Platter (4 Pax)',
-          desc: '단체 테이블 중앙 쉐어용 대형 스테이크 플래터',
-          priceText: '약 6,990 THB',
-          price: 6990,
-          unit: '세트',
-          img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+          id: 'eg_wagyu_filet',
+          category: '소고기 스테이크',
+          koName: '호주산 와규 안심 MB 9+ (200g)',
+          enName: 'Australian Wagyu Filet Mignon MB 9+ (200G)',
+          desc: '최상위 마블링 MB 9+ 호주산 와규 안심 (100g 1,690 / 300g 4,490 / 로시니 3,990 THB)',
+          priceText: '2,990 THB',
+          price: 2990,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/lnjqaca12n5Tuwwo-lGP8hdbAzF6Ohf4P_dE210qTJM/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXQtbWlnbm9uX19wcmV2aWV3LnBuZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_a5_ribeye',
+          category: '소고기 스테이크',
+          koName: '일본 미야자키 A5 와규 립아이 200g',
+          enName: 'Japanese Miyazaki Wagyu A5 Rib Eye 200G',
+          desc: '일본 순혈 흑모 와규 A5 립아이 (채끝 200g 2,290 / 안심 100g 2,690 · 200g 4,980 THB)',
+          priceText: '2,790 THB',
+          price: 2790,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/LoCwRM8yPPl4cbvUZQxoQBEcjbNOzGZf8M4OkIjfsbU/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vcmliLWV5ZV9taXlhemFraS1hNV8xX19wcmV2aWV3LnBuZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_tomahawk_1500',
+          category: '소고기 스테이크',
+          koName: '와규 토마호크 1,500g (3~4인용)',
+          enName: 'Australian Wagyu Tomahawk 1,500G (3-4 Pax)',
+          desc: 'MB 6/7 호주산 와규 대형 쉐어용 토마호크 1.5kg (공식 2026-12 매장 정가 8,850 THB)',
+          priceText: '8,850 THB',
+          price: 8850,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/NSlUHDpUzzuVT8wUAyivVVluoBsM8588wOMKnrwhnII/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vdG1oX3dhZ3l1LW1zLTZfN18yX19wcmV2aWV3LmpwZw.webp',
           backupImg: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_tomahawk_set',
-          category: '프리미엄 세트',
-          koName: '토마호크 쉐어링 세트',
-          enName: 'Tomahawk Sharing Set',
-          desc: '대형 토마호크 스테이크와 사이드·소스를 함께 즐기는 쉐어 세트',
-          priceText: '약 7,900 THB',
-          price: 7900,
-          unit: '세트',
-          img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'eg_wagyu_set',
-          category: '프리미엄 세트',
-          koName: '와규 테이스팅 세트',
-          enName: 'Wagyu Tasting Set',
-          desc: '최상급 와규 부위별 테이스팅과 곁들임으로 구성된 프리미엄 디너 세트',
-          priceText: '약 8,900 THB',
-          price: 8900,
-          unit: '세트',
-          img: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80'
+          id: 'eg_porterhouse_1500',
+          category: '소고기 스테이크',
+          koName: '와규 포터하우스 1,500g (3~4인용)',
+          enName: 'Australian Wagyu Porterhouse 1,500G (3-4 Pax)',
+          desc: 'MB 6/7 안심+채끝 대형 뼈 스테이크 1.5kg (공식 2026-12 매장 정가 10,900 THB)',
+          priceText: '10,900 THB',
+          price: 10900,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/aOUYa5cSlXOeadHxaztSfuyCk7RaRAeJnO68vmSHFz4/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vcG9ydGVyaG91c2VfMl9fcHJldmlldy5wbmc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=800&q=80'
         },
 
-        // 3. 서브메뉴 (7 items)
+        // 2. 테이스팅 & 세트 (공식 Special Selection & 2026-11 Daily Set Menu 정가)
+        {
+          id: 'eg_filet_duo',
+          category: '테이스팅 & 세트',
+          koName: '필레 듀오 200g (프라임+앵거스)',
+          enName: 'Filet Duo 200G (USDA Prime + Aus Angus)',
+          desc: '안심 2종 비교 테이스팅 각 100g (프라임+호주와규 MB9+ 듀오는 2,750 THB)',
+          priceText: '1,890 THB',
+          price: 1890,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/63GNNPBhte73xvi5EduqQxrTutUnwksLrXjOhH5e9BA/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXQtZHVvX2JsYWNrYW5ndXMteC11c2RhX19wcmV2aWV3LmpwZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_filet_trio',
+          category: '테이스팅 & 세트',
+          koName: '필레 트리오 300g (안심 3종 비교)',
+          enName: 'Filet Trio 300G (Prime + Angus + Wagyu MB9+)',
+          desc: '미국 프라임 100g + 호주 앵거스 100g + 호주 와규 MB9+ 100g 안심 3종 테이스팅',
+          priceText: '3,550 THB',
+          price: 3550,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/up445-yf-_8kGy0RnzD8vUhj9DLEKSGKCeSpzOltIeY/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXQtdHJpb19hc2lhX19wcmV2aWV3LmpwZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_filet_quattro',
+          category: '테이스팅 & 세트',
+          koName: '필레 콰트로 400g (A5 포함 안심 4종)',
+          enName: 'Filet Quattro 400G (Prime + Angus + Wagyu + A5)',
+          desc: '프라임 + 앵거스 + 호주와규 MB9+ + 일본 미야자키 A5 각 100g 최고급 4종 테이스팅',
+          priceText: '6,250 THB',
+          price: 6250,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/WMN6iFvzi7Wn2ZnfOwHUb_8rbdmzNjbnBgW3Vk2KNRw/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXQtcXVhdHRyby1fLWFzaWFfX3ByZXZpZXcuanBn.webp',
+          backupImg: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_set_prime2',
+          category: '테이스팅 & 세트',
+          koName: '2인 프라임 쉐어 세트 (풀코스)',
+          enName: 'Daily Set Menu For Two – Prime Set',
+          desc: '스타터 2 + 프라임 립아이 250g & 안심 200g + 소스 2 + 사이드 2 + 디저트 1 (1인 세트 3,590 THB)',
+          priceText: '6,690 THB',
+          price: 6690,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/GNMdlvhlAcb7ZgtZxSb8ceAd7bFzeAvKWWwYeHszL4c/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vY2hhdGVhdWJyaWFuZF91c2RhX19wcmV2aWV3LnBuZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_set_wagyu2',
+          category: '테이스팅 & 세트',
+          koName: '2인 와규 쉐어 세트 (A5+MB9+ 풀코스)',
+          enName: 'Daily Set Menu For Two – Wagyu Set',
+          desc: '스타터 2 + 미야자키 A5 립아이 200g & 호주와규 MB9+ 안심 200g + 소스 2 + 사이드 2 + 디저트 1 (1인 4,590)',
+          priceText: '8,690 THB',
+          price: 8690,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/xm3tk5OYmtMdIkOivGfkgFY0J9xXs71k0v5tpgCzDgQ/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZmlsZXQtcm9zc2luaV93YWd5dV8xX18wMl9fcHJldmlldy5qcGc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // 3. 스타터 · 사이드 · 소스 (2026-12 공식 정가)
         {
           id: 'eg_chorizo',
-          category: '서브메뉴(에피·사이드·소스)',
-          koName: '홈메이드 초리조',
-          enName: 'Homemade Chorizo',
-          desc: '아르헨티나식 훈연 소시지 (식전 와인 안주 추천)',
-          priceText: '약 550 THB',
+          category: '스타터 · 사이드 · 소스',
+          koName: '홈메이드 초리조 (소시지)',
+          enName: 'Homemade Chorizo (Contains Pork)',
+          desc: '아르헨티나식 훈연 소시지 · 식전 와인 안주 인기 1위 (공식 정가 550 THB)',
+          priceText: '550 THB',
           price: 550,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1595436252086-7496fb8c41e9?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/Gn5rU_k2ViGvgOWGPN0mw1fG60FGWKIucR0fYz6qjAE/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vY2hvcml6b19fMDJfX3ByZXZpZXcuanBn.webp',
+          backupImg: 'https://images.unsplash.com/photo-1595436252086-7496fb8c41e9?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_empanada',
+          category: '스타터 · 사이드 · 소스',
+          koName: '아르헨티나 엠파나다 (소고기/치킨/버섯)',
+          enName: 'Beef / Chicken / Mushroom Empanada',
+          desc: '바삭하게 구워낸 아르헨티나 전통 만두 파이 (공식 정가 490 THB)',
+          priceText: '490 THB',
+          price: 490,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/uD-TtTGQ1kLCY9st1OSvBZqJSJDIuciZVZ_kZl_nDNU/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZW1wYW5hZGFfMV9fcHJldmlldy5qcGc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_lobster_soup',
+          category: '스타터 · 사이드 · 소스',
+          koName: '랍스터 & 게살 수프',
+          enName: 'Lobster and Crab Meat Soup',
+          desc: '진하고 깊은 풍미의 랍스터·게살 비스크 수프 (공식 정가 590 THB)',
+          priceText: '590 THB',
+          price: 590,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/_yEmD-0_-NEIaZinwOrdTug9zHsfsysydVLcTxLnYuA/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vbG9ic3Rlci1hbmQtY3JhYi1zb3VwXzJfX3ByZXZpZXcuanBn.webp',
+          backupImg: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
           id: 'eg_provoleta',
-          category: '서브메뉴(에피·사이드·소스)',
+          category: '스타터 · 사이드 · 소스',
           koName: '프로볼레타 치즈 구이',
           enName: 'Provoleta',
-          desc: '철판에 구운 프로볼로네 치즈와 토마토·오레가노',
-          priceText: '약 650 THB',
-          price: 650,
+          desc: '철판에 구운 아르헨티나식 프로볼로네 치즈 (공식 정가 750 THB)',
+          priceText: '750 THB',
+          price: 750,
           unit: '개',
           img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
           backupImg: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80'
         },
         {
+          id: 'eg_tartare',
+          category: '스타터 · 사이드 · 소스',
+          koName: '엘가우초 비프 타르타르',
+          enName: 'El Gaucho Beef Tartare',
+          desc: '신선한 생소고기 타르타르 (더블 1,590 THB)',
+          priceText: '790 THB',
+          price: 790,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/sow5PF-gXWLdeWrXTIdP8U3IZYgXat0ssh_tToI1Vm0/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vZWctdGFydGFyZV9fcHJldmlldy5qcGc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+        },
+        {
           id: 'eg_carpaccio',
-          category: '서브메뉴(에피·사이드·소스)',
+          category: '스타터 · 사이드 · 소스',
           koName: '비프 카르파치오',
           enName: 'Beef Carpaccio',
-          desc: '얇게 썬 생안심과 루꼴라·파르메산 치즈',
-          priceText: '약 740 THB',
-          price: 740,
+          desc: '얇게 썬 생안심·루꼴라·파르메산 (와규 카르파치오 1,350 THB)',
+          priceText: '850 THB',
+          price: 850,
           unit: '개',
           img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
           backupImg: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'eg_spinach',
-          category: '서브메뉴(에피·사이드·소스)',
-          koName: '크림 시금치',
-          enName: 'Creamed Spinach',
-          desc: '부드러운 생크림 시금치 사이드',
-          priceText: '약 320 THB',
-          price: 320,
+          category: '스타터 · 사이드 · 소스',
+          koName: '크림 / 마늘 시금치',
+          enName: 'Creamed or Sautéed Spinach',
+          desc: '크림 시금치 또는 마늘 볶음 시금치 (공식 정가 450 THB)',
+          priceText: '450 THB',
+          price: 450,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1515516969-d4008cc6241a?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/VowaC1FV6aY8PMX2q8EyDfzT9_fygGGT2trO6mid4oc/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vMTJfc2F1dGVlZC1zcGluYWNoX18wMl9fcHJldmlldy5qcGc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'eg_mashed',
-          category: '서브메뉴(에피·사이드·소스)',
-          koName: '매쉬드 포테이토',
-          enName: 'Mashed Potatoes',
-          desc: '진한 버터 향의 으깬 감자',
-          priceText: '약 290 THB',
+          category: '스타터 · 사이드 · 소스',
+          koName: '매쉬드 포테이토 (클래식/마늘)',
+          enName: 'Mashed Potatoes (Classic / Garlic)',
+          desc: '부드러운 버터 매쉬드 포테이토 (트러플 매쉬드 390 THB)',
+          priceText: '290 THB',
           price: 290,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/Q63qEnbXEsWEa1kqKAkM96B4hilhZZjPR0aRhD62_UU/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vNl9tYXNoZWQtcG9hdGF0b2VzX19wcmV2aWV3LmpwZw.webp',
+          backupImg: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_asparagus',
-          category: '서브메뉴(에피·사이드·소스)',
-          koName: '아스파라거스 구이',
-          enName: 'Grilled Asparagus',
-          desc: '불향 입힌 아삭한 아스파라거스',
-          priceText: '약 340 THB',
-          price: 340,
+          id: 'eg_truffle_fries',
+          category: '스타터 · 사이드 · 소스',
+          koName: '트러플 감자튀김 (클래식 220)',
+          enName: 'Truffle French Fries',
+          desc: '향긋한 트러플 오일 감자튀김 (클래식 220 / 고구마튀김 230 / 점보 아스파라거스 890 THB)',
+          priceText: '320 THB',
+          price: 320,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1515516969-d4008cc6241a?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80'
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/96Wgw9wvPlVe8vRc2GETIel8TsxAYwLo4TtTFu7PKOQ/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vMl90cnVmZmVyLWZyaWVzX18wMl9fcHJldmlldy5qcGc.webp',
+          backupImg: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'eg_sauces',
-          category: '서브메뉴(에피·사이드·소스)',
-          koName: '스테이크 소스 3종',
-          enName: 'Pepper / Mushroom / Chimichurri Sauce',
-          desc: '후추·머쉬룸·치미추리 소스',
-          priceText: '약 150 THB',
-          price: 150,
+          category: '스타터 · 사이드 · 소스',
+          koName: '스테이크 소스 1종 (치미추리/후추/버섯)',
+          enName: 'Steak Sauce (Chimichurri / Pepper / Mushroom / Béarnaise)',
+          desc: '치미추리·후추·와일드버섯·베어네즈·레드와인·BBQ 중 택1 (공식 정가 개당 190 THB)',
+          priceText: '190 THB',
+          price: 190,
           unit: '개',
-          img: 'https://images.unsplash.com/photo-1472476474098-bd74fd34f727?auto=format&fit=crop&w=800&q=80',
+          officialPhoto: true,
+          img: 'https://foxy.elgaucho.asia/o8aHrIJdWXvw_MYbjr27Njd0vmkR78wLyzRIuug6snc/rs:fill:300:300:0/q:100/strip_metadata:1/att:1/g:fp:0.5000:0.5000/aHR0cHM6Ly9ubXFvdWlqcmRxZXptZWlyZWNrZy5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZWxnYXVjaG8vY2hpbWljaHVyaV9fcHJldmlldy5wbmc.webp',
           backupImg: 'https://images.unsplash.com/photo-1515516969-d4008cc6241a?auto=format&fit=crop&w=800&q=80'
         },
 
-        // 4. 와인 리스트 (4 items)
+        // 4. 와인 · 샴페인 (2026-10 공식 International Wine Selection PDF 정가)
         {
-          id: 'eg_catena',
-          category: '와인 리스트',
-          koName: '카테나 말벡 (아르헨티나)',
-          enName: 'Catena Malbec',
-          desc: '자두·블랙베리 향과 부드러운 타닌',
-          priceText: '약 3,100 THB',
-          price: 3100,
+          id: 'eg_prosecco',
+          category: '와인 · 샴페인',
+          koName: '보르고 산레오 프로세코 브뤼 (이탈리아)',
+          enName: 'Borgo SanLeo Prosecco Brut (Italy)',
+          desc: '식전 건배용 드라이 스파클링 (글라스 400 / 1병 2,000 THB)',
+          priceText: '2,000 THB',
+          price: 2000,
+          unit: '병',
+          img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_laposta_malbec',
+          category: '와인 · 샴페인',
+          koName: '라 포스타 "엘가우초" 말벡 (아르헨티나)',
+          enName: 'La Posta "El Gaucho" Malbec (Argentina)',
+          desc: '엘가우초 대표 하우스 말벡 (글라스 420 / 1병 2,100 THB)',
+          priceText: '2,100 THB',
+          price: 2100,
           unit: '병',
           img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1586370434639-0fe43b2d12e6?auto=format&fit=crop&w=800&q=80'
+          backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
         },
         {
-          id: 'eg_luigi',
-          category: '와인 리스트',
-          koName: '루이지 보스카 말벡 (아르헨티나)',
-          enName: 'Luigi Bosca Malbec',
-          desc: '깔끔한 산미와 균형감',
-          priceText: '약 2,700 THB',
-          price: 2700,
-          unit: '병',
-          img: 'https://images.unsplash.com/photo-1586370434639-0fe43b2d12e6?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'eg_montes',
-          category: '와인 리스트',
-          koName: '몬테스 알파 (칠레)',
-          enName: 'Montes Alpha Cabernet Sauvignon',
-          desc: '묵직한 바디감과 스파이시한 여운',
-          priceText: '약 2,600 THB',
-          price: 2600,
+          id: 'eg_terrazas_malbec',
+          category: '와인 · 샴페인',
+          koName: '테라자스 레세르바 말벡 (아르헨티나)',
+          enName: 'Terrazas de los Andes Reserva Malbec',
+          desc: '진한 과실향과 부드러운 타닌의 아르헨티나 인기 말벡 (공식 정가 2,200 THB)',
+          priceText: '2,200 THB',
+          price: 2200,
           unit: '병',
           img: 'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?auto=format&fit=crop&w=800&q=80',
           backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_chandon',
-          category: '와인 리스트',
-          koName: '샹동 브뤼 스파클링 (아르헨티나)',
-          enName: 'Chandon Brut',
-          desc: '식전 건배용 드라이 스파클링',
-          priceText: '약 2,200 THB',
-          price: 2200,
+          id: 'eg_dv_catena',
+          category: '와인 · 샴페인',
+          koName: 'D.V. 카테나 틴토 히스토리코 (아르헨티나)',
+          enName: 'D.V. Catena Tinto Historico (Malbec Blend)',
+          desc: '카테나 자파타 명품 말벡 블렌드 (공식 정가 2,500 THB · 루카 말벡 3,500 THB)',
+          priceText: '2,500 THB',
+          price: 2500,
           unit: '병',
-          img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80'
+          img: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
         },
-
-        // 5. 샴페인 리스트 (4 items)
         {
-          id: 'eg_moet',
-          category: '샴페인 리스트',
-          koName: '모엣 샹동',
-          enName: 'Moët & Chandon Impérial Brut',
-          desc: '클래식한 과실 향과 청량한 기포',
-          priceText: '약 4,900 THB',
+          id: 'eg_enemigo_malbec',
+          category: '와인 · 샴페인',
+          koName: '엘 에네미고 말벡 (아르헨티나)',
+          enName: 'El Enemigo Malbec (Argentina)',
+          desc: '스테이크 페어링 최상급 아르헨티나 말벡 (카베르네 프랑 동일 2,950 THB)',
+          priceText: '2,950 THB',
+          price: 2950,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_mouton_cadet',
+          category: '와인 · 샴페인',
+          koName: '무통 카데 보르도 (프랑스)',
+          enName: 'Mouton Cadet by Baron Philippe de Rothschild',
+          desc: '무난하고 균형 잡힌 프랑스 보르도 레드 (글라스 420 / 1병 2,100 THB)',
+          priceText: '2,100 THB',
+          price: 2100,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/2702805/pexels-photo-2702805.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'eg_laurent_perrier',
+          category: '와인 · 샴페인',
+          koName: '로랑 페리에 라 퀴베 브뤼 샴페인 (750ml)',
+          enName: 'Laurent-Perrier Champagne La Cuvée Brut',
+          desc: '엘가우초 공식 하우스 샴페인 (375ml 하프보틀 2,490 / 750ml 4,900 THB)',
+          priceText: '4,900 THB',
           price: 4900,
           unit: '병',
           img: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80',
           backupImg: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_veuve',
-          category: '샴페인 리스트',
-          koName: '뵈브 클리코',
-          enName: 'Veuve Clicquot Yellow Label',
-          desc: '풍성한 브리오슈 향과 탄탄한 구조감',
-          priceText: '약 5,600 THB',
-          price: 5600,
+          id: 'eg_ruinart',
+          category: '와인 · 샴페인',
+          koName: '루이나 블랑 드 블랑 샴페인',
+          enName: 'Ruinart Blanc de Blancs Brut',
+          desc: '샤르도네 100%의 우아하고 산뜻한 프랑스 샴페인 (공식 정가 6,900 THB)',
+          priceText: '6,900 THB',
+          price: 6900,
           unit: '병',
-          img: 'https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=800&q=80',
+          img: 'https://images.unsplash.com/photo-1598155523122-3842334d2c17?auto=format&fit=crop&w=800&q=80',
           backupImg: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'eg_ruinart',
-          category: '샴페인 리스트',
-          koName: '루이나 블랑 드 블랑',
-          enName: 'Ruinart Blanc de Blancs',
-          desc: '샤르도네 100%의 우아하고 산뜻한 샴페인',
-          priceText: '약 7,500 THB',
-          price: 7500,
-          unit: '병',
-          img: 'https://images.unsplash.com/photo-1598155523122-3842334d2c17?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
-        },
-        {
           id: 'eg_dp',
-          category: '샴페인 리스트',
-          koName: '돔 페리뇽 빈티지',
-          enName: 'Dom Pérignon Vintage',
-          desc: '특별한 자리를 위한 최고급 빈티지 샴페인',
-          priceText: '약 16,500 THB',
-          price: 16500,
+          category: '와인 · 샴페인',
+          koName: '돔 페리뇽 샴페인',
+          enName: 'Dom Perignon Champagne',
+          desc: '특별한 자리를 위한 프레스티지 샴페인 (공식 정가 15,000 THB · 크리스탈 19,000)',
+          priceText: '15,000 THB',
+          price: 15000,
           unit: '병',
-          img: 'https://images.unsplash.com/photo-1594372365401-3b5ff33eaa00?auto=format&fit=crop&w=800&q=80',
-          backupImg: 'https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=800&q=80'
+          img: 'https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&w=800&q=80'
         }
       ]
     };
@@ -3558,10 +3671,9 @@
       // 카테고리 필터 필 (짧고 깔끔한 모바일 표시명)
       const SHORT_CAT_LABELS = {
         '소고기 스테이크': '스테이크',
-        '프리미엄 세트': '세트',
-        '서브메뉴(에피·사이드·소스)': '사이드',
-        '와인 리스트': '와인',
-        '샴페인 리스트': '샴페인',
+        '테이스팅 & 세트': '세트',
+        '스타터 · 사이드 · 소스': '사이드',
+        '와인 · 샴페인': '와인·샴페인',
         '그릴 스테이크 (사이드·소스 포함)': '스테이크',
         '시그니처 메인 & 폭립·버거': '시그니처·폭립',
         '에피타이저 · 해산물 · 태국요리': '에피·태국',
@@ -3698,7 +3810,10 @@
                     aria-label="${item.koName} 상세 보기"
                     class="absolute top-1.5 left-1.5 w-7 h-7 rounded-full bg-black/60 text-white text-xs flex items-center justify-center border border-white/20 cursor-pointer"
                   >🔍</button>
-                  ${item.officialPhoto ? '<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-emerald-900/90 text-[9px] font-bold text-[#f0dfa8] border border-[#c9a654]/60">실사</span>' : ''}
+                  ${item.officialPhoto
+                    ? `<span data-photo-tag="${item.id}" class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-emerald-900/90 text-[9px] font-bold text-[#f0dfa8] border border-[#c9a654]/60">실사</span>`
+                    : `<span data-photo-tag="${item.id}" class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/75 text-[9px] font-semibold text-white/90 border border-white/25">참고사진</span>`
+                  }
                   <span
                     data-item-badge="${item.id}"
                     class="${qty > 0 ? 'flex' : 'hidden'} absolute top-1.5 right-1.5 min-w-[24px] h-6 px-1.5 rounded-full items-center justify-center text-xs font-extrabold shadow-md"
@@ -3761,6 +3876,10 @@
                     aria-label="${item.koName} 상세 보기"
                   >
                     ${buildImgTag(item, data.key)}
+                    ${item.officialPhoto
+                      ? `<span data-photo-tag="${item.id}" class="absolute bottom-0.5 left-0.5 px-1 py-0 rounded bg-emerald-900/90 text-[8px] font-bold text-[#f0dfa8] leading-tight">실사</span>`
+                      : `<span data-photo-tag="${item.id}" class="absolute bottom-0.5 left-0.5 px-1 py-0 rounded bg-black/75 text-[8px] font-semibold text-white/90 leading-tight">참고</span>`
+                    }
                   </button>
                 </td>
                 <td class="py-2 pr-2">
@@ -3976,6 +4095,17 @@
       document.getElementById('lbPrice').textContent = item.priceText;
       document.getElementById('lbPriceKrw').textContent = `${formatKrw(item.price)} (1 THB = ${exchangeRate}원 기준)`;
       document.getElementById('lbQty').textContent = `${getQty(data.key, item.id)}${item.unit}`;
+
+      const lbPhotoTag = document.getElementById('lbPhotoTag');
+      if (lbPhotoTag) {
+        if (item.officialPhoto) {
+          lbPhotoTag.textContent = '매장 공식 실사';
+          lbPhotoTag.className = 'absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-emerald-900/90 text-[10px] font-bold text-[#f0dfa8] border border-[#c9a654]/60';
+        } else {
+          lbPhotoTag.textContent = '참고사진 (실제 사진은 아래 버튼 확인)';
+          lbPhotoTag.className = 'absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-[10px] font-semibold text-white/90 border border-white/25';
+        }
+      }
 
       lbImg.setAttribute('data-fb', '0');
       lbImg.alt = `${item.koName} (${item.enName})`;
