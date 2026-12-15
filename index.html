@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>엘가우초 &amp; 비프이터 파타야 · 저녁 메뉴 &amp; 자동 계산기</title>
+  <title>파타야 6대 맛집 · 휴대폰 메뉴 &amp; 자동 계산기</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,6 +39,70 @@
       --btn-bg: #1a3528;
       --text-main: #f4faf6;
       --text-sub: #bdd1c5;
+    }
+
+    /* 마스터 씨푸드 테마 (딥 오션 네이비 & 코랄 골드) */
+    body.theme-master {
+      --bg-page: #08101c;
+      --bg-top: #0c1728;
+      --bg-card: #122238;
+      --bg-card-alt: #0d1a2c;
+      --bg-card-selected: #1b3252;
+      --accent: #f0b35a;
+      --accent-light: #fce0b0;
+      --accent-soft: rgba(240, 179, 90, 0.22);
+      --accent-border: rgba(240, 179, 90, 0.32);
+      --btn-bg: #19304d;
+      --text-main: #f3f7fc;
+      --text-sub: #b8c9dc;
+    }
+
+    /* 크루아 반 파분 2 테마 (밤부 올리브 & 앰버) */
+    body.theme-paboon {
+      --bg-page: #11130a;
+      --bg-top: #181b0f;
+      --bg-card: #222615;
+      --bg-card-alt: #191d10;
+      --bg-card-selected: #31381d;
+      --accent: #e0b254;
+      --accent-light: #f8e2b0;
+      --accent-soft: rgba(224, 178, 84, 0.22);
+      --accent-border: rgba(224, 178, 84, 0.32);
+      --btn-bg: #2e341c;
+      --text-main: #fafaf2;
+      --text-sub: #cfd3be;
+    }
+
+    /* 뿌뻰 게요리 테마 (선셋 크랩 크림슨 & 샌드) */
+    body.theme-pupen {
+      --bg-page: #160c0a;
+      --bg-top: #21110d;
+      --bg-card: #2d1711;
+      --bg-card-alt: #21100c;
+      --bg-card-selected: #422017;
+      --accent: #f29b68;
+      --accent-light: #ffd5bc;
+      --accent-soft: rgba(242, 155, 104, 0.22);
+      --accent-border: rgba(242, 155, 104, 0.34);
+      --btn-bg: #3e1f16;
+      --text-main: #fff7f3;
+      --text-sub: #dfc4b8;
+    }
+
+    /* 킹 씨푸드 테마 (로열 사파이어 & 골드) */
+    body.theme-king {
+      --bg-page: #0a0d1a;
+      --bg-top: #101529;
+      --bg-card: #18203d;
+      --bg-card-alt: #11172d;
+      --bg-card-selected: #232f57;
+      --accent: #e8c252;
+      --accent-light: #faebb6;
+      --accent-soft: rgba(232, 194, 82, 0.22);
+      --accent-border: rgba(232, 194, 82, 0.34);
+      --btn-bg: #212c52;
+      --text-main: #f6f8ff;
+      --text-sub: #c0cae0;
     }
 
     * {
@@ -97,18 +161,11 @@
       transition: all 0.18s ease;
     }
 
-    .resto-tab.active-elgaucho {
-      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
-      color: #1a0c0f;
-      border-color: #f3e5ab;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
-    }
-
-    .resto-tab.active-beefeater {
-      background: linear-gradient(135deg, #f0dfa8 0%, #c9a654 100%);
-      color: #0d1a14;
-      border-color: #f0dfa8;
-      box-shadow: 0 6px 18px rgba(201, 166, 84, 0.28);
+    .resto-tab.active-resto {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: var(--bg-top);
+      border-color: var(--accent-light);
+      box-shadow: 0 4px 12px var(--accent-soft);
     }
 
     .menu-card {
@@ -260,34 +317,37 @@
 </head>
 <body>
   <div class="app-shell" id="appRoot">
-    <!-- 초슬림 상단 고정 헤더 (휴대폰 최적화: 식당 탭 1줄 + 카테고리 1줄 = 약 78px) -->
-    <header class="sticky-header sticky top-0 z-30 px-2.5 pt-2 pb-2">
-      <!-- 1줄: 2개 식당 좌우 나란히 전환 탭 -->
-      <div class="grid grid-cols-2 gap-1.5" role="tablist" aria-label="식당 선택">
-        <button
-          type="button"
-          id="tabElGaucho"
-          role="tab"
-          aria-selected="true"
-          class="resto-tab active-elgaucho rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5"
-        >
-          <span class="text-xs font-bold truncate">1. 엘가우초</span>
-          <span id="badgeCartElGaucho" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-black/20 shrink-0">0</span>
+    <!-- 초슬림 상단 고정 헤더 (6개 식당 3x2 + 카테고리 1줄) -->
+    <header class="sticky-header sticky top-0 z-30 px-2 pt-1.5 pb-1.5">
+      <!-- 6개 식당 3x2 컴팩트 전환 탭 (모든 식당 한눈에 노출) -->
+      <div class="grid grid-cols-3 gap-1" role="tablist" aria-label="식당 선택" id="restoTabGrid">
+        <button type="button" data-resto="elgaucho" role="tab" aria-selected="true" class="resto-tab active-resto rounded-lg px-1.5 py-1.5 text-center cursor-pointer flex items-center justify-center gap-1">
+          <span class="text-[11px] font-bold truncate">1.엘가우초</span>
+          <span data-resto-badge="elgaucho" class="hidden text-[9px] font-extrabold px-1 rounded-full bg-black/25 shrink-0">0</span>
         </button>
-
-        <button
-          type="button"
-          id="tabBeefeater"
-          role="tab"
-          aria-selected="false"
-          class="resto-tab rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5"
-        >
-          <span class="text-xs font-bold truncate">2. 비프이터</span>
-          <span id="badgeCartBeefeater" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-black/25 shrink-0">0</span>
+        <button type="button" data-resto="beefeater" role="tab" aria-selected="false" class="resto-tab rounded-lg px-1.5 py-1.5 text-center cursor-pointer flex items-center justify-center gap-1">
+          <span class="text-[11px] font-bold truncate">2.비프이터</span>
+          <span data-resto-badge="beefeater" class="hidden text-[9px] font-extrabold px-1 rounded-full bg-black/25 shrink-0">0</span>
+        </button>
+        <button type="button" data-resto="master" role="tab" aria-selected="false" class="resto-tab rounded-lg px-1.5 py-1.5 text-center cursor-pointer flex items-center justify-center gap-1">
+          <span class="text-[11px] font-bold truncate">3.마스터</span>
+          <span data-resto-badge="master" class="hidden text-[9px] font-extrabold px-1 rounded-full bg-black/25 shrink-0">0</span>
+        </button>
+        <button type="button" data-resto="paboon" role="tab" aria-selected="false" class="resto-tab rounded-lg px-1.5 py-1.5 text-center cursor-pointer flex items-center justify-center gap-1">
+          <span class="text-[11px] font-bold truncate">4.반파분2</span>
+          <span data-resto-badge="paboon" class="hidden text-[9px] font-extrabold px-1 rounded-full bg-black/25 shrink-0">0</span>
+        </button>
+        <button type="button" data-resto="pupen" role="tab" aria-selected="false" class="resto-tab rounded-lg px-1.5 py-1.5 text-center cursor-pointer flex items-center justify-center gap-1">
+          <span class="text-[11px] font-bold truncate">5.뿌뻰</span>
+          <span data-resto-badge="pupen" class="hidden text-[9px] font-extrabold px-1 rounded-full bg-black/25 shrink-0">0</span>
+        </button>
+        <button type="button" data-resto="king" role="tab" aria-selected="false" class="resto-tab rounded-lg px-1.5 py-1.5 text-center cursor-pointer flex items-center justify-center gap-1">
+          <span class="text-[11px] font-bold truncate">6.킹씨푸드</span>
+          <span data-resto-badge="king" class="hidden text-[9px] font-extrabold px-1 rounded-full bg-black/25 shrink-0">0</span>
         </button>
       </div>
 
-      <!-- 2줄: 가로 스크롤 카테고리 필터 -->
+      <!-- 가로 스크롤 카테고리 필터 -->
       <nav id="categoryBar" class="mt-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="카테고리 필터">
         <!-- JS 동적 업데이트 -->
       </nav>
@@ -296,7 +356,7 @@
     <!-- 플로팅 알림 토스트 (화면 밀림 방지) -->
     <div
       id="toastBanner"
-      class="hidden fixed top-[84px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[496px] z-40 px-3 py-2 rounded-xl text-xs font-semibold accent-light-text border shadow-xl text-center"
+      class="hidden fixed top-[112px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[496px] z-40 px-3 py-2 rounded-xl text-xs font-semibold accent-light-text border shadow-xl text-center"
       style="background: color-mix(in srgb, var(--bg-card) 96%, transparent); border-color: var(--accent);"
     ></div>
 
@@ -390,7 +450,7 @@
 
     <!-- 하단 안내 푸터 -->
     <footer class="px-3 pt-4 pb-2 text-[10px] text-center sub-text opacity-80">
-      엘가우초 세금·봉사료 17.7% 가산 · 비프이터 VAT 포함 · 사진 돋보기(🔍)로 상세 보기
+      엘가우초 세금·봉사료 17.7% 가산 · 그 외 식당 표기가 기준(생물 싯가 변동 가능) · 🔍 상세/구글·네이버 사진
     </footer>
 
     <!-- 초슬림 하단 고정 실시간 계산 바 (약 64px) -->
@@ -529,12 +589,18 @@
     /**
      * 다단계 이미지 폴백: 외부 이미지 실패 시 깨진 아이콘 대신 테마에 맞는 깔끔한 SVG 표시
      */
-    function createSvgPlaceholder(koTitle, enTitle, isBeefeater) {
+    function createSvgPlaceholder(koTitle, enTitle, restoKey) {
       const safeKo = String(koTitle || 'MENU').replace(/[<>&"]/g, '');
       const safeEn = String(enTitle || 'PATTAYA').replace(/[<>&"]/g, '');
-      const bg1 = isBeefeater ? '#1a382b' : '#3a121a';
-      const bg2 = isBeefeater ? '#0a1410' : '#12090b';
-      const stroke = isBeefeater ? '#c9a654' : '#d4af37';
+      const PALETTES = {
+        elgaucho: ['#3a121a', '#12090b', '#d4af37', 'EL GAUCHO PATTAYA'],
+        beefeater: ['#1a382b', '#0a1410', '#c9a654', 'BEEFEATER PATTAYA'],
+        master: ['#152b47', '#08101c', '#f0b35a', 'MASTER SEAFOOD'],
+        paboon: ['#2a3018', '#11130a', '#e0b254', 'KRUA BAN PA BOON 2'],
+        pupen: ['#3d1c13', '#160c0a', '#f29b68', 'PUPEN SEAFOOD'],
+        king: ['#1b2547', '#0a0d1a', '#e8c252', 'KING SEAFOOD']
+      };
+      const [bg1, bg2, stroke, brand] = PALETTES[restoKey] || PALETTES.elgaucho;
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
           <defs>
@@ -547,7 +613,7 @@
           <circle cx="200" cy="182" r="106" fill="${bg2}" stroke="${stroke}" stroke-width="3"/>
           <text x="200" y="174" text-anchor="middle" fill="#f3e5ab" font-family="sans-serif" font-size="20" font-weight="bold">${safeKo.slice(0, 14)}</text>
           <text x="200" y="206" text-anchor="middle" fill="${stroke}" font-family="sans-serif" font-size="13">${safeEn.slice(0, 22)}</text>
-          <text x="200" y="344" text-anchor="middle" fill="#d8c7c2" font-family="sans-serif" font-size="12">${isBeefeater ? 'BEEFEATER PATTAYA' : 'EL GAUCHO PATTAYA'}</text>
+          <text x="200" y="344" text-anchor="middle" fill="#d8c7c2" font-family="sans-serif" font-size="12">${brand}</text>
         </svg>
       `.trim();
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -563,7 +629,7 @@
       }
       if (step !== 'done') {
         imgEl.setAttribute('data-fb', 'done');
-        imgEl.src = createSvgPlaceholder(koName, enName, restoKey === 'beefeater');
+        imgEl.src = createSvgPlaceholder(koName, enName, restoKey);
       }
     };
 
@@ -1679,12 +1745,1558 @@
       ]
     };
 
-    const RESTAURANT_MAP = {
-      elgaucho: EL_GAUCHO_DATA,
-      beefeater: BEEFEATER_DATA
+    /**
+     * =========================================================================
+     * RESTAURANT 3: MASTER SEAFOOD PATTAYA
+     * - 구글 지도(228 Walking St) 메뉴판 + Hungry Hub 공식 메뉴(189종)·공유세트 기준
+     * =========================================================================
+     */
+    const MASTER_DATA = {
+      key: 'master',
+      nameKo: '마스터 씨푸드 파타야',
+      nameEn: 'MASTER SEAFOOD PATTAYA',
+      searchEn: 'Master Seafood Pattaya',
+      searchKo: '파타야 마스터 씨푸드',
+      location: '228 Walking St, Pattaya (10:00–02:00 · +66 61-490-0909)',
+      bannerNote: '워킹스트리트 해산물·스테이크 · 표기가(NET/세금 별도 표기 없음) · 콜키지 200 THB · 생물 무게별 시가 확인',
+      hasServiceAndVat: false,
+      quickLinks: [
+        { label: '구글 지도 · 후기 ↗', url: 'https://maps.app.goo.gl/d8pWcCPw4ruAo64o8?g_st=akt' },
+        { label: 'Hungry Hub 공식 메뉴/세트 ↗', url: 'https://web.hungryhub.com/en/restaurants/master-seafood-pattaya-chonburi/web' },
+        { label: '구글 실제 음식사진 ↗', url: 'https://www.google.com/search?tbm=isch&q=Master+Seafood+Pattaya+food' },
+        { label: '네이버 블로그 후기 ↗', url: 'https://search.naver.com/search.naver?where=blog&query=%ED%8C%8C%ED%83%80%EC%95%BC+%EB%A7%88%EC%8A%A4%ED%84%B0+%EC%94%A8%ED%91%B8%EB%93%9C' }
+      ],
+      categories: [
+        '전체',
+        '담은 메뉴',
+        '랍스터 · 해산물',
+        '스테이크 · 그릴',
+        '태국요리 · 볶음밥',
+        '공유 세트 (NET)'
+      ],
+      presets: [
+        {
+          id: 'ms_value',
+          badge: '실속 추천',
+          title: '4인 파티세트 × 3 (12인)',
+          summary: 'Hungry Hub 4인 파티세트 3팩 (총 24가지 요리+음료 12)',
+          items: {
+            ms_set_4pax: 3
+          }
+        },
+        {
+          id: 'ms_balance',
+          badge: '가장 인기',
+          title: '대표 해산물 · 스테이크',
+          summary: '탈레두앗 2 + 왕새우 3 + 농어 2 + 립아이 2 + 뿌팟퐁커리 2 + 볶음밥 3',
+          items: {
+            ms_talay_duead: 2,
+            ms_river_prawn: 3,
+            ms_seabass: 2,
+            ms_ribeye: 2,
+            ms_curry_crab: 2,
+            ms_tomyum: 2,
+            ms_pineapple_rice: 2,
+            ms_crab_rice: 2,
+            ms_scallop_therm: 2
+          }
+        },
+        {
+          id: 'ms_premium',
+          badge: '프리미엄',
+          title: '킹 랍스터 · 안심 풀코스',
+          summary: '킹랍스터 2 + 록랍스터 2 + 필레미뇽 3 + 왕새우 3 + 농어 2 + 사시미 2',
+          items: {
+            ms_king_lobster: 2,
+            ms_rock_lobster: 2,
+            ms_filet_mignon: 3,
+            ms_river_prawn: 3,
+            ms_seabass: 2,
+            ms_salmon_sashimi: 2,
+            ms_curry_crab: 2,
+            ms_tomyum: 2,
+            ms_pineapple_rice: 3
+          }
+        }
+      ],
+      items: [
+        // 1. 랍스터 · 해산물
+        {
+          id: 'ms_king_lobster',
+          category: '랍스터 · 해산물',
+          koName: '킹 랍스터 테르미도르 / 갈릭버터',
+          enName: 'King Lobster Thermidor / Grilled Garlic Butter',
+          desc: '구글 지도 매장 킹 랍스터 시그니처 메뉴판 기준 (치즈구이·갈릭버터·사시미·화이트와인·블랙페퍼 택1)',
+          priceText: '2,700 THB',
+          price: 2700,
+          unit: '마리',
+          img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_rock_lobster',
+          category: '랍스터 · 해산물',
+          koName: '록 랍스터 테르미도르 (500g)',
+          enName: 'Rock Lobster Thermidor (Half kg)',
+          desc: '진한 치즈 소스를 얹어 오븐에 구운 반 마리 록 랍스터 (Hungry Hub 그룹 A)',
+          priceText: '950 THB',
+          price: 950,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_talay_duead',
+          category: '랍스터 · 해산물',
+          koName: '마스터 씨푸드 스페셜 (탈레 두앗)',
+          enName: 'Master Seafood Special (Talay Duead)',
+          desc: '마스터 씨푸드 대표 매콤 해산물 모둠 요리 (Hungry Hub 그룹 A 시그니처)',
+          priceText: '899 THB',
+          price: 899,
+          unit: '개',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/restaurants/7125/photos/208842/RackMultipart20260213-142-1xyqkxh.jpg',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_river_prawn',
+          category: '랍스터 · 해산물',
+          koName: '민물 왕새우 구이 / 당면 / 갈릭버터',
+          enName: 'Grilled / Baked Glass Noodle River Prawns',
+          desc: '구이·찜·화이트와인·블랙페퍼·당면구이·갈릭페퍼 중 선택 (현장 생물 100g당 시가 별도 확인)',
+          priceText: '800 THB',
+          price: 800,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_crayfish',
+          category: '랍스터 · 해산물',
+          koName: '갯가재 마늘 튀김 (부채새우)',
+          enName: 'Garlic Fried Crayfish (กั้งกระดานกระเทียม)',
+          desc: '구글 지도 매장 메뉴판 기준 · 마늘 향 가득 바삭하게 튀긴 갯가재',
+          priceText: '490 THB',
+          price: 490,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_seabass',
+          category: '랍스터 · 해산물',
+          koName: '통 농어 요리 (피쉬소스튀김 / 라임찜)',
+          enName: 'Whole Sea Bass (Fried Fish Sauce / Steamed Lime)',
+          desc: '피쉬소스 튀김·라임 마늘찜·망고샐러드·소금구이 등 12가지 조리법 중 선택',
+          priceText: '550 THB',
+          price: 550,
+          unit: '마리',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_squid_lime',
+          category: '랍스터 · 해산물',
+          koName: '통 오징어 라임찜 / 숯불구이',
+          enName: 'Squid with Spicy & Lemon Sauce / Grilled Squid',
+          desc: '새콤매콤 라임 마늘찜 또는 불향 가득 숯불 오징어 구이',
+          priceText: '480 THB',
+          price: 480,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_scallop_therm',
+          category: '랍스터 · 해산물',
+          koName: '가리비 테르미도르 / 갈릭버터 굴구이',
+          enName: 'Scallop Thermidor / Grilled Oyster Garlic Butter',
+          desc: '치즈 오븐 가리비 구이 또는 마늘버터 생굴 구이 (가리비 갈릭버터 420 THB)',
+          priceText: '450 THB',
+          price: 450,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_nz_mussel',
+          category: '랍스터 · 해산물',
+          koName: '뉴질랜드 홍합 치즈 / 갈릭버터 구이',
+          enName: 'Baked New Zealand Mussel with Cheese / Garlic Butter',
+          desc: '큼직한 뉴질랜드 그린홍합에 치즈 또는 마늘버터를 얹어 구운 안주',
+          priceText: '350 THB',
+          price: 350,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_salmon_sashimi',
+          category: '랍스터 · 해산물',
+          koName: '연어 사시미 / 연어·참치 사시미',
+          enName: 'Salmon Sashimi / Salmon & Tuna Sashimi',
+          desc: '신선한 생연어 회 (연어 스테이크 동일 490 THB)',
+          priceText: '490 THB',
+          price: 490,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 2. 스테이크 · 그릴
+        {
+          id: 'ms_filet_mignon',
+          category: '스테이크 · 그릴',
+          koName: '필레미뇽 안심 스테이크',
+          enName: 'Filet Mignon Steak',
+          desc: '부드러운 안심 스테이크 (Hungry Hub 그룹 A)',
+          priceText: '950 THB',
+          price: 950,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_steak_lobster',
+          category: '스테이크 · 그릴',
+          koName: '안심 스테이크 & 록랍스터/왕새우',
+          enName: 'Fillet Steak and Prawn / Rock Lobster',
+          desc: '소고기 안심 스테이크와 랍스터 또는 왕새우를 한 접시에 즐기는 콤보',
+          priceText: '899 THB',
+          price: 899,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/299347/pexels-photo-299347.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_ribeye',
+          category: '스테이크 · 그릴',
+          koName: '립아이 스테이크',
+          enName: 'Ribeye Steak',
+          desc: '마블링과 육즙이 풍부한 꽃등심 스테이크 (양갈비 890 / 티본 799 / 채끝 699 THB)',
+          priceText: '899 THB',
+          price: 899,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_salmon_prawn',
+          category: '스테이크 · 그릴',
+          koName: '연어 스테이크 & 타이거 새우 버터갈릭',
+          enName: 'Salmon Steak & Tiger Prawn Butter Garlic',
+          desc: '노릇하게 구운 연어와 마늘버터 타이거 새우 콤보',
+          priceText: '699 THB',
+          price: 699,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 3. 태국요리 · 볶음밥
+        {
+          id: 'ms_curry_crab',
+          category: '태국요리 · 볶음밥',
+          koName: '뿌팟퐁커리 / 새우 커리 볶음',
+          enName: 'Stir-Fried Crab / Shrimps with Curry Powder',
+          desc: '부드러운 옐로우 커리 계란 소스에 볶은 게/새우 요리',
+          priceText: '380 THB',
+          price: 380,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_tomyum',
+          category: '태국요리 · 볶음밥',
+          koName: '똠얌 씨푸드 (중)',
+          enName: 'Tom Yum Seafood (M)',
+          desc: '얼큰하고 새콤한 태국 대표 해산물 똠얌 수프',
+          priceText: '380 THB',
+          price: 380,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_orsuan',
+          category: '태국요리 · 볶음밥',
+          koName: '철판 굴전 (어쑤언)',
+          enName: 'Stir-Fried Oyster Omelette (Or Suan)',
+          desc: '바삭하고 쫀득한 태국식 철판 굴 오믈렛',
+          priceText: '350 THB',
+          price: 350,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_pineapple_rice',
+          category: '태국요리 · 볶음밥',
+          koName: '파인애플 해산물 볶음밥',
+          enName: 'Pineapple Fried Rice',
+          desc: '파인애플 통에 담아내는 달콤 고소한 태국식 해산물 볶음밥',
+          priceText: '420 THB',
+          price: 420,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_crab_rice',
+          category: '태국요리 · 볶음밥',
+          koName: '게살 / 새우 볶음밥 (중)',
+          enName: 'Crab / Shrimp Fried Rice (M)',
+          desc: '고슬고슬하게 볶은 게살 또는 새우 볶음밥 (새우 팟타이도 동일 280 THB)',
+          priceText: '280 THB',
+          price: 280,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_shrimp_cake',
+          category: '태국요리 · 볶음밥',
+          koName: '새우 케이크 튀김 (텃만꿍)',
+          enName: 'Deep-Fried Shrimp Cakes',
+          desc: '탱글한 새우살을 바삭하게 튀겨 매실소스와 곁들이는 인기 스타터',
+          priceText: '280 THB',
+          price: 280,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_somtum',
+          category: '태국요리 · 볶음밥',
+          koName: '솜땀 타이 (파파야 샐러드)',
+          enName: 'Som Tum Thai',
+          desc: '상큼 매콤한 그린 파파야 샐러드 (게장 솜땀 350 THB)',
+          priceText: '220 THB',
+          price: 220,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 4. 공유 세트 (Hungry Hub NET · 공식 실사)
+        {
+          id: 'ms_set_2pax',
+          category: '공유 세트 (NET)',
+          koName: '2인 공유 세트 (요리 4종+음료 2)',
+          enName: 'Hungry Hub Sharing Set for 2 (NET)',
+          desc: '그룹 A 1종 + B 1종 + C 1종 + D 1종 + 물 2병 (세금 포함 NET)',
+          priceText: '1,650 THB',
+          price: 1650,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/19266/550431973_766889502782808_3817032793478489074_n.jpg',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_set_3pax',
+          category: '공유 세트 (NET)',
+          koName: '3인 공유 세트 (요리 6종+음료 3)',
+          enName: 'Hungry Hub Sharing Set for 3 (NET)',
+          desc: '그룹 A 2종 + B 1종 + C 2종 + D 1종 + 음료 3잔 (세금 포함 NET)',
+          priceText: '2,590 THB',
+          price: 2590,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/19267/566835757_17998914011823754_5533387601943995154_n.jpg',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'ms_set_4pax',
+          category: '공유 세트 (NET)',
+          koName: '4인 파티 세트 (요리 8종+음료 4)',
+          enName: 'Hungry Hub 4-People Party Pack (NET)',
+          desc: '그룹 A 2종 + B 2종 + C 2종 + D 2종 + 음료 4잔 (12인 = 3세트 추천 · NET)',
+          priceText: '3,250 THB',
+          price: 3250,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/19268/548260280_762005663271192_3332605552694233493_n.jpg',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        }
+      ]
     };
 
-    // 상태 관리: 식당별 완전 분리된 장바구니 및 추천 프리셋 상태
+    /**
+     * =========================================================================
+     * RESTAURANT 4: KRUA BAN PA BOON 2 (ครัวบ้านป้าบุญ 2)
+     * - 공식 16페이지 디지털 메뉴판(heyzine bcf77f6318) + Hungry Hub 공식 기준
+     * =========================================================================
+     */
+    const PABOON_DATA = {
+      key: 'paboon',
+      nameKo: '크루아 반 파분 2',
+      nameEn: 'Krua Ban Pa Boon 2 (ครัวบ้านป้าบุญ 2)',
+      searchEn: 'Krua Ban Pa Boon 2 Pattaya',
+      searchKo: '파타야 반파분2 파분카페2',
+      location: '83/1 Nong Pla Lai, Pattaya (11:00–24:00 · 094-432-1313)',
+      bannerNote: '공식 16p 메뉴판 기준 · 표기가(별도 세금 표기 없음) · 12인 프라이빗 노래방 룸 250 THB/시간',
+      hasServiceAndVat: false,
+      quickLinks: [
+        { label: '공식 16p 디지털 메뉴판 ↗', url: 'https://heyzine.com/flip-book/bcf77f6318.html' },
+        { label: '구글 지도 · 후기 ↗', url: 'https://maps.app.goo.gl/Q57nR5Jq52uQm9Qt8?g_st=akt' },
+        { label: 'Hungry Hub 세트 ↗', url: 'https://web.hungryhub.com/en/restaurants/krua-ban-pa-boon-2-chonburi-pattaya/web' },
+        { label: '네이버 블로그 후기 ↗', url: 'https://search.naver.com/search.naver?where=blog&query=%ED%8C%8C%ED%83%80%EC%95%BC+%ED%8C%8C%EB%B6%84%EC%B9%B4%ED%8E%98+2' }
+      ],
+      categories: [
+        '전체',
+        '담은 메뉴',
+        '해산물 · 생선',
+        '핫팟 · 태국 메인',
+        '볶음밥 · 채소 · 안주',
+        '세트 · 음료'
+      ],
+      presets: [
+        {
+          id: 'pb_value',
+          badge: '실속 추천',
+          title: '가성비 태국 가정식',
+          summary: '상시 4인세트 3팩 (총 21가지 요리+밥+음료 12잔)',
+          items: {
+            pb_set_4pax: 3
+          }
+        },
+        {
+          id: 'pb_balance',
+          badge: '가장 인기',
+          title: '파분 인기 시그니처',
+          summary: '농어튀김 2 + 게살커리 2 + 왕새우500g 2 + 소고기핫팟 2 + 똠얌포택 2 + 볶음밥',
+          items: {
+            pb_seabass_fishsauce: 2,
+            pb_crab_curry: 2,
+            pb_river_prawn_500: 2,
+            pb_beef_hotpot: 2,
+            pb_potaek: 2,
+            pb_egg_hotpot: 2,
+            pb_shrimp_cake: 2,
+            pb_morning_glory: 2,
+            pb_pineapple_rice: 3,
+            pb_coconut: 6
+          }
+        },
+        {
+          id: 'pb_premium',
+          badge: '프리미엄',
+          title: '왕새우 · 게살 · 족발 풀코스',
+          summary: '왕새우1kg 2 + 버터치즈새우 2 + 독일족발 2 + 농어 2 + 게살커리 2 + 똠얌왕새우 2',
+          items: {
+            pb_river_prawn_1kg: 2,
+            pb_prawn_butter_cheese: 2,
+            pb_pork_knuckle: 2,
+            pb_seabass_herb: 2,
+            pb_crab_curry: 2,
+            pb_hoijo: 2,
+            pb_tomyum_prawn: 2,
+            pb_hormok: 2,
+            pb_pineapple_rice: 3,
+            pb_coconut: 6,
+            pb_smoothie: 6
+          }
+        }
+      ],
+      items: [
+        // 1. 해산물 · 생선 (공식 16p 메뉴판 정확 가격)
+        {
+          id: 'pb_prawn_butter_cheese',
+          category: '해산물 · 생선',
+          koName: '민물 왕새우 버터치즈구이',
+          enName: 'Baked River Prawn with Butter & Cheese',
+          desc: '파분 2 대표 인기 메뉴 · 통통한 민물 왕새우에 고소한 버터·치즈 구이',
+          priceText: '590 THB',
+          price: 590,
+          unit: '접시',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/22463/DSC00499.jpg',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_river_prawn_500',
+          category: '해산물 · 생선',
+          koName: '민물 왕새우 숯불구이 (500g)',
+          enName: 'Grilled River Prawns (500g)',
+          desc: '숯불에 노릇하게 구운 민물 왕새우 반 킬로 (1kg 990 THB)',
+          priceText: '550 THB',
+          price: 550,
+          unit: '500g',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_river_prawn_1kg',
+          category: '해산물 · 생선',
+          koName: '민물 왕새우 숯불구이 (1kg)',
+          enName: 'Grilled River Prawns (1kg)',
+          desc: '단체 테이블 쉐어용 민물 왕새우 1kg 풀사이즈',
+          priceText: '990 THB',
+          price: 990,
+          unit: '1kg',
+          img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_seabass_fishsauce',
+          category: '해산물 · 생선',
+          koName: '통 농어 피쉬소스 튀김',
+          enName: 'Deep Fried Sea Bass with Fish Sauce',
+          desc: '겉바속촉으로 튀긴 통 농어에 달콤 짭조름한 피쉬소스와 망고 샐러드',
+          priceText: '390 THB',
+          price: 390,
+          unit: '마리',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_seabass_herb',
+          category: '해산물 · 생선',
+          koName: '통 농어 허브 샐러드 / 라임찜',
+          enName: 'Crispy Seabass with Herbs / Steamed Lime',
+          desc: '바삭한 농어 허브 샐러드(루이수언) 또는 상큼한 라임 마늘찜 택1',
+          priceText: '420 THB',
+          price: 420,
+          unit: '마리',
+          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_crab_curry',
+          category: '해산물 · 생선',
+          koName: '순살 게살 뿌팟퐁커리',
+          enName: 'Stir Fried Crab Meat with Curry Powder',
+          desc: '껍질 없이 먹기 편한 순살 게살 옐로우 커리 볶음 (블루크랩·소프트쉘크랩 300 THB)',
+          priceText: '375 THB',
+          price: 375,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_softshell',
+          category: '해산물 · 생선',
+          koName: '소프트쉘 크랩 커리 / 소금후추',
+          enName: 'Soft Shell Crabs (Curry / Salt & Chili)',
+          desc: '통째로 바삭하게 씹어 먹는 소프트쉘 크랩 (커리·칠리솔트·블랙페퍼 택1)',
+          priceText: '300 THB',
+          price: 300,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_prawn_glass',
+          category: '해산물 · 생선',
+          koName: '왕새우 당면 뚝배기 (꿍옵운센)',
+          enName: 'Baked River Prawns with Glass Noodles',
+          desc: '생강·후추 향이 배어든 쫄깃한 당면과 왕새우 뚝배기',
+          priceText: '350 THB',
+          price: 350,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_hoijo',
+          category: '해산물 · 생선',
+          koName: '게살 어묵롤 튀김 (호이쪼)',
+          enName: 'Deep Fried Crab Meat Rolls (Hoi Jo)',
+          desc: '게살이 꽉 찬 두부피 튀김롤 · 파분 대표 인기 메뉴',
+          priceText: '350 THB',
+          price: 350,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_squid_egg',
+          category: '해산물 · 생선',
+          koName: '오징어 솔티드에그 볶음',
+          enName: 'Stir-Fried Squid with Salted Egg',
+          desc: '고소한 소금절임 계란 노른자에 볶아낸 쫄깃한 오징어 (타마린드 새우튀김 동일 235 THB)',
+          priceText: '235 THB',
+          price: 235,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_raw_shrimp',
+          category: '해산물 · 생선',
+          koName: '생새우회 (꿍채남쁠라)',
+          enName: 'Fresh Shrimp in Fish Sauce',
+          desc: '마늘·고추·피쉬소스를 곁들인 태국식 탱글 생새우회',
+          priceText: '215 THB',
+          price: 215,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 2. 핫팟 · 태국 메인
+        {
+          id: 'pb_pork_knuckle',
+          category: '핫팟 · 태국 메인',
+          koName: '독일식 바삭 족발 (카무 예라만)',
+          enName: 'Fried German Pork Knuckle',
+          desc: '겉은 바삭하고 속은 촉촉한 대형 독일식 튀김 족발',
+          priceText: '520 THB',
+          price: 520,
+          unit: '개',
+          img: 'https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_beef_hotpot',
+          category: '핫팟 · 태국 메인',
+          koName: '소고기 수육 핫팟 (느아뚠 머파이)',
+          enName: 'Hotpot Stewed Beef Shank',
+          desc: '파분 시그니처 · 진한 한방 육수에 푹 고아낸 소고기 전골 (돼지고기 270 THB)',
+          priceText: '300 THB',
+          price: 300,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_tomyum_prawn',
+          category: '핫팟 · 태국 메인',
+          koName: '민물 왕새우 똠얌꿍',
+          enName: 'Tom Yum Goong River Prawn Soup',
+          desc: '큼직한 민물 왕새우가 듬뿍 들어간 진한 똠얌꿍 전골',
+          priceText: '375 THB',
+          price: 375,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_potaek',
+          category: '핫팟 · 태국 메인',
+          koName: '해산물 맑은 똠얌 (포택)',
+          enName: 'Thai Seafood Spicy Soup (Po Taek)',
+          desc: '얼큰하고 개운한 맑은 국물의 해산물 똠얌 전골 (농어/해산물 크림 똠얌 동일 270 THB)',
+          priceText: '270 THB',
+          price: 270,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_hormok',
+          category: '핫팟 · 태국 메인',
+          koName: '코코넛 해산물 커리찜 (호목)',
+          enName: 'Steamed Seafood Curry in Young Coconut',
+          desc: '어린 코코넛 통 안에 부드러운 해산물 커리 수플레를 쪄낸 대표 메뉴',
+          priceText: '270 THB',
+          price: 270,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_egg_hotpot',
+          category: '핫팟 · 태국 메인',
+          koName: '해산물 폭탄 계란찜 핫팟',
+          enName: 'Steamed Egg with Seafood in Hot Pot',
+          desc: '남녀노소 좋아하는 포슬포슬한 해산물 뚝배기 계란찜',
+          priceText: '250 THB',
+          price: 250,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_shrimp_cake',
+          category: '핫팟 · 태국 메인',
+          koName: '새우 케이크 튀김 (텃만꿍)',
+          enName: 'Deep Fried Shrimp Cake',
+          desc: '바삭하고 통통한 태국식 새우 고로케',
+          priceText: '220 THB',
+          price: 220,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_wings',
+          category: '핫팟 · 태국 메인',
+          koName: '피쉬소스 닭날개 튀김',
+          enName: 'Deep Fried Chicken Wings with Fish Sauce',
+          desc: '맥주 안주 1순위 짭조름 바삭한 태국식 치킨 윙 (항정살 구이 170 / 돼지사테 190 THB)',
+          priceText: '160 THB',
+          price: 160,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 3. 볶음밥 · 채소 · 안주
+        {
+          id: 'pb_pineapple_rice',
+          category: '볶음밥 · 채소 · 안주',
+          koName: '파인애플 볶음밥',
+          enName: 'Pineapple Baked Fried Rice',
+          desc: '파인애플과 해산물·캐슈넛이 어우러진 볶음밥 (똠얌 볶음밥 220 THB)',
+          priceText: '250 THB',
+          price: 250,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_crab_omelet',
+          category: '볶음밥 · 채소 · 안주',
+          koName: '게살 태국식 오믈렛 (카이찌여우 뿌)',
+          enName: 'Crab Meat Thai Omelet',
+          desc: '게살을 듬뿍 넣어 바삭하게 부쳐낸 태국식 계란부침 (게살볶음밥 소 160~대 450 THB)',
+          priceText: '200 THB',
+          price: 200,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_morning_glory',
+          category: '볶음밥 · 채소 · 안주',
+          koName: '모닝글로리 (공심채 볶음)',
+          enName: 'Stir-Fried Morning Glory',
+          desc: '센 불에 아삭하게 볶아낸 공심채 (양배추 피쉬소스 볶음 160 / 솜땀 타이 110 THB)',
+          priceText: '130 THB',
+          price: 130,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 4. 세트 · 음료
+        {
+          id: 'pb_set_4pax',
+          category: '세트 · 음료',
+          koName: '상시 4인 공유 세트 (7종+밥+음료 4)',
+          enName: 'Everyday Sharing Set for 4 (Hungry Hub NET)',
+          desc: '인기 요리 7가지 + 밥 + 1인 1음료 포함 (12인 = 3세트 추천 · 평일 3인세트 1,390 THB)',
+          priceText: '1,990 THB',
+          price: 1990,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/22461/DSC00582.jpg',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_set_2pax',
+          category: '세트 · 음료',
+          koName: '평일 2인 공유 세트 (요리 4종)',
+          enName: 'Mon–Fri Sharing Set for 2 (Hungry Hub NET)',
+          desc: '월~금 전용 알찬 2인 4종 세트 (주말·상시 2인 세트 1,290 THB)',
+          priceText: '950 THB',
+          price: 950,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/22455/DSC03744.jpg',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_coconut',
+          category: '세트 · 음료',
+          koName: '생 코코넛 주스',
+          enName: 'Fresh Young Coconut',
+          desc: '시원하고 달콤한 태국 통 코코넛 (탄산·물 27 / 라임소다 80 THB)',
+          priceText: '95 THB',
+          price: 95,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pb_smoothie',
+          category: '세트 · 음료',
+          koName: '생과일 스무디 (수박/레몬/파인애플)',
+          enName: 'Fresh Fruit Smoothies (Watermelon/Lemon/Pineapple)',
+          desc: '땡모반(수박)·레몬·코코넛·파인애플 생과일 스무디',
+          priceText: '90 THB',
+          price: 90,
+          unit: '잔',
+          img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800'
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * RESTAURANT 5: 뿌뻰 게요리전문 해산물 식당 (PUPEN SEAFOOD PATTAYA)
+     * - 구글 지도 공식 메뉴 탭(62 Jomtien Beach Rd) 정확 가격 기준
+     * =========================================================================
+     */
+    const PUPEN_DATA = {
+      key: 'pupen',
+      nameKo: '뿌뻰 게요리전문 해산물',
+      nameEn: 'Pupen Seafood Pattaya (ปูเป็น ซีฟู้ด)',
+      searchEn: 'Pupen Seafood Pattaya',
+      searchKo: '파타야 뿌뻰',
+      location: '62 Jomtien Beach Rd, Na Chom Thian (10:00–22:00 · 094-424-6966)',
+      bannerNote: '좀티엔 오션뷰 게요리 명소 · 구글 지도 메뉴판 정가 기준 (생물 대게·알배기게는 100g당 시가)',
+      hasServiceAndVat: false,
+      quickLinks: [
+        { label: '구글 지도 · 메뉴판 ↗', url: 'https://maps.app.goo.gl/tsNGEBdgRKdcKxzL6?g_st=akt' },
+        { label: '공식 페이스북 ↗', url: 'https://www.facebook.com/pupen24' },
+        { label: '구글 실제 음식사진 ↗', url: 'https://www.google.com/search?tbm=isch&q=Pupen+Seafood+Pattaya+crab+food' },
+        { label: '네이버 블로그 후기 ↗', url: 'https://search.naver.com/search.naver?where=blog&query=%ED%8C%8C%ED%83%80%EC%95%BC+%EB%BF%8C%EB%BB%88' }
+      ],
+      categories: [
+        '전체',
+        '담은 메뉴',
+        '게 요리 (시그니처)',
+        '랍스터 · 생선 · 구이',
+        '조개 · 굴 · 가리비',
+        '수프 · 볶음밥 · 채소'
+      ],
+      presets: [
+        {
+          id: 'pp_value',
+          badge: '실속 추천',
+          title: '실속 게살 · 해산물 모임',
+          summary: '순살게살커리 3 + 블루크랩구이 2 + 농어구이 2 + 가리비 2 + 똠얌 2 + 게살볶음밥 4',
+          items: {
+            pp_crabmeat_curry: 3,
+            pp_bluecrab_roast: 2,
+            pp_seabass: 2,
+            pp_scallop_butter: 2,
+            pp_squid_grill: 2,
+            pp_clam_chili: 2,
+            pp_tomyum_coconut: 2,
+            pp_crab_rice: 4,
+            pp_kale: 2
+          }
+        },
+        {
+          id: 'pp_balance',
+          badge: '가장 인기',
+          title: '뿌뻰 대표 게 집게다리 코스',
+          summary: '집게다리커리 2 + 집게다리찜 2 + 갯가재마늘 2 + 농어 2 + 굴전 2 + 똠얌 2 + 볶음밥 4',
+          items: {
+            pp_paddle_curry: 2,
+            pp_paddle_steam: 2,
+            pp_flathead_garlic: 2,
+            pp_seabass: 2,
+            pp_oyster_hotplate: 2,
+            pp_scallop_butter: 2,
+            pp_babylon: 2,
+            pp_tomyum_coconut: 2,
+            pp_pineapple_rice: 2,
+            pp_crab_rice: 3
+          }
+        },
+        {
+          id: 'pp_premium',
+          badge: '프리미엄',
+          title: '모둠구이 · 랍스터 · 집게다리',
+          summary: '해산물구이플래터 2 + 7컬러랍스터 2 + 집게다리 4 + 갯가재치즈 2 + 다금바리 2 + 굴 3',
+          items: {
+            pp_grilled_platter: 2,
+            pp_7color_lobster: 2,
+            pp_paddle_curry: 2,
+            pp_paddle_glass: 2,
+            pp_flathead_cheese: 2,
+            pp_grouper: 2,
+            pp_oyster_big: 3,
+            pp_scallop_garlic: 2,
+            pp_tomyum_coconut: 2,
+            pp_pineapple_rice: 3
+          }
+        }
+      ],
+      items: [
+        // 1. 게 요리 (구글 지도 공식 메뉴판 정확 가격)
+        {
+          id: 'pp_paddle_curry',
+          category: '게 요리 (시그니처)',
+          koName: '게 집게다리 뿌팟퐁커리',
+          enName: 'Stir Fried Crab Paddle-Leg in Curry Powder',
+          desc: '뿌뻰 1등 대표 메뉴 · 껍질 깐 통통한 게 집게다리 옐로우 커리 볶음',
+          priceText: '690 THB',
+          price: 690,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_paddle_steam',
+          category: '게 요리 (시그니처)',
+          koName: '게 집게다리 찜 (깐치앙뿌 능)',
+          enName: 'Steamed Crab Paddle-Leg (กรรเชียงปูนึ่ง)',
+          desc: '살만 통통하게 발라내어 담백하게 쪄낸 최상급 게 집게다리 + 씨푸드 소스',
+          priceText: '690 THB',
+          price: 690,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_paddle_glass',
+          category: '게 요리 (시그니처)',
+          koName: '게 집게다리 당면 핫팟',
+          enName: 'Crab Paddle-Leg with Glass Noodle in Hot Pot',
+          desc: '향긋한 당면 뚝배기 위에 통통한 게 집게다리를 듬뿍 올린 인기 요리 (칠리·허브볶음 동일 690)',
+          priceText: '690 THB',
+          price: 690,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_crabmeat_curry',
+          category: '게 요리 (시그니처)',
+          koName: '순살 게살 뿌팟퐁커리',
+          enName: 'Stir Fried Crab Meat with Curry Powder',
+          desc: '가성비 최고 순살 게살 커리 볶음 (솔티드에그·바질볶음 동일 380 THB)',
+          priceText: '380 THB',
+          price: 380,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_bluecrab_roast',
+          category: '게 요리 (시그니처)',
+          koName: '블루크랩 숯불구이 (꽃게)',
+          enName: 'Roasted Blue Crab (ปูม้าเผา)',
+          desc: '싱싱한 블루크랩 숯불구이 (알배기 블루크랩 550 THB · 대/1kg 시가 별도)',
+          priceText: '540 THB',
+          price: 540,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_crispy_crab',
+          category: '게 요리 (시그니처)',
+          koName: '바삭한 미니게 튀김',
+          enName: 'Deep Fried Crab with Thai Sweet Sauce',
+          desc: '맥주 안주로 딱 좋은 바삭 달콤한 미니게 튀김',
+          priceText: '210 THB',
+          price: 210,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 2. 랍스터 · 생선 · 구이
+        {
+          id: 'pp_grilled_platter',
+          category: '랍스터 · 생선 · 구이',
+          koName: '모둠 해산물 숯불구이 플래터',
+          enName: 'Grilled Seafood Platter (ทะเลเผา)',
+          desc: '게·새우·오징어·조개 등 인기 해산물을 한 판에 구워내는 단체용 플래터',
+          priceText: '1,390 THB',
+          price: 1390,
+          unit: '세트',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_7color_lobster',
+          category: '랍스터 · 생선 · 구이',
+          koName: '7컬러 랍스터 구이',
+          enName: 'Roasted 7 Colors Lobster (กุ้งมังกร 7 สีเผา)',
+          desc: '쫄깃하고 달큰한 7컬러 랍스터 숯불구이 (구글 지도 시작가 기준)',
+          priceText: '680 THB',
+          price: 680,
+          unit: '마리',
+          img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_flathead_garlic',
+          category: '랍스터 · 생선 · 구이',
+          koName: '부채새우(갯가재) 마늘찜 / 마늘튀김',
+          enName: 'Flat Head Lobster with Garlic (Small)',
+          desc: '소 570 / 대 970 / 1kg 1,290 THB · 마늘 향 가득 인기 부채새우',
+          priceText: '570 THB',
+          price: 570,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_flathead_cheese',
+          category: '랍스터 · 생선 · 구이',
+          koName: '부채새우 치즈 / 버터갈릭 구이',
+          enName: 'Baked Flat Head Lobster with Cheese / Butter Garlic',
+          desc: '고소한 치즈 또는 마늘버터를 올려 구운 부채새우 (사시미 동일 580 THB)',
+          priceText: '580 THB',
+          price: 580,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_seabass',
+          category: '랍스터 · 생선 · 구이',
+          koName: '통 농어 숯불구이 / 피쉬소스 튀김',
+          enName: 'Roasted Sea Bass / Fried Sea Bass Fish Sauce',
+          desc: '담백한 통 농어 숯불구이 480 THB (피쉬소스 튀김 460 THB)',
+          priceText: '480 THB',
+          price: 480,
+          unit: '마리',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_grouper',
+          category: '랍스터 · 생선 · 구이',
+          koName: '다금바리(그루퍼) 숯불구이',
+          enName: 'Roasted Grouper (ปลาเก๋าเผา)',
+          desc: '탄력 있는 흰살 생선 그루퍼 통구이',
+          priceText: '490 THB',
+          price: 490,
+          unit: '마리',
+          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_squid_grill',
+          category: '랍스터 · 생선 · 구이',
+          koName: '통 오징어 숯불구이',
+          enName: 'Grilled Squid (หมึกย่าง)',
+          desc: '불향 가득 쫄깃한 통 오징어 구이 (알배기 오징어 구이 390 THB)',
+          priceText: '320 THB',
+          price: 320,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_shrimp_batter',
+          category: '랍스터 · 생선 · 구이',
+          koName: '왕새우 튀김 (튀김옷)',
+          enName: 'Deep Fried Shrimp in Batter',
+          desc: '바삭하게 튀겨낸 새우 튀김 (모둠 해산물 튀김 330 / 오징어 튀김 300 THB)',
+          priceText: '300 THB',
+          price: 300,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 3. 조개 · 굴 · 가리비
+        {
+          id: 'pp_scallop_butter',
+          category: '조개 · 굴 · 가리비',
+          koName: '가리비 버터 / 치즈 구이',
+          enName: 'Baked Scallop with Butter / Cheese',
+          desc: '고소한 버터 또는 치즈를 올려 구운 가리비 (숯불구이 310 / 매운샐러드 350 THB)',
+          priceText: '330 THB',
+          price: 330,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_scallop_garlic',
+          category: '조개 · 굴 · 가리비',
+          koName: '가리비 마늘 볶음',
+          enName: 'Stir Fried Scallop with Garlic',
+          desc: '바삭한 마늘 후레이크와 볶아낸 통통한 관자 가리비',
+          priceText: '420 THB',
+          price: 420,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_oyster_big',
+          category: '조개 · 굴 · 가리비',
+          koName: '대형 생굴 세트 (3피스)',
+          enName: 'Fresh Big Oysters (3 pcs Set)',
+          desc: '큼직한 생굴 3피스 + 튀긴 샬롯·칠리페이스트·라임 (소형 세트 260 THB)',
+          priceText: '360 THB',
+          price: 360,
+          unit: '세트',
+          img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_oyster_hotplate',
+          category: '조개 · 굴 · 가리비',
+          koName: '철판 굴전 (어쑤언)',
+          enName: 'Hot Plate Oyster (ออส่วนกระทะร้อน)',
+          desc: '지글지글 철판에 나오는 부드러운 생굴 오믈렛',
+          priceText: '320 THB',
+          price: 320,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_babylon',
+          category: '조개 · 굴 · 가리비',
+          koName: '바빌론 소라 숯불구이 (호이완)',
+          enName: 'Grilled Areola Babylon Snail (หอยหวานเผา)',
+          desc: '꼬들꼬들 단맛이 일품인 태국 해산물 명물 소라 구이 (소/대/1kg)',
+          priceText: '395 THB',
+          price: 395,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_cockle',
+          category: '조개 · 굴 · 가리비',
+          koName: '피꼬막 구이 / 데침',
+          enName: 'Grilled / Boiled Cockles (หอยแครงเผา)',
+          desc: '씨푸드 소스에 찍어 먹는 탱글한 피꼬막 (매운 샐러드 300 THB)',
+          priceText: '290 THB',
+          price: 290,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_clam_chili',
+          category: '조개 · 굴 · 가리비',
+          koName: '바지락 칠리페이스트 / 바질 볶음',
+          enName: 'Stir Fried Clams with Chili Paste / Basil',
+          desc: '밥도둑 짭조름 바지락 볶음 (맛조개 280 / 홍합 구이 230 THB)',
+          priceText: '260 THB',
+          price: 260,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 4. 수프 · 볶음밥 · 채소
+        {
+          id: 'pp_tomyum_coconut',
+          category: '수프 · 볶음밥 · 채소',
+          koName: '영코코넛 똠얌꿍 (중)',
+          enName: 'Tom Yum Goong with Young Coconut (M)',
+          desc: '어린 코코넛 과육이 들어가 부드럽고 깊은 맛의 똠얌꿍 (해산물 똠얌 220 THB)',
+          priceText: '280 THB',
+          price: 280,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_crab_rice',
+          category: '수프 · 볶음밥 · 채소',
+          koName: '게살 볶음밥 (카오팟 뿌)',
+          enName: 'Crab Fried Rice (S/M/L)',
+          desc: '뿌팟퐁커리와 찰떡궁합인 고슬고슬 게살 볶음밥 (소 160 THB부터 · 해산물 160 / 새우 140)',
+          priceText: '160 THB',
+          price: 160,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_pineapple_rice',
+          category: '수프 · 볶음밥 · 채소',
+          koName: '파인애플 해산물 볶음밥',
+          enName: 'Thai Fried Rice with Pineapple',
+          desc: '파인애플 통에 담아내는 푸짐한 볶음밥',
+          priceText: '280 THB',
+          price: 280,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'pp_kale',
+          category: '수프 · 볶음밥 · 채소',
+          koName: '카나 굴소스 / 소금생선 볶음',
+          enName: 'Stir Fried Kale with Oyster Sauce',
+          desc: '아삭한 태국 청경채(카나) 굴소스 볶음 (공깃밥 솥 120 / 접시 26 THB)',
+          priceText: '170 THB',
+          price: 170,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * RESTAURANT 6: 킹 씨푸드 (KING SEAFOOD PATTAYA)
+     * - 구글 지도(94 Moo 10 Beach Rd) + Hungry Hub 공식 메뉴·공유세트 기준
+     * =========================================================================
+     */
+    const KING_DATA = {
+      key: 'king',
+      nameKo: '킹 씨푸드 파타야',
+      nameEn: 'King Seafood Pattaya',
+      searchEn: 'King Seafood Pattaya',
+      searchKo: '파타야 킹씨푸드',
+      location: '94 Moo 10 Walking St / Beach Rd (15:00–01:00 · +66 38-429-459)',
+      bannerNote: '워킹스트리트 오션뷰 씨푸드 · Hungry Hub 세트는 NET / 현장 단품 시가·세금 확인 · 콜키지 400 THB',
+      hasServiceAndVat: false,
+      quickLinks: [
+        { label: '구글 지도 · 메뉴판 ↗', url: 'https://maps.app.goo.gl/WTSnyjUqraxpy9Q46?g_st=akt' },
+        { label: 'Hungry Hub 공식 세트 ↗', url: 'https://web.hungryhub.com/en/restaurants/king-seafood-pattaya' },
+        { label: '구글 실제 음식사진 ↗', url: 'https://www.google.com/search?tbm=isch&q=King+Seafood+Pattaya+food' },
+        { label: '네이버 블로그 후기 ↗', url: 'https://search.naver.com/search.naver?where=blog&query=%ED%8C%8C%ED%83%80%EC%95%BC+%ED%82%B9%EC%94%A8%ED%91%B8%EB%93%9C' }
+      ],
+      categories: [
+        '전체',
+        '담은 메뉴',
+        '랍스터 · 크랩',
+        '새우 · 생선 · 오징어',
+        '에피 · 수프 · 볶음밥',
+        '공유 세트 · 주류'
+      ],
+      presets: [
+        {
+          id: 'kg_value',
+          badge: '실속 추천',
+          title: '3인 공유세트 × 4 (12인 NET)',
+          summary: 'Hungry Hub 3인 공유세트 4팩 (총 24코스) + 태국 맥주 12병',
+          items: {
+            kg_set_3pax: 4,
+            kg_thai_beer: 12
+          }
+        },
+        {
+          id: 'kg_balance',
+          badge: '가장 인기',
+          title: '킹 대표 크랩 · 왕새우 코스',
+          summary: '머드크랩커리 2 + 민물왕새우 2 + 해산물바스켓 2 + 농어 2 + 똠얌 2 + 볶음밥 4 + 맥주',
+          items: {
+            kg_crab_curry: 2,
+            kg_river_prawn: 2,
+            kg_seafood_basket: 2,
+            kg_seabass: 2,
+            kg_squid: 2,
+            kg_scallop_therm: 2,
+            kg_tomyum: 2,
+            kg_pineapple_rice: 2,
+            kg_crab_rice: 3,
+            kg_morning_glory: 2,
+            kg_thai_beer: 12
+          }
+        },
+        {
+          id: 'kg_premium',
+          badge: '프리미엄',
+          title: '킹 랍스터 · 랍스터세트 풀코스',
+          summary: '킹랍스터 2 + 랍스터러버 3인세트 3팩 + 생굴 12 + 와인·맥주',
+          items: {
+            kg_king_lobster: 2,
+            kg_set_lobster3: 3,
+            kg_oyster: 12,
+            kg_house_wine: 6,
+            kg_thai_beer: 12
+          }
+        }
+      ],
+      items: [
+        // 1. 랍스터 · 크랩
+        {
+          id: 'kg_king_lobster',
+          category: '랍스터 · 크랩',
+          koName: '킹 랍스터 (테르미도르 / 갈릭버터 / XO)',
+          enName: 'King Lobster (Thermidor / Garlic Butter / XO)',
+          desc: '구글 지도 공식 메뉴 정가 1,990 THB (치즈구이·갈릭찜·갈릭버터·화이트와인·XO소스 택1)',
+          priceText: '1,990 THB',
+          price: 1990,
+          unit: '마리',
+          img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_rock_lobster',
+          category: '랍스터 · 크랩',
+          koName: '록 랍스터 숯불구이',
+          enName: 'Charcoal Grilled Rock Lobster (Butter & Garlic)',
+          desc: '숯불에 버터·마늘 소스로 구워낸 록 랍스터',
+          priceText: '800 THB',
+          price: 800,
+          unit: '마리',
+          img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_crab_curry',
+          category: '랍스터 · 크랩',
+          koName: '머드크랩 뿌팟퐁커리',
+          enName: 'Stir-Fried Sea Crab with Curry Powder',
+          desc: '킹 씨푸드 대표 시그니처 · 묵직한 머드크랩 커리 볶음 (칠리·블랙페퍼 동일 1,200 THB)',
+          priceText: '1,200 THB',
+          price: 1200,
+          unit: '접시',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/9114/RackMultipart20230420-116-k6545j.jpg',
+          backupImg: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'kg_crab_steam',
+          category: '랍스터 · 크랩',
+          koName: '머드크랩 찜 (스팀 크랩)',
+          enName: 'Steamed Sea Crab',
+          desc: '활 머드크랩 본연의 달큰한 살맛을 즐기는 찜 요리',
+          priceText: '1,200 THB',
+          price: 1200,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_seafood_basket',
+          category: '랍스터 · 크랩',
+          koName: '해산물 숯불구이 바스켓',
+          enName: 'Charcoal Grilled Seafood Combination in Basket',
+          desc: '오션뷰 테이블 인기 메뉴 · 다양한 해산물을 숯불에 구워 바스켓으로 제공',
+          priceText: '1,288 THB',
+          price: 1288,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/restaurants/2780/photos/116005/RackMultipart20231229-148-1n00n2h.jpg',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 2. 새우 · 생선 · 오징어
+        {
+          id: 'kg_river_prawn',
+          category: '새우 · 생선 · 오징어',
+          koName: '민물 왕새우 숯불 버터구이 / 당면',
+          enName: 'Grilled River Prawns Butter / Baked Glass Noodle',
+          desc: '버터 숯불구이·당면 뚝배기·마늘후추 튀김 중 선택',
+          priceText: '1,000 THB',
+          price: 1000,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_tiger_prawn',
+          category: '새우 · 생선 · 오징어',
+          koName: '타이거 새우 숯불구이 / 마늘찜',
+          enName: 'Charcoal Grilled / Steamed Tiger Prawns',
+          desc: '큼직한 타이거 새우 구이 또는 마늘찜 (화이트 바다새우 900 THB)',
+          priceText: '800 THB',
+          price: 800,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_seabass',
+          category: '새우 · 생선 · 오징어',
+          koName: '통 농어 라임찜 / 마늘튀김',
+          enName: 'Steamed Sea Bass Lime / Deep Fried Garlic Pepper',
+          desc: '라임찜·숯불구이·마늘후추튀김·탕수소스 중 선택 (병어 간장찜 464 THB)',
+          priceText: '450 THB',
+          price: 450,
+          unit: '마리',
+          img: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_squid',
+          category: '새우 · 생선 · 오징어',
+          koName: '오징어 라임찜 / 마늘후추 튀김',
+          enName: 'Steamed Squid Lime / Deep-Fried Garlic Pepper',
+          desc: '통 오징어 라임찜·숯불구이·마늘튀김·커리볶음 택1',
+          priceText: '450 THB',
+          price: 450,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_scallop_therm',
+          category: '새우 · 생선 · 오징어',
+          koName: '가리비 테르미도르 (치즈구이)',
+          enName: 'Scallop Thermidor',
+          desc: '치즈 소스로 구워낸 가리비 (갈릭버터 구이·칠리찜 240 THB)',
+          priceText: '300 THB',
+          price: 300,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_oyster',
+          category: '새우 · 생선 · 오징어',
+          koName: '생굴 하프쉘 (1피스)',
+          enName: 'Fresh Oyster on Half Shell (1 pc)',
+          desc: '매일 공수하는 신선한 하프쉘 생굴 (구글 지도 정가 90 THB/개)',
+          priceText: '90 THB',
+          price: 90,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 3. 에피 · 수프 · 볶음밥
+        {
+          id: 'kg_salmon_sashimi',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '연어 사시미',
+          enName: 'Salmon Sashimi',
+          desc: '신선한 생연어 회 (구글 지도 정가 300 THB)',
+          priceText: '300 THB',
+          price: 300,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/842145/pexels-photo-842145.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_tomyum',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '똠얌꿍 / 해산물 똠얌',
+          enName: 'Tom Yam Goong / Seafood Soup',
+          desc: '새콤 매콤한 정통 태국 똠얌꿍 (해산물 그린커리 동일 280 THB)',
+          priceText: '280 THB',
+          price: 280,
+          unit: '냄비',
+          img: 'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_shrimp_cake',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '새우 케이크 튀김 (텃만꿍)',
+          enName: 'Deep-Fried Shrimp Cake',
+          desc: '바삭하고 탱글한 태국식 새우 케이크 (해산물 매운 샐러드 동일 220 THB)',
+          priceText: '220 THB',
+          price: 220,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1633525/pexels-photo-1633525.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_raw_shrimp',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '생새우회 (꿍채남쁠라)',
+          enName: 'Fresh Raw Shrimps in Fish Sauce',
+          desc: '구글 지도 정가 200 THB · 매콤 마늘 칠리 생새우회',
+          priceText: '200 THB',
+          price: 200,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_pineapple_rice',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '파인애플 볶음밥',
+          enName: 'Baked Rice in Pineapple',
+          desc: '구글 지도 정가 220 THB · 파인애플 통에 담아내는 해산물 볶음밥',
+          priceText: '220 THB',
+          price: 220,
+          unit: '개',
+          img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_crab_rice',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '게살 · 새우 볶음밥',
+          enName: 'Fried Rice with Shrimp / Crab Meat',
+          desc: '구글 지도 정가 180 THB · 커리와 비벼 먹기 좋은 고슬고슬 볶음밥',
+          priceText: '180 THB',
+          price: 180,
+          unit: '접시',
+          img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_morning_glory',
+          category: '에피 · 수프 · 볶음밥',
+          koName: '모닝글로리 굴소스 볶음',
+          enName: 'Stir-Fried Morning Glory with Oyster Sauce',
+          desc: '불향 가득 아삭한 공심채 굴소스 볶음',
+          priceText: '280 THB',
+          price: 280,
+          unit: '접시',
+          img: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+
+        // 4. 공유 세트 · 주류 (Hungry Hub NET · 공식 실사)
+        {
+          id: 'kg_set_2pax',
+          category: '공유 세트 · 주류',
+          koName: '2인 공유 세트 (4코스 NET)',
+          enName: 'Sharing Set for 2 People (Hungry Hub NET)',
+          desc: '정가 2,210 THB 상당 4코스 (세금 포함 NET · Sip & Dine 주류 8잔 포함 1,985 THB)',
+          priceText: '935 THB',
+          price: 935,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/9113/RackMultipart20230420-110-haw7kx.jpg',
+          backupImg: 'https://images.pexels.com/photos/725992/pexels-photo-725992.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_set_3pax',
+          category: '공유 세트 · 주류',
+          koName: '3인 공유 세트 (6코스 NET)',
+          enName: 'Sharing Set for 3 People (Hungry Hub NET)',
+          desc: '정가 3,860 THB 상당 6코스 (12인 = 4세트 추천 · 세금 포함 NET)',
+          priceText: '1,880 THB',
+          price: 1880,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/hh_package/package/party_pack/cover_image/9115/131275805_2773016806247174_672466761096177325_n.jpg',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_set_lobster3',
+          category: '공유 세트 · 주류',
+          koName: '랍스터 러버 3인 세트 (7코스 NET)',
+          enName: 'Lobster Lover Sharing Set for 3 (Hungry Hub NET)',
+          desc: '정가 5,360 THB 상당 랍스터 포함 7코스 (2인 랍스터 세트 2,720 THB · NET)',
+          priceText: '2,930 THB',
+          price: 2930,
+          unit: '세트',
+          officialPhoto: true,
+          img: 'https://images.hungryhub.com/uploads/restaurants/2780/photos/116003/RackMultipart20231229-148-t6ug8y.jpg',
+          backupImg: 'https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_thai_beer',
+          category: '공유 세트 · 주류',
+          koName: '태국 맥주 (창 · 싱하 · 레오 · 타이거)',
+          enName: 'Thai Beer (Chang / Singha / Leo / Tiger)',
+          desc: '시원한 태국 병맥주 (수입·크래프트 맥주 201 THB)',
+          priceText: '139 THB',
+          price: 139,
+          unit: '병',
+          img: 'https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800'
+        },
+        {
+          id: 'kg_house_wine',
+          category: '공유 세트 · 주류',
+          koName: '하우스 레드 / 화이트 와인 (글라스)',
+          enName: 'House Red / White Wine (By Glass)',
+          desc: '해산물과 가볍게 곁들이는 하우스 와인 (칵테일 160 THB)',
+          priceText: '185 THB',
+          price: 185,
+          unit: '잔',
+          img: 'https://images.pexels.com/photos/2912108/pexels-photo-2912108.jpeg?auto=compress&cs=tinysrgb&w=800',
+          backupImg: 'https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800'
+        }
+      ]
+    };
+
+    const RESTAURANT_KEYS = ['elgaucho', 'beefeater', 'master', 'paboon', 'pupen', 'king'];
+
+    const RESTAURANT_MAP = {
+      elgaucho: EL_GAUCHO_DATA,
+      beefeater: BEEFEATER_DATA,
+      master: MASTER_DATA,
+      paboon: PABOON_DATA,
+      pupen: PUPEN_DATA,
+      king: KING_DATA
+    };
+
+    // 상태 관리: 6개 식당별 완전 분리된 장바구니 및 추천 프리셋 상태
     let activeRestaurant = 'elgaucho';
     let activeCategory = '전체';
     let viewMode = 'card'; // 'card' | 'table'
@@ -1695,12 +3307,20 @@
 
     const cartByRestaurant = {
       elgaucho: {},
-      beefeater: {}
+      beefeater: {},
+      master: {},
+      paboon: {},
+      pupen: {},
+      king: {}
     };
 
     const activePresetByRestaurant = {
       elgaucho: null,
-      beefeater: null
+      beefeater: null,
+      master: null,
+      paboon: null,
+      pupen: null,
+      king: null
     };
 
     function formatThb(value) {
@@ -1831,22 +3451,34 @@
       }
     };
 
+    function syncRestoTabBadges() {
+      RESTAURANT_KEYS.forEach(key => {
+        const count = getTotalCountFor(key);
+        const badgeEl = document.querySelector(`[data-resto-badge="${key}"]`);
+        if (badgeEl) {
+          badgeEl.textContent = count;
+          badgeEl.classList.toggle('hidden', count === 0);
+        }
+      });
+    }
+
     function renderHeaderAndTabs() {
       const data = getActiveData();
 
-      // 테마 전환
-      document.body.classList.toggle('theme-beefeater', activeRestaurant === 'beefeater');
+      // 6개 식당 테마 전환
+      document.body.classList.remove('theme-beefeater', 'theme-master', 'theme-paboon', 'theme-pupen', 'theme-king');
+      if (activeRestaurant !== 'elgaucho') {
+        document.body.classList.add(`theme-${activeRestaurant}`);
+      }
 
-      // 상단 식당 탭 상태 및 배지
-      const tabEG = document.getElementById('tabElGaucho');
-      const tabBF = document.getElementById('tabBeefeater');
-      tabEG.className = `resto-tab rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5 ${activeRestaurant === 'elgaucho' ? 'active-elgaucho' : ''}`;
-      tabBF.className = `resto-tab rounded-xl px-2.5 py-2 text-center cursor-pointer flex items-center justify-center gap-1.5 ${activeRestaurant === 'beefeater' ? 'active-beefeater' : ''}`;
-      tabEG.setAttribute('aria-selected', String(activeRestaurant === 'elgaucho'));
-      tabBF.setAttribute('aria-selected', String(activeRestaurant === 'beefeater'));
-
-      document.getElementById('badgeCartElGaucho').textContent = `${getTotalCountFor('elgaucho')}`;
-      document.getElementById('badgeCartBeefeater').textContent = `${getTotalCountFor('beefeater')}`;
+      // 상단 6개 식당 탭 활성화 및 배지
+      document.querySelectorAll('#restoTabGrid [data-resto]').forEach(btn => {
+        const key = btn.getAttribute('data-resto');
+        const isActive = key === activeRestaurant;
+        btn.classList.toggle('active-resto', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      syncRestoTabBadges();
 
       // 현재 식당 정보 배너
       document.getElementById('activeRestoBanner').innerHTML = `
@@ -1881,7 +3513,23 @@
         '시그니처 메인 & 폭립·버거': '시그니처·폭립',
         '에피타이저 · 해산물 · 태국요리': '에피·태국',
         '와인 · 샴페인 · 맥주': '와인·주류',
-        '디저트': '디저트'
+        '디저트': '디저트',
+        '랍스터 · 해산물': '랍스터·해산물',
+        '스테이크 · 그릴': '스테이크',
+        '태국요리 · 볶음밥': '태국·밥',
+        '공유 세트 (NET)': '세트',
+        '해산물 · 생선': '해산물·생선',
+        '핫팟 · 태국 메인': '핫팟·메인',
+        '볶음밥 · 채소 · 안주': '밥·채소',
+        '세트 · 음료': '세트·음료',
+        '게 요리 (시그니처)': '게요리',
+        '랍스터 · 생선 · 구이': '랍스터·구이',
+        '조개 · 굴 · 가리비': '조개·굴',
+        '수프 · 볶음밥 · 채소': '수프·밥',
+        '랍스터 · 크랩': '랍스터·크랩',
+        '새우 · 생선 · 오징어': '새우·생선',
+        '에피 · 수프 · 볶음밥': '수프·밥',
+        '공유 세트 · 주류': '세트·주류'
       };
       const selectedCount = getTotalCountFor(data.key);
       const catBar = document.getElementById('categoryBar');
@@ -2117,8 +3765,7 @@
       renderPresets();
 
       // 상단 식당별 배지 및 담은 메뉴 카운트 즉시 동기화
-      document.getElementById('badgeCartElGaucho').textContent = `${getTotalCountFor('elgaucho')}`;
-      document.getElementById('badgeCartBeefeater').textContent = `${getTotalCountFor('beefeater')}`;
+      syncRestoTabBadges();
       const selTabEl = document.getElementById('selectedTabCount');
       if (selTabEl) selTabEl.textContent = getTotalCountFor(activeRestaurant);
 
@@ -2357,7 +4004,11 @@
       }
 
       lines.push('');
-      lines.push('* Please confirm steak doneness (Medium Rare / Medium) with each guest.');
+      if (data.key === 'elgaucho' || data.key === 'beefeater') {
+        lines.push('* Please confirm steak doneness (Medium Rare / Medium) with each guest.');
+      } else {
+        lines.push('* Please confirm spice level & live seafood weight/market price before cooking.');
+      }
 
       copyTextToClipboard(lines.join('\n'), `${data.nameKo} 직원용 영문 주문서가 복사되었습니다.`);
     }
@@ -2402,9 +4053,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 이벤트 연결
-    document.getElementById('tabElGaucho').addEventListener('click', () => switchRestaurant('elgaucho'));
-    document.getElementById('tabBeefeater').addEventListener('click', () => switchRestaurant('beefeater'));
+    // 이벤트 연결 (6개 식당 전환 탭)
+    document.querySelectorAll('#restoTabGrid [data-resto]').forEach(btn => {
+      btn.addEventListener('click', () => switchRestaurant(btn.getAttribute('data-resto')));
+    });
 
     document.getElementById('cardViewBtn').addEventListener('click', () => {
       viewMode = 'card';
